@@ -112,21 +112,6 @@ loadSpectra <- function(spectraLocation,
          envir = .GlobalEnv)
 }
 
-monoisotopic <- function(x, y, size=3L:10L, ...) {
-  if (length(x) && length(x) == length(y)) {
-    pattern <- lapply(sort.int(size, decreasing=TRUE),
-                      function(s).monoisotopicPattern(x=x, y=y, size=s, ...))
-    upattern <- .unlist(pattern)
-    upattern[duplicated(upattern)] <- NA_real_
-    upattern <- relist(upattern, pattern)
-    sort.int(.unlist(lapply(upattern,
-                            function(p)p[1L, !is.na(colSums(p))])))
-  }
-  else {
-    double()
-  }
-}
-
 .trimSpectra <- function(spectraList,
                          minBound,
                          maxBound) {
@@ -294,7 +279,7 @@ processSpectra <- function(spectraList,
                                        SNR = peakDetectSNR)
   
   #Filtering for Monoisotopic Peaks#
-  processedSpectra <- monoisotopic(processedSpectraPeaks,
+  processedSpectra <- monoisotopic(object = processedSpectraPeaks,
                                    chargeState=1.3,
                                    tolerance=1,
                                    intensityTolerance=1.0,
@@ -333,7 +318,6 @@ processSpectra <- function(spectraList,
   return(list("Spectra" = processedSpectra,
               "Excluded" = remove))
 }
-
 
 .spectraListToMatrix <- function(binnedSpectraList,
                                  metaData,
@@ -592,6 +576,12 @@ lapply(list.files(include_dir,
 load(file.path(include_dir,
                "\\averagineTable.RData"))
 
+#Source Gibb's monoisotopic functions#
+lapply(list.files(paste0(include_dir,
+                  "\\", "functions"),
+                  full.names = TRUE),
+       source)
+
 ################
 ###Parameters###
 ################
@@ -599,9 +589,9 @@ load(file.path(include_dir,
 #Directories and Names for reading and Writing Data#
 #Accessing and Saving Data#
 spectraLocation <- "data\\rawData"
-datasetName <- "Fish"
+datasetName <- "Mammals"
 matrixDestination <- "data\\matrices"
-fileName <- "binaryMatrixFish"
+fileName <- "binaryMatrixMammals"
 fileType <- ".csv"
 
 #List of Matrix Peaks#
