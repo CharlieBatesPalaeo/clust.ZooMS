@@ -1288,7 +1288,9 @@ clusteringMethod <- "average"
 ##################################
 ## read peak occurance matrices ##
 ##################################
-readPeakMatrices(matrixDir = matrixDir,
+readPeakMatrices(matrixDir = paste0(baseDir,
+                                    "\\",
+                                    matrixDir),
                  outputName = "matrices")
 
 ######################################
@@ -1393,8 +1395,8 @@ saveClusteredMZXML(matricesWithClusters = matricesWithSolutions,
 #################
 ## Directories ##
 #################
-additionalTaxaDir <- ""
-ValidationDir <- ""
+additionalTaxaDir <- "data\\higherLevelTaxa"
+ValidationDir <- "clusteringValidation"
 
 #################
 ### Execution ###
@@ -1403,8 +1405,9 @@ ValidationDir <- ""
 ######################################################################
 ## get information about higher-level taxa (only run if applicable) ##
 ######################################################################
-setwd(baseDir)
-getHigherLevelTaxa(additionalTaxaDir = additionalTaxaDir, 
+getHigherLevelTaxa(additionalTaxaDir = paste0(baseDir,
+                                              "\\",
+                                              additionalTaxaDir), 
                    outputName = "higherLevelTaxa")
 
 #############################################################################
@@ -1421,12 +1424,6 @@ externalValidation(matrices = matrices,
 ## save results of validation ##
 ################################
 saveValidation(externalValidationData = jaccardsScores,
-               ValidationDir = ValidationDir)
-
-
-
-##If you want to plot with sample names rather than real classes##
-sampleNames <- unlist(lapply(1:nrow(matrices[[2]]), function(x) {
-  components <- unlist(str_split(matrices[[2]][x,1], pattern = "\\\\"))
-  return(components[length(components)])
-}))
+               ValidationDir = paste0(baseDir,
+                                      "\\",
+                                      ValidationDir))
