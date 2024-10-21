@@ -30,7 +30,8 @@ package_list <- c("cluster",
                   "stringr",
                   "MALDIquant",
                   "MALDIquantForeign",
-                  "parallel")
+                  "parallel",
+                  "rstudioapi")
 prepare_packages(package_list = package_list)
 
 
@@ -65,9 +66,10 @@ prepare_packages(package_list = package_list)
 #####                  for testing of clustering methods)        #####
 ######################################################################
 .getRealClass <- function(spectraList,
-                          spectraLocation) {
+                          spectraLocation,
+                          datasetName) {
   #get unique classes#
-  unique <- list.dirs(path = spectraLocation,
+  unique <- list.dirs(path = paste0(spectraLocation,"\\",datasetName),
                       full.names = FALSE,
                       recursive = FALSE)
   #Apply to all spectra#
@@ -95,7 +97,8 @@ loadSpectra <- function(spectraLocation,
   if (preIdentified == TRUE) {
     metaData <- cbind(metaData,
                       Class = .getRealClass(spectraList = spectraList,
-                                            spectraLocation = spectraLocation))
+                                            spectraLocation = spectraLocation,
+                                            datasetName = datasetName))
   } else {
     metaData <- cbind(metaData,
                       Class = "Unknown")   
