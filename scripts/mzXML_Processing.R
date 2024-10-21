@@ -627,7 +627,9 @@ matrixList <- c(1476.1,
 ###############
 
 #Load Spectra#
-loadSpectra(spectraLocation = spectraLocation,
+loadSpectra(spectraLocation = paste0(baseDir,
+                                     "\\",
+                                     spectraLocation),
             datasetName = datasetName,
             preIdentified = TRUE)
 
@@ -644,7 +646,9 @@ binaryMatrix <- convertToMatrix(spectraList = processedSpectra,
 #Saving Matrix#
 saveMatrix(matrix = binaryMatrix,
            fileName = fileName,
-           matrixDestination = matrixDestination)
+           matrixDestination = paste0(baseDir,
+                                      "\\",
+                                      matrixDestination))
 
 ########################################################################
 #####                        RUNNING CODE                          #####
