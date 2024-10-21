@@ -10,9 +10,8 @@ clusteringValidation/*
 #keep above folders via .gitkeep files#
 !data/rawData/.gitkeep
 !data/matrices/.gitkeep
+!data/higherLevelTaxa/.gitkeep
 
-!clusteringResults/clusteredSpectra/.gitkeep
-!clusteringResults/matricesWithClusters/.gitkeep
+!clusteringResults/.gitkeep
 
-!clusteringValidation/higherLevelTaxa/.gitkeep
-!clusteringValidation/results/.gitkeep
+!clusteringValidation/.gitkeep
