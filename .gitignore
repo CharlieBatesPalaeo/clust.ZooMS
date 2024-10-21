@@ -2,8 +2,8 @@
 data/rawData/*
 data/matrices/*
 
-clusteringResults/clusteredSpectra/*
-clusteringResults/matricesWithClusters/*
+clusteringResults/*
+clusteringResults/*
 
 clusteringValidation/higherLevelTaxa/*
 clusteringValidation/results/*
