@@ -1,12 +1,11 @@
 # ignore files in data, clusteringResults, and clusteringValidation subfolders
 data/rawData/*
 data/matrices/*
+data/higherLevelTaxa/*
 
 clusteringResults/*
-clusteringResults/*
 
-clusteringValidation/higherLevelTaxa/*
-clusteringValidation/results/*
+clusteringValidation/*
 
 #keep above folders via .gitkeep files#
 !data/rawData/.gitkeep
