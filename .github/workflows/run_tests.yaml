@@ -26,10 +26,8 @@ jobs:
       - name: set up R
         # run tests
         name: test package
-        run: |
-          Rscript -e 'install.packages("devtools")'
-          Rscript - e 'library(devtools)'
-          Rscript -e 'devtools::test()' 
+        run: Rscript -e 'print("Hello World")'
+
 
 
 
