@@ -15,3 +15,6 @@ inst/clusteringValidation/*
 !inst/clusteringResults/.gitkeep
 
 !inst/clusteringValidation/.gitkeep
+.Rproj.user
+
+.Rhistory
