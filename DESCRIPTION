@@ -2,7 +2,7 @@ Package: clust.ZooMS
 Title: Clustering for ZooMS analyses
 Version: 0.0.0.9000
 Authors@R: 
-    person("Charles", "Bates", , "charles.bates@stx.ox.ac.uk", role = c("aut", "cre"),
+    person("Charles", "Bates", "charles.bates@stx.ox.ac.uk", role = c("aut", "cre"),
            comment = c(ORCID = "0009-0000-8444-6322"))
 Description: An R Package for the clustering of mass spectra (mzXML files) in 'Zoology by Mass Spectroscopy' (ZooMS). 
 License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
