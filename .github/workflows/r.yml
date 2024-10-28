@@ -32,7 +32,7 @@ jobs:
           r-version: ${{ matrix.r-version }}
       - name: Install dependencies
         run: |
-          install.packages(c("devtools", "testthat"))
+          install.packages("devtools")
         shell: Rscript {0}
       - name: Run-Tests
         run: devtools::test()
