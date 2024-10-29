@@ -33,7 +33,7 @@ setMethod("hierarchialClustering",
     } else if (clusteringMethod == "hdbscan") {
         hierarchy <- hdbscan(distances, minPts = 2)
     } else {
-        stop(paste("clusteringMethod is not valid. Must be 'agnes',"
+        stop(paste("clusteringMethod is not valid. Must be 'agnes',",
              "'diana', or 'hdbscan'."))
     }
     #format as class hierarchy#
