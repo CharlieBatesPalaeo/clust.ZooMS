@@ -8,8 +8,8 @@
 #'  matrices, all of which will be loaded. 
 #' @param names A vector of names for the loaded peak-occurance matrices.
 #'  Defaults to NULL (names of original '.csv' files will be used).
-#' @return 'peakOccuranceMatrix'(see [peakOccuranceMatrix()] or 'peakOccuranceMatrixList'
-#'  (see [peakOccuranceMatrixList()])).
+#' @return 'peakOccuranceMatrix'(see [peakOccuranceMatrix()]) or 'peakOccuranceMatrixList'
+#'  (see [peakOccuranceMatrixList()]).
 #' @examples readPeakMatrices(matrixDir = pathToMatrices)
 #' 
 #' readPeakMatrices(matrixDir = pathToMatrices, names = c("dataset1", "dataset2", "dataset3"))
