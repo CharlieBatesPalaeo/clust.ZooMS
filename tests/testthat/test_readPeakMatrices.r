@@ -11,7 +11,9 @@ test_that("testing ERROR in case of empty directory", {
 #dir to test file
 #setwd(utils::getSrcFilename(function(){}, full.names = TRUE))
 #setwd("..\\filesForTesting\\readPeakMatrices1")
-print(getwd())
+test_that("exploring github actions file structure", {
+    expect_equal(getwd(), "dir")
+})
 
 #expected result
 expectedDat1 = data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spectra5","spectra6"),
