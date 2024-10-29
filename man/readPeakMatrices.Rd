@@ -14,8 +14,8 @@ matrices, all of which will be loaded.}
 Defaults to NULL (names of original '.csv' files will be used).}
 }
 \value{
-'peakOccuranceMatrix'(see \code{\link[=peakOccuranceMatrix]{peakOccuranceMatrix()}} or 'peakOccuranceMatrixList'
-(see \code{\link[=peakOccuranceMatrixList]{peakOccuranceMatrixList()}})).
+'peakOccuranceMatrix'(see \code{\link[=peakOccuranceMatrix]{peakOccuranceMatrix()}}) or 'peakOccuranceMatrixList'
+(see \code{\link[=peakOccuranceMatrixList]{peakOccuranceMatrixList()}}).
 }
 \description{
 This function reads all '.csv' files in in the provided directory,

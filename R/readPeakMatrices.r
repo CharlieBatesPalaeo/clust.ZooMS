@@ -8,8 +8,8 @@
 #'  matrices, all of which will be loaded. 
 #' @param names A vector of names for the loaded peak-occurance matrices.
 #'  Defaults to NULL (names of original '.csv' files will be used).
-#' @return 'peakOccuranceMatrix'(see [peakOccuranceMatrix()] or 'peakOccuranceMatrixList'
-#'  (see [peakOccuranceMatrixList()])).
+#' @return 'peakOccuranceMatrix'(see [peakOccuranceMatrix()]) or 'peakOccuranceMatrixList'
+#'  (see [peakOccuranceMatrixList()]).
 #' @examples readPeakMatrices(matrixDir = pathToMatrices)
 #' 
 #' readPeakMatrices(matrixDir = pathToMatrices, names = c("dataset1", "dataset2", "dataset3"))
@@ -23,7 +23,7 @@ readPeakMatrices <- function(matrixDir,
                             full.names = FALSE)
   #Error if no .csv files in directory#
   if (length(matrixPaths) == 0) {
-    stop("ERROR: No '.csv' files in provided directory")
+    stop("No '.csv' files in provided directory")
   }
   #read#
   matrices <- lapply(matrixPaths,
@@ -45,10 +45,10 @@ readPeakMatrices <- function(matrixDir,
     }
     #convert matrix list to 'peakOccurancMatrixlist'#
     matrices <- peakOccuranceMatrixList(matrices = matrices,
-                                          names = names)
+                                        names = names)
     #return#
     return(matrices)
   }
   #otherwise return singular 'peakOccuranceMatrix'
-  return(unlist(matrices))
+  return(matrices[[1]])
 }
