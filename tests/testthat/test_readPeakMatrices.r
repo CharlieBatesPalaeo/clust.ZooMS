@@ -26,3 +26,5 @@ setwd("..")
 test_that("testing reading of one peak-occurance matrix", {
     expect_equal(readPeakMatrices(matrixDir = "filesForTesting/readPeakMatrices1"), expected)
 })
+
+##

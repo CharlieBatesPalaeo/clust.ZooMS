@@ -29,7 +29,7 @@ readPeakMatrices <- function(matrixDir,
   matrices <- lapply(matrixPaths,
                        function(x) {
     matrix <- read.csv(paste0(matrixDir,
-                              "\\",
+                              "/",
                               x))
     #convert to 'peakOccuranceMatrix'#
     matrix <- peakOccuranceMatrix(as.matrix(matrix))
