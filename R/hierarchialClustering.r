@@ -13,8 +13,8 @@ hierarchialClustering <- function(matrices,
 setMethod("hierarchialClustering",
           signature = c(matrices = "peakOccuranceMatrix"),
           definition = function(matrices,
-                                distanceMetric = "euclidean",
-                                clusteringMethod = c("agnes", "average")) {
+                                distanceMetric,
+                                clusteringMethod) {
     #compute distance matrix#
     distances <- dist(matrices[,2:(ncol(matrices)-1)],
                     method = distanceMetric)
@@ -33,8 +33,8 @@ setMethod("hierarchialClustering",
     } else if (clusteringMethod == "hdbscan") {
         hierarchy <- hdbscan(distances, minPts = 2)
     } else {
-        stop("clusteringMethod is not valid. Must be 'agnes',"
-             "'diana', or 'hdbscan'.")
+        stop(paste("clusteringMethod is not valid. Must be 'agnes',"
+             "'diana', or 'hdbscan'."))
     }
     #format as class hierarchy#
     hierarchy <- hierarchy(tree = hierarchy,
