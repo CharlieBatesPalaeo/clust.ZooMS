@@ -13,8 +13,8 @@ hierarchialClustering <- function(matrices,
 setMethod("hierarchialClustering",
           signature = c(matrices = "peakOccuranceMatrix"),
           definition = function(matrices,
-                                distanceMetric,
-                                clusteringMethod) {
+                                distanceMetric = "euclidean",
+                                clusteringMethod = c("agnes", "average")) {
     #compute distance matrix#
     distances <- dist(matrices[,2:(ncol(matrices)-1)],
                     method = distanceMetric)
