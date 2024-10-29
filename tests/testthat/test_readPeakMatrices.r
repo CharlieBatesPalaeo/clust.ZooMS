@@ -24,5 +24,5 @@ expected <- peakOccuranceMatrix(as.matrix(expectedDat1))
 setwd("..")
 
 test_that("testing reading of one peak-occurance matrix", {
-    expect_equal(readPeakMatrices(matrixDir = "filesForTesting\\readPeakMatrices1"), expected)
+    expect_equal(readPeakMatrices(matrixDir = "filesForTesting/readPeakMatrices1"), expected)
 })
