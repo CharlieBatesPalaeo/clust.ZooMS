@@ -21,5 +21,5 @@ expectedDat1 = data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spe
 expected <- peakOccuranceMatrix(as.matrix(expectedDat1))
 
 test_that("testing reading of one peak-occurance matrix", {
-    expect_equal(readPeakMatrices(matrixDir = "D:/a/clust.ZooMS/tests/filesForTesting/readPeakMatrices1"), expected)S
+    expect_equal(readPeakMatrices(matrixDir = "D:/a/clust.ZooMS/tests/filesForTesting/readPeakMatrices1"), expected)
 })
