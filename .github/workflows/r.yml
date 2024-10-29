@@ -34,8 +34,8 @@ jobs:
       - name: Install dependencies (windows and macos)
         if: matrix.os != 'ubuntu-latest'
         run: | 
-          install.packages("devtools")
-          devtools::install_github("SoManyRayquazas/clust.ZooMS")
+          install.packages(c("devtools","remotes"))
+          remotes::install_deps(dependencies = TRUE)
         shell: Rscript {0}
       - name: Run-Tests
         run: |
