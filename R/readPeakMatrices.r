@@ -23,7 +23,7 @@ readPeakMatrices <- function(matrixDir,
                             full.names = FALSE)
   #Error if no .csv files in directory#
   if (length(matrixPaths) == 0) {
-    stop("ERROR: No '.csv' files in provided directory")
+    stop("No '.csv' files in provided directory")
   }
   #read#
   matrices <- lapply(matrixPaths,
@@ -45,10 +45,10 @@ readPeakMatrices <- function(matrixDir,
     }
     #convert matrix list to 'peakOccurancMatrixlist'#
     matrices <- peakOccuranceMatrixList(matrices = matrices,
-                                          names = names)
+                                        names = names)
     #return#
     return(matrices)
   }
   #otherwise return singular 'peakOccuranceMatrix'
-  return(unlist(matrices))
+  return(matrices[[1]])
 }
