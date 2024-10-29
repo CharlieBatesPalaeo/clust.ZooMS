@@ -8,10 +8,6 @@ test_that("testing ERROR in case of empty directory", {
 })
 
 ##one file in supplied directory
-#dir to test file
-setwd(utils::getSrcFilename(function(){}, full.names = TRUE))
-setwd("..\\filesForTesting\\readPeakMatrices1")
-
 #expected result
 expectedDat1 = data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spectra5","spectra6"),
                       X801 = c(0,0,0,0,0,0),
@@ -24,7 +20,11 @@ expectedDat1 = data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spe
                       Class = rep("Unknown", 6))
 expected <- peakOccuranceMatrix(as.matrix(expectedDat1))
 
+#set directory
+setwd("..")
+
 test_that("testing reading of one peak-occurance matrix", {
-    expect_equal(readPeakMatrices(matrixDir = getwd()), expected = )
+    expect_equal(readPeakMatrices(matrixDir = "filesForTesting/readPeakMatrices1"), expected)
 })
 
+##
