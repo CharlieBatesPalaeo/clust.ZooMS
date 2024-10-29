@@ -37,6 +37,6 @@ jobs:
         shell: Rscript {0}
       - name: Run-Tests
         run: |
-          load_all()
+          devtools::load_all()
           devtools::test()
         shell: Rscript {0}
