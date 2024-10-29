@@ -33,10 +33,11 @@ jobs:
           r-version: ${{ matrix.r-version }}
       - name: Install dependencies (windows and macos)
         if: matrix.os != 'ubuntu-latest'
-        run: install.packages("devtools")
+        run: | 
+          install.packages("devtools")
+          devtools::install_github("SoManyRayquazas/clust.ZooMS")
         shell: Rscript {0}
       - name: Run-Tests
         run: |
-          devtools::load_all()
           devtools::test()
         shell: Rscript {0}
