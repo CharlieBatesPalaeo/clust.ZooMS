@@ -31,16 +31,13 @@ test_that("testing", {
 })
 #check hclust type
 test_that("testing", {
-    expect_equal(class(h@tree$method), "average")
+    expect_equal(h@tree$method, "average")
 })
 #check distance method
 test_that("testing", {
-    expect_equal(class(h@tree$dist.method), "euclidean")
+    expect_equal(h@tree$dist.method, "euclidean")
 })
 
-test_that("testing", {
-    expect_equal(class(h@tree$dist.method), "euclidean")
-})
 ##different distance metric
 test
 ##different hclust method
