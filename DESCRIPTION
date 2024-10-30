@@ -18,7 +18,9 @@ Imports:
     dendextend,
     vegan,
     BBmisc,
-    rcartocolor
+    rcartocolor,
+    hdbscan,
+    cluster
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
