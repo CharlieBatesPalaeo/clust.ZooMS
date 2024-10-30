@@ -39,10 +39,32 @@ test_that("testing", {
 })
 
 ##different distance metric
+h <- hierarchialClustering(matrices = dat,
+                           distanceMetric = "binary")
+#check distance method
+test_that("testing", {
+    expect_equal(h@tree$dist.method, "binary")
+})
 
 ##different hclust method
-
-##hdbscan
+h <- hierarchialClustering(matrices = dat,
+                           clusteringMethod = c("agnes", "single"))
+#check clustering method
+test_that("testing", {
+    expect_equal(h@tree$method, "single")
+})
 
 ##diana
+h <- hierarchialClustering(matrices = dat,
+                           clusteringMethod = "diana")
+#check class of tree
+test_that("testing", {
+    expect_equal(class(h@tree), "diana")
+})
+##hdbscan
+h <- hierarchialClustering(matrices = dat,
+                           clusteringMethod = "hdbscan")
+test_that("testing", {
+    expect_equal(class(h@tree), "hdbscan")
+})                     
 
