@@ -19,7 +19,7 @@ dat <- peakOccuranceMatrix(as.matrix(dat))
 h <- hierarchialClustering(matrices = dat)
 #check class of output
 test_that("testing output class is correct", {
-    expect_equal(class(h), "hierarchy")
+    expect_equal(class(h)[1], "hierarchy")
 })
 #check class of tree
 test_that("testing", {
@@ -27,7 +27,7 @@ test_that("testing", {
 })
 #check class of distances
 test_that("testing", {
-    expect_equal(class(h@distances), "dist")
+    expect_equal(class(htest@distances), "dist")
 })
 #check hclust type
 test_that("testing", {
