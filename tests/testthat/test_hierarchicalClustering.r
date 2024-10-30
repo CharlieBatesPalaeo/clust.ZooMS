@@ -14,9 +14,9 @@ dat <- data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spectra5","
        X810 = c(0,0,0,0,0,0),
        X811 = c(1,1,1,1,1,1),
        Class = rep("Unknown", 6))
-dat <- peakOccuranceMatrix(as.matrix(expectedDat1))
+dat <- peakOccuranceMatrix(as.matrix(dat))
 
-h <- hierarchialClustering(matrices = expectedDat1)
+h <- hierarchialClustering(matrices = dat)
 #check class of output
 test_that("testing output class is correct", {
     expect_equal(class(h), "hierarchy")
