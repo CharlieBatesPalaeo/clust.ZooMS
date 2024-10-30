@@ -29,7 +29,7 @@ setMethod("hierarchialClustering",
         hierarchy <- hclust(distances,
                         method = clusteringMethod[2])
     } else if (clusteringMethod == "diana") {
-        hierarchy <- diana(distances)
+        hierarchy <- cluster::diana(distances)
     } else if (clusteringMethod == "hdbscan") {
         hierarchy <- hdbscan(distances, minPts = 2)
     } else {
