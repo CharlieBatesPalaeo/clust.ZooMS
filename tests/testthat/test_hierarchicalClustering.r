@@ -27,7 +27,7 @@ test_that("testing", {
 })
 #check class of distances
 test_that("testing", {
-    expect_equal(class(htest@distances), "dist")
+    expect_equal(class(h@distances), "dist")
 })
 #check hclust type
 test_that("testing", {
