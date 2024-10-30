@@ -38,8 +38,11 @@ test_that("testing", {
     expect_equal(class(h@tree$dist.method), "euclidean")
 })
 
+test_that("testing", {
+    expect_equal(class(h@tree$dist.method), "euclidean")
+})
 ##different distance metric
-
+test
 ##different hclust method
 
 ##hdbscan
