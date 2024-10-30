@@ -39,7 +39,7 @@ test_that("testing", {
 })
 
 ##different distance metric
-test
+
 ##different hclust method
 
 ##hdbscan

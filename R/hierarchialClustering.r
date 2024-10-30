@@ -37,6 +37,7 @@ setMethod("hierarchialClustering",
              "'diana', or 'hdbscan'."))
     }
     #format as class hierarchy#
-    hierarchy <- hierarchy(tree = hierarchy,
-                           distances = distances)
+    h <- hierarchy(tree = hierarchy,
+                   distances = distances)
+    return(h)
 })
