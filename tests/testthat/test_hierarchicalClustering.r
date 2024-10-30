@@ -59,7 +59,7 @@ h <- hierarchialClustering(matrices = dat,
                            clusteringMethod = "diana")
 #check class of tree
 test_that("testing", {
-    expect_equal(class(h@tree), "diana")
+    expect_equal(class(h@tree)[1], "diana")
 })
 ##hdbscan
 h <- hierarchialClustering(matrices = dat,
