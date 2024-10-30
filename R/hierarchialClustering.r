@@ -31,7 +31,7 @@ setMethod("hierarchialClustering",
     } else if (clusteringMethod == "diana") {
         hierarchy <- cluster::diana(distances)
     } else if (clusteringMethod == "hdbscan") {
-        hierarchy <- hdbscan(distances, minPts = 2)
+        hierarchy <- dbscan::hdbscan(distances, minPts = 2)
     } else {
         stop(paste("clusteringMethod is not valid. Must be 'agnes',",
              "'diana', or 'hdbscan'."))
