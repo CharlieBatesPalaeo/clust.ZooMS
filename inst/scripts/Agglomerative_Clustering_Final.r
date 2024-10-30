@@ -495,22 +495,24 @@ setMethod("getFinalSolution",
   finalSolution <- selectedSolutions[[1]]
   #list for extra splits of interest#
   extraSplits <- list()
-  #for rest of selected solutions#
-  for (i in 2:length(selectedSolutions)) {
-    #index of next solution in clusteringSolutions#
-    nextSolutionIndex <- which(sapply(clusteringSolutions$solutions,
-                                      identical,
-                                      selectedSolutions[[i]]))
-    #collate clustering solutions#
-    newSolution <- .collateSolutions(selectedSolution1 = finalSolution,
-                                     selectedSolution2 = selectedSolutions[[i]],
-                                     preSelectedSolution2 = clusteringSolutions$solutions[[nextSolutionIndex-1]])
-    #update final Solution if clustering solution has been returned#
-    if (min(unique(newSolution)) != 0) {
-      finalSolution <- newSolution
-    #add extra split to list if extra split vector has been returned#
-    } else {
-      extraSplits <- append(extraSplits, list(newSolution))
+  #for rest of selected solutions (if present)#
+  if (length(selectedSolutions) > 1) {
+    for (i in 2:length(selectedSolutions)) {
+      #index of next solution in clusteringSolutions#
+      nextSolutionIndex <- which(sapply(clusteringSolutions$solutions,
+                                        identical,
+                                        selectedSolutions[[i]]))
+      #collate clustering solutions#
+      newSolution <- .collateSolutions(selectedSolution1 = finalSolution,
+                                       selectedSolution2 = selectedSolutions[[i]],
+                                       preSelectedSolution2 = clusteringSolutions$solutions[[nextSolutionIndex-1]])
+      #update final Solution if clustering solution has been returned#
+      if (min(unique(newSolution)) != 0) {
+        finalSolution <- newSolution
+      #add extra split to list if extra split vector has been returned#
+      } else {
+        extraSplits <- append(extraSplits, list(newSolution))
+      }
     }
   }
   #set cluster labels to 1:k#
