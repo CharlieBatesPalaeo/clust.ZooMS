@@ -80,7 +80,7 @@ dat2 <- data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spectra5",
                       X811 = c(1,1,1,1,1,1),
                       Class = rep("Unknown", 6))
 dat2 <- peakOccuranceMatrix(as.matrix(dat2))
-datAll <- peakOccuranceMatrixList(matrices = list(dat1, dat2),
+datAll <- peakOccuranceMatrixList(matrices = list(dat, dat2),
                                   names = c("dataset1.csv", "dataset2.csv"))
 h <- hierarchicalClustering(matrices = datAll)
 
