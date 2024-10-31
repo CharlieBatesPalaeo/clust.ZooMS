@@ -16,7 +16,7 @@ dat <- data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spectra5","
        Class = rep("Unknown", 6))
 dat <- peakOccuranceMatrix(as.matrix(dat))
 
-h <- hierarchialClustering(matrices = dat)
+h <- hierarchicalClustering(matrices = dat)
 #check class of output
 test_that("testing output class is correct", {
     expect_equal(class(h)[1], "hierarchy")
@@ -39,7 +39,7 @@ test_that("testing", {
 })
 
 ##different distance metric
-h <- hierarchialClustering(matrices = dat,
+h <- hierarchicalClustering(matrices = dat,
                            distanceMetric = "binary")
 #check distance method
 test_that("testing", {
@@ -47,7 +47,7 @@ test_that("testing", {
 })
 
 ##different hclust method
-h <- hierarchialClustering(matrices = dat,
+h <- hierarchicalClustering(matrices = dat,
                            clusteringMethod = c("agnes", "single"))
 #check clustering method
 test_that("testing", {
@@ -55,14 +55,14 @@ test_that("testing", {
 })
 
 ##diana
-h <- hierarchialClustering(matrices = dat,
+h <- hierarchicalClustering(matrices = dat,
                            clusteringMethod = "diana")
 #check class of tree
 test_that("testing", {
     expect_equal(class(h@tree)[1], "diana")
 })
 ##hdbscan
-h <- hierarchialClustering(matrices = dat,
+h <- hierarchicalClustering(matrices = dat,
                            clusteringMethod = "hdbscan")
 test_that("testing", {
     expect_equal(class(h@tree), "hdbscan")
@@ -82,7 +82,7 @@ dat2 <- data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spectra5",
 dat2 <- peakOccuranceMatrix(as.matrix(dat2))
 datAll <- peakOccuranceMatrixList(matrices = list(expectedDat1, expectedDat2),
                                   names = c("dataset1.csv", "dataset2.csv"))
-h <- hierarchialClustering(matrices = datAll)
+h <- hierarchicalClustering(matrices = datAll)
 
 #check class of output
 test_that("testing output class is correct", {

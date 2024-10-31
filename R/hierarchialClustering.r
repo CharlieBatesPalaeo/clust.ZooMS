@@ -2,7 +2,7 @@
 #' 
 
 #generic function
-hierarchialClustering <- function(matrices,
+hierarchicalClustering <- function(matrices,
                                   distanceMetric = "euclidean",
                                   clusteringMethod = c("agnes", "average")) {
   message(paste("ERROR: 'matrix' must be of class 'peakOccuranceMatrix'",
@@ -10,7 +10,7 @@ hierarchialClustering <- function(matrices,
 }
 
 #method for single dataset#
-setMethod("hierarchialClustering",
+setMethod("hierarchicalClustering",
           signature = c(matrices = "peakOccuranceMatrix"),
           definition = function(matrices,
                                 distanceMetric,
