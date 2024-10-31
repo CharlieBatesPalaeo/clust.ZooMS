@@ -18,6 +18,8 @@
 #' 
 #' @details Default settings are those recommended for best results (see Bates...).
 #' 
+#' @references Bates, C. & Buckley, M. (...)...
+#' 
 #' @examples hierarchicalClustering(matrices = peakOccuranceMatrix)
 #' 
 #' hierarchicalClustering(matrices = peakOccuranceMatrix,
