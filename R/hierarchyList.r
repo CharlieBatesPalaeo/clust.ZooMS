@@ -3,8 +3,9 @@
 #' Contains multiple 'peakOccuranceMatrix' objects.
 #' 
 #' @slot hierarchies A list of hierarchies
-#' @slot names A vector of names for corresponding peak-occurance matrices (inherited from 'peakOccuranceMatrix' object).
+#' @slot names A vector of names for corresponding hierarchies (inherited from 'peakOccuranceMatrix' object).
 
+#class definition
 hierarchyList <- setClass("hierarchyList",
                           slots = c(hierarchies = "list",
                                     names = "character")
