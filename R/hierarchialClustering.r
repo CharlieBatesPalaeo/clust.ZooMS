@@ -1,6 +1,33 @@
-#'
+#' Perform Hierarchical Clustering on Peak-Occurance Matrices
 #' 
+#' This function performs the requested hierarchical clustering on the inputted
+#' peak-occurance matrices, outputting both clustering objects and distances
+#' objects.
+#' 
+#' @param matrices An object of class 'peakOccuranceMatrix' or 'peakOccuranceMatrixList'.
+#' @param distanceMetric OPTIONAL: A character string. Specifies the distance metric used to calculate
+#'  the distances between spectra. As per the function used ([stats::dist()]), must be one of 
+#'  "euclidean", "maximum", "manhattan", "canberra", "binary" or "minkowski". default is "euclidean".
+#' @param clusterMethod A character string or vector of character strings. Specifies the
+#'  clustering method to be performed. Must be one of "agnes" (see [stats::hclust()]), "diana"
+#'  (see [cluster::diana()]), or "hdbscan" (see [dbscan::hdbscan()]). In the case of "agnes",
+#'  the method for inter-cluster distance calculation must also be specified (format as c("agnes", "x")).
+#'  As per the function used, must be one of "ward.D", "ward.D2", "single", "complete",
+#'  "average" (= UPGMA), "mcquitty" (= WPGMA), "median" (= WPGMC) or "centroid" (= UPGMC). default is
+#'  c("agnes", "average").
+#' 
+#' @details Default settings are those recommended for best results (see Bates...).
+#' 
+#' @examples hierarchicalClustering(matrices = peakOccuranceMatrix)
+#' 
+#' hierarchicalClustering(matrices = peakOccuranceMatrix,
+#'                        distanceMetric = "binary",
+#'                        clusteringMethod = c("agnes", "single"))
+#' 
+#' hierarchicalClustering(matrices = peakOccuranceMatrix,
+#'                        clusteringMethod = "diana")
 
+#' @export
 #generic function
 hierarchicalClustering <- function(matrices,
                                   distanceMetric = "euclidean",

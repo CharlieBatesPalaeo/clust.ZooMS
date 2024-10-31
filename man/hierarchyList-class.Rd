@@ -13,6 +13,6 @@ Contains multiple 'peakOccuranceMatrix' objects.
 \describe{
 \item{\code{hierarchies}}{A list of hierarchies}
 
-\item{\code{names}}{A vector of names for corresponding peak-occurance matrices.}
+\item{\code{names}}{A vector of names for corresponding peak-occurance matrices (inherited from 'peakOccuranceMatrix' object).}
 }}
 
