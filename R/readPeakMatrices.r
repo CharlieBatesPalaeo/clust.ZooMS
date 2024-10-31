@@ -10,6 +10,7 @@
 #'  Defaults to NULL (names of original '.csv' files will be used).
 #' @return 'peakOccuranceMatrix'(see [peakOccuranceMatrix()]) or 'peakOccuranceMatrixList'
 #'  (see [peakOccuranceMatrixList()]).
+#' 
 #' @examples readPeakMatrices(matrixDir = pathToMatrices)
 #' 
 #' readPeakMatrices(matrixDir = pathToMatrices, names = c("dataset1", "dataset2", "dataset3"))
