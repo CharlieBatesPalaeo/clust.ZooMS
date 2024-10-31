@@ -51,7 +51,7 @@ setMethod("hierarchicalClustering",
     #for all datasets#
     hList <- lapply(matrices@matrices, function(x) {
         #perform clustering#
-        h <- hierarchialClustering(matrices = x,
+        h <- hierarchicalClustering(matrices = x,
                                    distanceMetric = distanceMetric,
                                    clusteringMethod = clusteringMethod)
     })
