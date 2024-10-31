@@ -41,3 +41,23 @@ setMethod("hierarchialClustering",
                    distances = distances)
     return(h)
 })
+
+#method for multiple datasets
+setMethod("hierarchicalClustering",
+          signature = c(matrices = "peakOccuranceMatrixList"),
+          definition = function(matrices,
+                                distanceMetric,
+                                clusteringMethod) {
+    #for all datasets#
+    hList <- lapply(matrices@matrices, function(x) {
+        #perform clustering#
+        h <- hierarchialClustering(matrices = x,
+                                   distanceMetric = distanceMetric,
+                                   clusteringMethod = clusteringMethod)
+    })
+    #format as class hierarchyList#
+    hList <- hierarchyList(hierarchies = hList,
+                           names = matrices@names)
+    #return
+    return(hList)
+})
