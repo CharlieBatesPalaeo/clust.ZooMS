@@ -43,3 +43,6 @@ hierarchicalClustering(matrices = peakOccuranceMatrix,
 hierarchicalClustering(matrices = peakOccuranceMatrix,
                        clusteringMethod = "diana")
 }
+\references{
+Bates, C. & Buckley, M. (...)...
+}
