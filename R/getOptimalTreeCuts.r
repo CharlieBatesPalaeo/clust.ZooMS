@@ -4,7 +4,8 @@
 #'  for all possible levels of K. These clustering solutions are computed
 #'  in a way that optimises Silhouette Width at each step.
 #' 
-#' @param hierarchies An object of class 'hierarchy' or 'hierarchyList'.
+#' @param hierarchies An object of class 'hierarchy' or 'hierarchyList' (outputs
+#'  of [hierarchicalClustering()]).
 #' 
 #' @return 'clusteringSolutions' (see [clusteringSolutions()]) or
 #'  'clusteringSolutionsList' (see [clusteringSolutionsList()]).
