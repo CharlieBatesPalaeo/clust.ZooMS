@@ -5,7 +5,7 @@
 ###single dataset
 #set-up
 dat <- data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spectra5","spectra6"),
-       X801 = c(0,0,0,0,0,0),
+       X801 = c(0,0,1,0,0,0),
        X802 = c(0,1,0,0,1,0),
        X803 = c(0,0,0,1,0,0),
        X805 = c(0,0,1,0,0,0), 
