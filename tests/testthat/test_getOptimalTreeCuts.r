@@ -34,6 +34,7 @@ test_that("testing length of sil widths", {
 ##testing diana
 h <- hierarchicalClustering(matrices = dat,
                             clusteringMethod = "diana")
+cuts <- getOptimalTreeCuts(hierarchies = h)
 test_that("testing output class is correct", {
     expect_equal(class(cuts)[1], "clusteringSolutions")
 })
@@ -41,6 +42,7 @@ test_that("testing output class is correct", {
 ##testing hsbscan
 h <- hierarchicalClustering(matrices = dat,
                             clusteringMethod = "hdbscan")
+cuts <- getOptimalTreeCuts(hierarchies = h)
 test_that("testing output class is correct", {
     expect_equal(class(cuts)[1], "clusteringSolutions")
 })
