@@ -1,0 +1,72 @@
+#' Fun
+
+
+#sub-function for obtaining next optimal split
+.optimalCut <- function(distances, currentSolution, branchesToSplit) {
+    possibleSolutions <- list()
+    meanSilWidths <- c()
+    possibleBranches <- list()
+    #for all branches
+    for (i in seq_along(branchesToSplit)) {
+        #progress clustering solution
+        cut <- cutree(branchesToSplit[[i]], k = 2)
+        nextSolution <- currentSolution
+        nextSolution[as.numeric(names(cut))] <- cut + max(nextSolution)
+        #calculate mean silhouette width
+        silWidths <- silhouette(nextSolution, dist = distances)
+        print(mean(silWidths[,3]))
+        #replace split branch with sub-branches (that can be split be further)
+        nextBranches <- branchesToSplit
+        nextBranches[[i]] <- NULL
+        for (x in seq_along(branchesToSplit[[i]])) {
+            #only keep if of length 2 (has sub-branches)
+            if (length(branchesToSplit[[i]][[x]]) == 2) {
+                nextBranches <- append(nextBranches, list(branchesToSplit[[i]][[x]]))
+            }
+        }
+        #add to lists for possible splits#
+        possibleSolutions <- append(possibleSolutions, list(nextSolution)) #solution
+        meanSilWidths <- append(meanSilWidths, mean(silWidths[,3])) #meanSilWidth
+        possibleBranches <- append(possibleBranches, list(nextBranches))
+    }
+    #only return solution with highest mean silhouette width
+    return(list(solution = possibleSolutions[[which.max(meanSilWidths)]],
+                meanSilWidth = max(meanSilWidths),
+                branchesToSplit = possibleBranches[[which.max(meanSilWidths)]]))
+}
+
+#' @export
+#generic function
+getOptimalTreeCuts <- function(hierarchies) {
+    message(paste("ERROR: 'matrices' and 'hierarchies' must be of class 'peakOccuranceMatrix'/",
+                  "'peakOccuranceMatrixList' and 'hierarchy'/'hierarchyList' respectively"))
+}
+
+#method for single dataset
+setMethod("getOptimalTreeCuts",
+          signature = c(hierarchies = "hierarchy"),
+          definition = function(hierarchies) {
+    #convert hierarchy to dendrogram#
+    h <- as.dendrogram(hierarchies@tree)        
+    #lists to fill
+    optimalCuts <- list(rep(1,
+                            length(order.dendrogram(h))))
+    meanSilWidths <- c()
+    #record of what tree exploration
+    branchesToSplit <- list(h)
+    #for all levels of K#
+    for (i in 1:(length(optimalCuts[[1]])-1)) {
+        nextSolution <- .optimalCut(distances = hierarchies$distances,
+                                    currentSolution = optimalCuts[[i]],
+                                    branchesToSplit = branchesToSplit)
+        #append to list#
+        optimalCuts <- append(optimalCuts, nextSolution$solution)
+        meanSilWidths <- append(meanSilWidths, nextSolution$meanSilWidth,)
+        #overwrite branchesToSplit#
+        branchesToSplit <- nextSolution$branchesToSplit
+    }
+    #format as class 'clusteringSolutions'
+    output <- clusteringSolutions(solutions = optimalCuts,
+                                  meanSilWidths = meanSilWidths)
+    return(output)
+})
