@@ -15,7 +15,8 @@ dat <- data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spectra5","
        Class = rep("Unknown", 6))
 dat <- peakOccuranceMatrix(as.matrix(dat))
 h <- hierarchicalClustering(matrices = dat)
-
+print(h@tree)
+plot(h@tree)
 cuts <- getOptimalTreeCuts(hierarchies = h)
 #check class of output
 test_that("testing output class is correct", {
