@@ -16,6 +16,8 @@
 #'  "average" (= UPGMA), "mcquitty" (= WPGMA), "median" (= WPGMC) or "centroid" (= UPGMC). default is
 #'  c("agnes", "average").
 #' 
+#' @return 'hierachy' (see [hierarchy()]) or 'hierarchyList' (see [hierarchyList()]).
+#' 
 #' @details Default settings are those recommended for best results (see Bates...).
 #' 
 #' @references Bates, C. & Buckley, M. (...)...
