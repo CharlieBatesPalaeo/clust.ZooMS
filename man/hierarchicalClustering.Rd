@@ -25,6 +25,9 @@ As per the function used, must be one of "ward.D", "ward.D2", "single", "complet
 "average" (= UPGMA), "mcquitty" (= WPGMA), "median" (= WPGMC) or "centroid" (= UPGMC). default is
 c("agnes", "average").}
 }
+\value{
+'hierachy' (see \code{\link[=hierarchy]{hierarchy()}}) or 'hierarchyList' (see \code{\link[=hierarchyList]{hierarchyList()}}).
+}
 \description{
 This function performs the requested hierarchical clustering on the inputted
 peak-occurance matrices, outputting both clustering objects and distances
