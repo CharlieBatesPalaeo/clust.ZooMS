@@ -7,7 +7,8 @@
 getOptimalTreeCuts(hierarchies)
 }
 \arguments{
-\item{hierarchies}{An object of class 'hierarchy' or 'hierarchyList'.}
+\item{hierarchies}{An object of class 'hierarchy' or 'hierarchyList' (outputs
+of \code{\link[=hierarchicalClustering]{hierarchicalClustering()}}).}
 }
 \value{
 'clusteringSolutions' (see \code{\link[=clusteringSolutions]{clusteringSolutions()}}) or

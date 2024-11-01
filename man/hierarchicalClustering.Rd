@@ -11,7 +11,8 @@ hierarchicalClustering(
 )
 }
 \arguments{
-\item{matrices}{An object of class 'peakOccuranceMatrix' or 'peakOccuranceMatrixList'.}
+\item{matrices}{An object of class 'peakOccuranceMatrix' or 'peakOccuranceMatrixList' (outputs of
+\code{\link[=readPeakMatrices]{readPeakMatrices()}}).}
 
 \item{distanceMetric}{OPTIONAL: A character string. Specifies the distance metric used to calculate
 the distances between spectra. As per the function used (\code{\link[stats:dist]{stats::dist()}}), must be one of
