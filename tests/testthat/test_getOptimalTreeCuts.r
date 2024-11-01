@@ -19,7 +19,7 @@ h <- hierarchicalClustering(matrices = dat)
 cuts <- getOptimalTreeCuts(hierarchies = h)
 #check class of output
 test_that("testing output class is correct", {
-    expect_equal(class(h)[1], "clusteringSolutions")
+    expect_equal(class(cuts)[1], "clusteringSolutions")
 })
 #check length of slots
 test_that("testing length of solutions", {
