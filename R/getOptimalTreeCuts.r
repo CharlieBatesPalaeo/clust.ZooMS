@@ -52,7 +52,7 @@ setMethod("getOptimalTreeCuts",
         nextSolution <- currentSolution
         nextSolution[as.numeric(names(cut))] <- cut + max(nextSolution)
         #calculate mean silhouette width
-        silWidths <- silhouette(nextSolution, dist = distances)
+        silWidths <- cluster::silhouette(nextSolution, dist = distances)
         #replace split branch with sub-branches (that can be split be further)
         nextBranches <- branchesToSplit
         nextBranches[[i]] <- NULL
