@@ -12,7 +12,13 @@ setMethod("getOptimalTreeCuts",
           signature = c(hierarchies = "hierarchy"),
           definition = function(hierarchies) {
     #convert hierarchy to dendrogram#
-    h <- as.dendrogram(hierarchies@tree)        
+    #different for hdbscan#
+    if (class(hierarchies@tree)[1] == "hdbscan") {
+        h <- as.dendrogram(hierarchies@tree$hc)  
+    } else {
+       h <- as.dendrogram(hierarchies@tree)        
+
+    }
     #lists to fill
     optimalCuts <- list(rep(1,
                             length(order.dendrogram(h))))
@@ -38,6 +44,21 @@ setMethod("getOptimalTreeCuts",
     output <- clusteringSolutions(solutions = optimalCuts,
                                   meanSilWidths = meanSilWidths)
     return(output)
+})
+
+#method for multiple datasets
+setMethod("getOptimalTreeCuts",
+          signature = c(hierarchies = "hierarchyList"),
+          definition = function(hierarchies) {
+    #for all datasets
+    cutsList <- lapply(hierarchies@hierarchies, function(x) {
+        cuts <- getOptimalTreeCuts(hierarchies = x)
+    })
+    #format as class 'clusteringSolutionsList'
+    cutsList <- clusteringSolutionsList(solutionsList = cutsList,
+                                        names = hierarchies@names)
+    #return
+    return(cutsList)
 })
 
 #sub-function for obtaining next optimal split

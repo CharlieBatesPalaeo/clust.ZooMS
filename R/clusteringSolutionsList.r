@@ -7,6 +7,6 @@
 
 #class definition
 clusteringSolutionsList <- setClass("clusteringSolutionsList",
-                                    slots = c(solutionLists = "list",
+                                    slots = c(solutionsList = "list",
                                               names = "character")
 )
