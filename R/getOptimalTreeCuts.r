@@ -1,4 +1,4 @@
-#' Fun
+#' Function
 
 
 #sub-function for obtaining next optimal split
@@ -14,7 +14,6 @@
         nextSolution[as.numeric(names(cut))] <- cut + max(nextSolution)
         #calculate mean silhouette width
         silWidths <- silhouette(nextSolution, dist = distances)
-        print(mean(silWidths[,3]))
         #replace split branch with sub-branches (that can be split be further)
         nextBranches <- branchesToSplit
         nextBranches[[i]] <- NULL
@@ -26,7 +25,11 @@
         }
         #add to lists for possible splits#
         possibleSolutions <- append(possibleSolutions, list(nextSolution)) #solution
-        meanSilWidths <- append(meanSilWidths, mean(silWidths[,3])) #meanSilWidth
+        if (length(silWidths) > 1) { #meanSilWidth
+            meanSilWidths <- append(meanSilWidths, mean(silWidths[,3])) #mean if not NA
+        } else {
+            meanSilWidths <- append(meanSilWidths, 0) #0 if NA            
+        }
         possibleBranches <- append(possibleBranches, list(nextBranches))
     }
     #only return solution with highest mean silhouette width
@@ -51,16 +54,20 @@ setMethod("getOptimalTreeCuts",
     #lists to fill
     optimalCuts <- list(rep(1,
                             length(order.dendrogram(h))))
-    meanSilWidths <- c()
+    meanSilWidths <- c(0)
     #record of what tree exploration
     branchesToSplit <- list(h)
     #for all levels of K#
     for (i in 1:(length(optimalCuts[[1]])-1)) {
-        nextSolution <- .optimalCut(distances = hierarchies$distances,
+        #update user on progress#
+        message(paste("computing optimal clustering solution",
+                      "for k =",
+                      i))
+        nextSolution <- .optimalCut(distances = hierarchies@distances,
                                     currentSolution = optimalCuts[[i]],
                                     branchesToSplit = branchesToSplit)
         #append to list#
-        optimalCuts <- append(optimalCuts, nextSolution$solution)
+        optimalCuts <- append(optimalCuts, list(nextSolution$solution))
         meanSilWidths <- append(meanSilWidths, nextSolution$meanSilWidth,)
         #overwrite branchesToSplit#
         branchesToSplit <- nextSolution$branchesToSplit
