@@ -40,6 +40,21 @@ setMethod("getOptimalTreeCuts",
     return(output)
 })
 
+#method for multiple datasets
+setMethod("getOptimalTreeCuts",
+          signature = c(hierarchies = "hierarchyList"),
+          definition = function(hierarchies) {
+    #for all datasets
+    cutsList <- lapply(hierarchies@hierarchies, function(x) {
+        cuts <- getOptimalTreeCuts(hierarchies = x)
+    })
+    #format as class 'clusteringSolutionsList'
+    cutsList <- clusteringSolutionsList(solutionsList = cutsList,
+                                        names = hierarchies@names)
+    #return
+    return(cutsList)
+})
+
 #sub-function for obtaining next optimal split
 .optimalCut <- function(distances, currentSolution, branchesToSplit) {
     possibleSolutions <- list()
