@@ -13,7 +13,7 @@ setMethod("getOptimalTreeCuts",
           definition = function(hierarchies) {
     #convert hierarchy to dendrogram#
     #different for hdbscan#
-    if (class(hierarchies@tree) == "hdbscan") {
+    if (class(hierarchies@tree)[1] == "hdbscan") {
         h <- as.dendrogram(hierarchies@tree$hc)  
     } else {
        h <- as.dendrogram(hierarchies@tree)        
