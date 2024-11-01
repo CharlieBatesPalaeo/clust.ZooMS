@@ -4,7 +4,8 @@
 #' peak-occurance matrices, outputting both clustering objects and distances
 #' objects.
 #' 
-#' @param matrices An object of class 'peakOccuranceMatrix' or 'peakOccuranceMatrixList'.
+#' @param matrices An object of class 'peakOccuranceMatrix' or 'peakOccuranceMatrixList' (outputs of
+#'  [readPeakMatrices()]).
 #' @param distanceMetric OPTIONAL: A character string. Specifies the distance metric used to calculate
 #'  the distances between spectra. As per the function used ([stats::dist()]), must be one of 
 #'  "euclidean", "maximum", "manhattan", "canberra", "binary" or "minkowski". default is "euclidean".
@@ -15,6 +16,8 @@
 #'  As per the function used, must be one of "ward.D", "ward.D2", "single", "complete",
 #'  "average" (= UPGMA), "mcquitty" (= WPGMA), "median" (= WPGMC) or "centroid" (= UPGMC). default is
 #'  c("agnes", "average").
+#' 
+#' @return 'hierachy' (see [hierarchy()]) or 'hierarchyList' (see [hierarchyList()]).
 #' 
 #' @details Default settings are those recommended for best results (see Bates...).
 #' 

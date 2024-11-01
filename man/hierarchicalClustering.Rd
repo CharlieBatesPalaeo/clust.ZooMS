@@ -11,7 +11,8 @@ hierarchicalClustering(
 )
 }
 \arguments{
-\item{matrices}{An object of class 'peakOccuranceMatrix' or 'peakOccuranceMatrixList'.}
+\item{matrices}{An object of class 'peakOccuranceMatrix' or 'peakOccuranceMatrixList' (outputs of
+\code{\link[=readPeakMatrices]{readPeakMatrices()}}).}
 
 \item{distanceMetric}{OPTIONAL: A character string. Specifies the distance metric used to calculate
 the distances between spectra. As per the function used (\code{\link[stats:dist]{stats::dist()}}), must be one of
@@ -24,6 +25,9 @@ the method for inter-cluster distance calculation must also be specified (format
 As per the function used, must be one of "ward.D", "ward.D2", "single", "complete",
 "average" (= UPGMA), "mcquitty" (= WPGMA), "median" (= WPGMC) or "centroid" (= UPGMC). default is
 c("agnes", "average").}
+}
+\value{
+'hierachy' (see \code{\link[=hierarchy]{hierarchy()}}) or 'hierarchyList' (see \code{\link[=hierarchyList]{hierarchyList()}}).
 }
 \description{
 This function performs the requested hierarchical clustering on the inputted
