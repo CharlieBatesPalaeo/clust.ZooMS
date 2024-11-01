@@ -15,7 +15,6 @@ dat <- data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spectra5","
        Class = rep("Unknown", 6))
 dat <- peakOccuranceMatrix(as.matrix(dat))
 h <- hierarchicalClustering(matrices = dat)
-print(h@tree$merge)
 
 cuts <- getOptimalTreeCuts(hierarchies = h)
 #check class of output
