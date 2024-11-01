@@ -12,7 +12,13 @@ setMethod("getOptimalTreeCuts",
           signature = c(hierarchies = "hierarchy"),
           definition = function(hierarchies) {
     #convert hierarchy to dendrogram#
-    h <- as.dendrogram(hierarchies@tree)        
+    #different for hdbscan#
+    if (class(hierarchies@tree) == "hdbscan") {
+        h <- as.dendrogram(hierarchies@tree$hc)  
+    } else {
+       h <- as.dendrogram(hierarchies@tree)        
+
+    }
     #lists to fill
     optimalCuts <- list(rep(1,
                             length(order.dendrogram(h))))
