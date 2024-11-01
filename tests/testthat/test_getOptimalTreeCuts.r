@@ -3,6 +3,7 @@
 ##################################################
 
 ###single dataset
+##testing with defaults
 #set-up
 dat <- data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spectra5","spectra6"),
        X801 = c(0,0,1,0,0,0),
@@ -28,6 +29,20 @@ test_that("testing length of solutions", {
 
 test_that("testing length of sil widths", {
     expect_equal(length(cuts@meanSilWidths),nrow(dat))
+})
+
+##testing diana
+h <- hierarchicalClustering(matrices = dat,
+                            clusteringMethod = "diana")
+test_that("testing output class is correct", {
+    expect_equal(class(cuts)[1], "clusteringSolutions")
+})
+
+##testing hsbscan
+h <- hierarchicalClustering(matrices = dat,
+                            clusteringMethod = "hdbscan")
+test_that("testing output class is correct", {
+    expect_equal(class(cuts)[1], "clusteringSolutions")
 })
 
 ###multiple datasets
