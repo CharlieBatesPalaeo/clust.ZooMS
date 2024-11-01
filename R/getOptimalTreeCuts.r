@@ -48,7 +48,7 @@ setMethod("getOptimalTreeCuts",
     #for all branches
     for (i in seq_along(branchesToSplit)) {
         #progress clustering solution
-        cut <- cutree(branchesToSplit[[i]], k = 2)
+        cut <- dendextend::cutree(branchesToSplit[[i]], k = 2)
         nextSolution <- currentSolution
         nextSolution[as.numeric(names(cut))] <- cut + max(nextSolution)
         #calculate mean silhouette width
