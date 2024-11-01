@@ -29,3 +29,29 @@ test_that("testing length of solutions", {
 test_that("testing length of sil widths", {
     expect_equal(length(cuts@meanSilWidths),nrow(dat))
 })
+
+###multiple datasets
+#set-up
+dat2 <- data.frame(X = c("spectra1","spectra2","spectra3","spectra4","spectra5","spectra6"),
+                      X801 = c(0,1,0,0,0,0),
+                      X802 = c(0,0,1,0,0,0),
+                      X803 = c(1,0,0,0,0,1),
+                      X805 = c(0,0,1,0,1,0), 
+                      X807 = c(1,1,1,1,1,1),
+                      X810 = c(0,0,0,0,0,0),
+                      X811 = c(1,1,1,1,1,1),
+                      Class = rep("Unknown", 6))
+dat2 <- peakOccuranceMatrix(as.matrix(dat2))
+datAll <- peakOccuranceMatrixList(matrices = list(dat, dat2),
+                                  names = c("dataset1.csv", "dataset2.csv"))
+h <- hierarchicalClustering(matrices = datAll)
+
+cuts <- getOptimalTreeCuts(hierarchies = h)
+#check class of output
+test_that("testing output class is correct", {
+    expect_equal(class(cuts)[1], "clusteringSolutionsList")
+})
+#check names are inherited correctly
+test_that("testing output class is correct", {
+    expect_equal(cuts@names, c("dataset1.csv", "dataset2.csv"))
+})
