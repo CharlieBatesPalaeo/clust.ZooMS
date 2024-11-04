@@ -141,7 +141,7 @@ setMethod("getFinalSolution",
         currentSol <- selectedSolutions[[i]]
         prevSol <- selectedSolutions[[i-1]]
         #get spectra in most-recently formed clusters
-        latestSplit <- MAX(currentSol,
+        latestSplit <- MoLE::MAX(currentSol,
                            rank = 1:2,
                            value = FALSE)
         #get cluster these spectra belong to in previous solution
@@ -178,7 +178,7 @@ setMethod("getFinalSolution",
     extraSplit <- rep(0, length(sol))
     #add clusters (1 and 2)
     for (i in 1:2) {
-        cluster <- MAX(sol,
+        cluster <- MoLE::MAX(sol,
                        rank = i,
                        value = FALSE)
         extraSplit[cluster] <- i
