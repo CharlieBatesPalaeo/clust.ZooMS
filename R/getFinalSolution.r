@@ -62,7 +62,7 @@ setMethod("getFinalSolution",
 .collateSolutions <- function(selectedSolutions) {
     #start at lowest selected K
     finalSolution <- selectedSolutions[[1]]
-    extraSplits
+    extraSplits <- list()
     #for the rest
     for (i in 2:length(selectedSolutions)) {
         currentSol <- selectedSolutions[[i]]
@@ -82,8 +82,8 @@ setMethod("getFinalSolution",
             next
         }
         #else describe extra split
-        .describeExtraSplit
-
+        extraSplit <- .describeExtraSplit(sol = currentSol)
+        extraSplits <- append(extraSplits, list(extraSplit))
     }
 }
 
