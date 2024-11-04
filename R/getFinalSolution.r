@@ -3,7 +3,110 @@
 
 #'@export
 getFinalSolution <- function(clusteringSolutions,
-                             cutOff = 0.85) {
+                             cutOff = 0.85,
+                             forceInclude = NULL) {
     message(paste("'clusteringSolutions' must be of class 'clusteringSolutions' or ",
                   "'clusteringSolutionList"))
+}
+
+#method for single dataset
+setMethod("getFinalSolution",
+          signature = c(clusteringSolutions = "clusteringSolutions"),
+          definition = function(clusteringSolutions,
+                                cutOff) {
+    #filter solutions
+    selectedSolutions <- .filterSolutions(clusteringSolutions = clusteringSolutions,
+                                          cutOff = cutOff,
+                                          forceInclude = forceInclude)
+    ##
+})
+
+
+
+
+#sub-function for selecting best-performing solutions
+.filterSolutions <- function(clusteringSolutions,
+                            cutOff,
+                            forceInclude = NULL) {
+    #indices of solutions with mean sil width > x% of highest
+    cutOff <- max(clusteringSolutions@meanSilWidths) * cutOff
+    aboveCutOff <- which(clusteringSolutions@meanSilWidths > cutOff)
+    #indices of solutions > previous
+    betterThanPrev <- unlist(sapply(seq_along(clusteringSolutions@solutions),
+                             FUN = function(x) {
+        #always keep 1st
+        if (x == 1){
+            return(x)
+            next
+        }
+        #keep if better than previous
+        if (clusteringSolutions@meanSilWidths[[x]] > clusteringSolutions@meanSilWidths[[x-1]]) {
+            return(x)
+        }        
+    }))
+    #solutions meeting both criteria
+    finalSelection <- intersect(aboveCutOff,
+                                betterThanPrev)
+    #add forced solutions
+    if (is.null(forceInclude) == FALSE) {
+        finalSelection <- c(finalSelection,
+                            forceInclude)
+    }
+    #correct order
+    finalSelection <- finalSelection[order(finalSelection)]
+    #return solutions
+    return(clusteringSolutions@solutions[finalSelection])
+}
+
+#sub-function for combining selection into final clustering solution
+.collateSolutions <- function(selectedSolutions) {
+    #start at lowest selected K
+    finalSolution <- selectedSolutions[[1]]
+    extraSplits
+    #for the rest
+    for (i in 2:length(selectedSolutions)) {
+        currentSol <- selectedSolutions[[i]]
+        prevSol <- selectedSolutions[[i-1]]
+        #get spectra in most-recently formed clusters
+        latestSplit <- MAX(currentSol,
+                           rank = 1:2,
+                           value = FALSE)
+        #get cluster these spectra belong to in previous solution
+        clusterPrev <- which(prevSol == unique(prevSol[latestSplit]))
+        #if same length ('older' cluster only split once between solutions)
+        if (clusterPrev == latestSplit) {
+            #update final solution
+            finalSolution <- .updateFinalSolution(finalSolution = finalSolution,
+                                                  splitToAdd = currentSol[latestSplit],
+                                                  indices = latestSplit)
+            next
+        }
+        #else describe extra split
+        .describeExtraSplit
+
+    }
+}
+
+#sub function for combining solutions
+.updateFinalSolution <- function(finalSolution, splitToAdd, indices) {
+    #update with new split
+    newFinalSolution <- finalSolution
+    newFinalSolution[indices] <- splitToAdd
+    #return
+    return(newFinalSolution)
+}
+
+#sub-function for describing extraCuts
+.describeExtraSplit <- function(sol) {
+    #blank (0) vector of length n
+    extraSplit <- rep(0, length(sol))
+    #add clusters (1 and 2)
+    for (i in 1:2) {
+        cluster <- MAX(sol,
+                       rank = i,
+                       value = FALSE)
+        extraSplit[cluster] <- i
+    }
+    #return
+    return(extraSplit)
 }
