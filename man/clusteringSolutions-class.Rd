@@ -6,7 +6,7 @@
 \alias{clusteringSolutions}
 \title{S4 Class for Single Dataset's Clustering Solutions}
 \description{
-Contains the optimal clustering solution (see \code{\link[=getOptimalTreeCuts]{getOptimalTreeCuts()}}) for a given dataset, at all levels of K, as well
+Contains the optimal clustering solutions (see \code{\link[=getOptimalTreeCuts]{getOptimalTreeCuts()}}) for a given dataset, at all levels of K, as well
 as associated silhouette width information.
 }
 \section{Slots}{
