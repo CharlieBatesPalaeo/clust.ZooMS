@@ -4,7 +4,7 @@
 #'@export
 getFinalSolution <- function(clusteringSolutions,
                              cutOff = 0.85,
-                             forceInclude = NULL) {
+                             forceInclude = NA) {
     message(paste("'clusteringSolutions' must be of class 'clusteringSolutions' or ",
                   "'clusteringSolutionList"))
 }
@@ -25,10 +25,29 @@ setMethod("getFinalSolution",
     return(finalSolution)
 })
 
+#method for multiple datasets
+setMethod("getFinalSolution",
+          signature = c(clusteringSolutions = "clusteringSolutionsList"),
+          definition = function(clusteringSolutions,
+                                cutOff,
+                                forceInclude) {
+    #for all datsets
+    finalSolutionsAll <- lapply(seq_along(clusteringSolutions@solutionsList),
+                                function(x) {
+        #get final solution
+        finalSolution <- getFinalSolution(clusteringSolutions = clusteringSolutions@solutionsList[[x]],
+                                          cutOff = cutOff,
+                                          forceInclude = forceInclude[clusteringSolutions@names[x]])
+    })
+    #format as class 'finalClusteringSolutionList'
+    finalSolutionsAll <- finalClusteringSolutionList(solutions = finalSolutionsAll,
+                                                    names = clusteringSolutions@names)
+})
+
 #sub-function for selecting best-performing solutions
 .filterSolutions <- function(clusteringSolutions,
                             cutOff,
-                            forceInclude = NULL) {
+                            forceInclude) {
     #indices of solutions with mean sil width > x% of highest
     cutOff <- max(clusteringSolutions@meanSilWidths) * cutOff
     aboveCutOff <- which(clusteringSolutions@meanSilWidths > cutOff)
@@ -49,7 +68,7 @@ setMethod("getFinalSolution",
     finalSelection <- intersect(aboveCutOff,
                                 betterThanPrev)
     #add forced solutions
-    if (is.null(forceInclude) == FALSE) {
+    if (is.na(forceInclude) == FALSE) {
         finalSelection <- c(finalSelection,
                             forceInclude)
     }
