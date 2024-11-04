@@ -57,7 +57,7 @@ cuts <- getOptimalTreeCuts(hierarchies = h)
 finalSol <- getFinalSolution(clusteringSolutions = cuts)
 #check class of output
 test_that("testing output class is correct", {
-    expect_equal(class(finalSol)[1], "clusteringSolutionsList")
+    expect_equal(class(finalSol)[1], "finalClusteringSolutionList")
 })
 #check names are inherited correctly
 test_that("testing output class is correct", {
