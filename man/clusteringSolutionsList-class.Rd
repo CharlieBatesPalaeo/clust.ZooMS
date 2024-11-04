@@ -11,7 +11,7 @@ Contains the optimal clustering solutions, for all levels of K, of multiple data
 \section{Slots}{
 
 \describe{
-\item{\code{solutionLists}}{A list of 'clusteringSolutions' objects}
+\item{\code{solutionLists}}{A list of 'clusteringSolutions' objects (see \code{\link[=clusteringSolutions]{clusteringSolutions()}}).}
 
 \item{\code{names}}{A character vector of names for corresponding solution lists (inherited from 'hierarchyList' object)}
 }}

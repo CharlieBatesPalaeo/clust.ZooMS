@@ -20,7 +20,8 @@ Imports:
     BBmisc,
     rcartocolor,
     dbscan,
-    cluster
+    cluster,
+    MoLE
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
