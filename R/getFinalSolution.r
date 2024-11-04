@@ -118,12 +118,3 @@ setMethod("getFinalSolution",
     #return
     return(extraSplit)
 }
-
-#testing
-a <- cuts@solutionsList[[1]]
-
-test <- .filterSolutions(clusteringSolutions = a, cutOff = 0.85)
-test[[1]]
-
-test <- getFinalSolution(clusteringSolutions = cuts@solutionsList[[2]],
-                         cutOff = 0.85)
