@@ -11,4 +11,4 @@
 #class definition
 finalClusteringSolution <- setClass("finalClusteringSolution",
                                     slots = c(solution = "numeric",
-                                              extraSplits = "numeric"))
+                                              extraSplits = "list"))
