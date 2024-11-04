@@ -13,16 +13,17 @@ getFinalSolution <- function(clusteringSolutions,
 setMethod("getFinalSolution",
           signature = c(clusteringSolutions = "clusteringSolutions"),
           definition = function(clusteringSolutions,
-                                cutOff) {
+                                cutOff,
+                                forceInclude) {
     #filter solutions
     selectedSolutions <- .filterSolutions(clusteringSolutions = clusteringSolutions,
                                           cutOff = cutOff,
                                           forceInclude = forceInclude)
-    ##
+    #compute final solution
+    finalSolution <- .collateSolutions(selectedSolutions = selectedSolutions)
+    #return
+    return(finalSolution)
 })
-
-
-
 
 #sub-function for selecting best-performing solutions
 .filterSolutions <- function(clusteringSolutions,
@@ -63,8 +64,12 @@ setMethod("getFinalSolution",
     #start at lowest selected K
     finalSolution <- selectedSolutions[[1]]
     extraSplits <- list()
-    #for the rest
     for (i in 2:length(selectedSolutions)) {
+        #break if one solution selected
+        if (length(selectedSolutions) == 1) {
+            break
+        }
+        #if not
         currentSol <- selectedSolutions[[i]]
         prevSol <- selectedSolutions[[i-1]]
         #get spectra in most-recently formed clusters
@@ -74,7 +79,7 @@ setMethod("getFinalSolution",
         #get cluster these spectra belong to in previous solution
         clusterPrev <- which(prevSol == unique(prevSol[latestSplit]))
         #if same length ('older' cluster only split once between solutions)
-        if (clusterPrev == latestSplit) {
+        if (identical(clusterPrev,latestSplit) == TRUE) {
             #update final solution
             finalSolution <- .updateFinalSolution(finalSolution = finalSolution,
                                                   splitToAdd = currentSol[latestSplit],
@@ -85,6 +90,9 @@ setMethod("getFinalSolution",
         extraSplit <- .describeExtraSplit(sol = currentSol)
         extraSplits <- append(extraSplits, list(extraSplit))
     }
+    #format as class 'finalClusteringSolution'
+    finalSolution <- finalClusteringSolution(solution = finalSolution,
+                                             extraSplits = extraSplits)
 }
 
 #sub function for combining solutions
@@ -110,3 +118,12 @@ setMethod("getFinalSolution",
     #return
     return(extraSplit)
 }
+
+#testing
+a <- cuts@solutionsList[[1]]
+
+test <- .filterSolutions(clusteringSolutions = a, cutOff = 0.85)
+test[[1]]
+
+test <- getFinalSolution(clusteringSolutions = cuts@solutionsList[[2]],
+                         cutOff = 0.85)
