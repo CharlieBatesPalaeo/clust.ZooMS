@@ -2,4 +2,5 @@
 #' 
 
 #class definition
-realClasses <- setClass("realClasses")
+realClasses <- setClass("realClasses",
+                        contains = "character") 

@@ -2,4 +2,6 @@
 #' 
 
 #class definition
-realClassesList <- setClass("realClassesList")
+realClassesList <- setClass("realClassesList",
+                            slots = c(data = "list",
+                                      names = "character"))
