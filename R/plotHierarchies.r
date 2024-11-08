@@ -6,21 +6,41 @@
 plotHierarchies <- function(hierarchies,
                             finalSolutions,
                             title = "Final Solution",
-                            ...) {
-  message(paste("ERROR: 'hierarchies' and 'selectedSolutions' must be of class 'hierarchy'/",
+                            nodeLabels = NULL,
+                            realClasses = NULL,
+                            outputDir = NULL) {
+  message(paste("ERROR: 'hierarchies' and 'finalSolutions' must be of class 'hierarchy'/",
                 "\n",
-                "      'hierarchyList' and 'selectedSolutions'/'selectedSolutionsList'", 
+                "      'hierarchyList' and 'finalClusteringSolution'/'finalClusteringSolutionList'", 
                 "respectively"))
 }
 
 #single dataset method
+setMethod("plotHierarchies",
+          signature = c(hierarchies = "hierarchy",
+                        finalSolutions = "finalClusteringSolution"),
+          definition = function(hierarchies,
+                                finalSolutions,
+                                title,
+                                nodeLabels,
+                                realClasses,
+                                outputDir) {
+  #plot#
+  .plotHierarchy(hierarchy = hierarchies@tree,
+                 solution = finalSolutions@solution,
+                 extraSplits = finalSolutions@extraSplits,
+                 title = title,
+                 nodeLabels = nodeLabels,
+                 realClasses = realClasses,
+                 OutputDir = OutputDir)
+})
 
 #multiple dataset method
 
 #subfunction for formatting rectangles around extraSplits
-.highlightExtraSplit <- function(tree, extraSplit, lty) {
-  #convert tree to dendrogram#
-  dendrogram <- as.dendrogram(tree)
+.highlightExtraSplit <- function(dendrogram,
+                                 extraSplit,
+                                 lty) {
   #get dendrogram order#
   orderedLabels <- extraSplit[order.dendrogram(dendrogram)]
   #change labels after split to 3#
@@ -34,7 +54,7 @@ plotHierarchies <- function(hierarchies,
   #get right boundary (same for both)#
   rectLimitR <- 0
   #get left boundary (same for both)#
-  mergeHeights <- as.matrix(cophenetic(tree))
+  mergeHeights <- as.matrix(cophenetic(dendrogram))
   mergeHeights <- mergeHeights[order.dendrogram(dendrogram),
                                order.dendrogram(dendrogram)]
   rectLimitL <- mergeHeights[endOfSplit1,
@@ -52,37 +72,34 @@ plotHierarchies <- function(hierarchies,
          rectLimitT,
          border = 2, 
          angle = 45,
-         lwd = 0.5,
+         lwd = 2,
          lty = lty)
   }
 }
 
 #subfunction for formatting node labels
 .addNodeLabels <- function(nodeLables,
-                           hierarchy) {
+                           dend) {
     #get location of nodes
-    nodesXY <- get_nodes_xy(as.dendrogram(hierarchy))
-    colnames(nodesXY) <- c("X",
-                           "Y")
+    nodesXY <- get_nodes_xy(dend)
+    #flip
+    colnames(nodesXY) <- c("Y",
+                           "X")
     #add labels
     nodesXY <- cbind(nodesXY,
                      Label = nodeLables)
     #background shapes
-    points(nodesXY[,'X'],
-           nodesXY[,'Y'],
-           pch = 16,
-           cex = 3,
-           col = "grey")
-    points(nodesXY[,'X'],
-           nodesXY[,'Y'],
+    points(nodesXY[,'X'][is.na(nodesXY[,'Label']) == FALSE],
+           nodesXY[,'Y'][is.na(nodesXY[,'Label']) == FALSE],
            pch = 21,
-           cex = 3,
-           col = "black")
+           cex = 5 * ((100/length(order.dendrogram(dend)))),
+           col = "black",
+           bg = "grey")
     #labels
     text(nodesXY[,'X'],
          nodesXY[,'Y'],
          nodesXY[,'Label'],
-         cex = 0.75)
+         cex = 1 * (100/length(order.dendrogram(dend))))
 }
 
 #subfunction for plotting single hierarchy
@@ -90,25 +107,29 @@ plotHierarchies <- function(hierarchies,
                            solution,
                            extraSplits,
                            title,
-                           addNodeLabels = FALSE,
-                           realClasses = NULL,
-                           outputDir = NULL) {
+                           nodeLabels,
+                           realClasses,
+                           outputDir) {
     #convert to dendrogram
     dend <- as.dendrogram(hierarchy@tree)
     #colour mapping (by cluster)
     dend <- color_branches(dend,
-                           clusters = unlist(solution)[order.dendrogram(dend)],
-                           col = carto_pal(max(unlist(solution)),
+                           clusters = unlist(solution@solution)[order.dendrogram(dend)],
+                           col = carto_pal(max(unlist(solution@solution)),
                                            "Safe"))
   #add real class labels
     if (is.null(realClasses) == FALSE) {
         labels(dend) <- realClasses[order.dendrogram(dend)]
     }
+    labels_cex(dend) <- 3 * 100/length(order.dendrogram(dend))
     #initialize pdf if required
     if (is.null(outputDir) == FALSE) {
-        pdf(file = outputDir,
-                   height = 12,
-                   width = 3)
+        pdf(file = paste0(outputDir,
+                          "/",
+                          title,
+                          ".pdf"),
+                   height = 50,
+                   width = 25)
     }
     #plot
     dend %>% plot(horiz = TRUE,
@@ -116,12 +137,17 @@ plotHierarchies <- function(hierarchies,
                   cex.main = 2)
     #add rectangles for extra splits
     for (i in seq_along(extraSplits)) {
-        .highlightExtraSplit(tree = hierarchy,
+        .highlightExtraSplit(dendrogram = dend,
                              extraSplit = extraSplits[[i]],
                              lty = i+1)
     }
     #add node labels if required
-    if (addNodeLabels == TRUE) {
-        .addNodeLabels(nodeLabels)
+    if (is.null(nodeLabels) == FALSE) {
+        .addNodeLabels(nodeLabels,
+                       dend)
+    }
+    #save pdf if required
+    if (is.null(outputDir) == FALSE) {
+        dev.off()
     }
 }
