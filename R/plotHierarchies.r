@@ -1,7 +1,7 @@
 #' Function
 #' 
 
-@export
+#' @export
 #generic function#
 plotHierarchies <- function(hierarchies,
                             finalSolutions,
