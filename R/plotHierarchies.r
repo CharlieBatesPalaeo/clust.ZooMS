@@ -25,14 +25,14 @@ setMethod("plotHierarchies",
                                 nodeLabels,
                                 realClasses,
                                 outputDir) {
-  #plot#
-  .plotHierarchy(hierarchy = hierarchies@tree,
+    #plot#
+    .plotHierarchy(hierarchy = hierarchies,
                  solution = finalSolutions@solution,
                  extraSplits = finalSolutions@extraSplits,
                  title = title,
                  nodeLabels = nodeLabels,
                  realClasses = realClasses,
-                 OutputDir = OutputDir)
+                 outputDir = outputDir)
 })
 
 #multiple dataset method
@@ -114,8 +114,8 @@ setMethod("plotHierarchies",
     dend <- as.dendrogram(hierarchy@tree)
     #colour mapping (by cluster)
     dend <- color_branches(dend,
-                           clusters = unlist(solution@solution)[order.dendrogram(dend)],
-                           col = carto_pal(max(unlist(solution@solution)),
+                           clusters = unlist(solution)[order.dendrogram(dend)],
+                           col = carto_pal(max(unlist(solution)),
                                            "Safe"))
   #add real class labels
     if (is.null(realClasses) == FALSE) {
