@@ -1,5 +1,19 @@
-#' Function
+#' Plot Hierarchies with Final Clustering Solutions as a Colour Axis
 #' 
+#' This function 
+#' 
+#' @param hierarchies An object of class 'hierarchy' or 'hierarchyList' (outputs
+#'  of [hierarchicalClustering()]).
+#' @param finalSolutions An object of class [finalClusteringSolution()] or
+#'  [finalClusteringSolutionList()] (outputs of [getFinalSolution()]).
+#' @param title A character string or vector listing the titles for hierarchies
+#'  being plotted. Must be of equal length to the number of datasets. Defaults to
+#' 'Final Solution' for a single dataset and 'names' slot of the inputted
+#'  hierarchiesList object (names of .csv files read by [readPeakMatrices()])
+#'  for multiple datasets.
+#' @param nodeLabels An object of class [clusteringSolutions()]
+#'  or [clusteringSolutionsList()] (only 'nodeLabels' slot for dataset(s) is used).
+#'  Defaults to NULL (no labels plotted).
 
 #' @export
 #generic function#
@@ -7,7 +21,7 @@ plotHierarchies <- function(hierarchies,
                             finalSolutions,
                             title = "Final Solution",
                             nodeLabels = NULL,
-                            realClasses = NULL,
+                            spectraLabels = NULL,
                             outputDir = NULL) {
   message(paste("ERROR: 'hierarchies' and 'finalSolutions' must be of class 'hierarchy'/",
                 "\n",
@@ -23,15 +37,15 @@ setMethod("plotHierarchies",
                                 finalSolutions,
                                 title,
                                 nodeLabels,
-                                realClasses,
+                                spectraLabels,
                                 outputDir) {
     #plot#
     .plotHierarchy(hierarchy = hierarchies,
                  solution = finalSolutions@solution,
                  extraSplits = finalSolutions@extraSplits,
                  title = title,
-                 nodeLabels = nodeLabels,
-                 realClasses = realClasses,
+                 nodeLabels = nodeLabels@nodeLabels,
+                 spectraLabels = spectraLabels,
                  outputDir = outputDir)
 })
 
@@ -43,28 +57,24 @@ setMethod("plotHierarchies",
                                 finalSolutions,
                                 title,
                                 nodeLabels,
-                                realClasses,
+                                spectraLabels,
                                 outputDir) {
     #format titles
     if (all(title == "Final Solution")) {
         title = hierarchies@names
     }
     #error if invalid title input
-    print(length(title))
     if (length(title) != length(hierarchies@hierarchies)) {
         stop(paste("ERROR: incorrect number of",
                       "names specified"))
     }
-    #format nodeLabels
-    nodeLabels <- lapply(nodeLabels@solutionsList, function(x) {
-        return(x@nodeLabels)
-    })
     #for all datasets
     for (i in seq_along(hierarchies@hierarchies)) {
         #plot
         plotHierarchies(hierarchies = hierarchies@hierarchies[[i]],
                         finalSolutions = finalSol@solutions[[i]],
-                        nodeLabels = nodeLabels[[i]],
+                        nodeLabels = nodeLabels@solutionsList[[i]],
+                        spectraLabels = spectraLabels@data[[i]],
                         title = title[[i]],
                         outputDir = outputDir)
     }
@@ -142,7 +152,7 @@ setMethod("plotHierarchies",
                            extraSplits,
                            title,
                            nodeLabels,
-                           realClasses,
+                           spectraLabels,
                            outputDir) {
     #convert to dendrogram
     dend <- as.dendrogram(hierarchy@tree)
@@ -152,8 +162,8 @@ setMethod("plotHierarchies",
                              col = carto_pal(max(unlist(solution)),
                                              "Safe")))
   #add real class labels
-    if (is.null(realClasses) == FALSE) {
-        labels(dend) <- realClasses[order.dendrogram(dend)]
+    if (is.null(spectraLabels) == FALSE) {
+        labels(dend) <- spectraLabels[order.dendrogram(dend)]
     }
     labels_cex(dend) <- 3 * 100/length(order.dendrogram(dend))
     #initialize pdf if required
@@ -166,6 +176,7 @@ setMethod("plotHierarchies",
                    width = 25)
     }
     #plot
+    par(mar = c(5,5,5,(40/((length(order.dendrogram(dend))/100)))))
     dend %>% plot(horiz = TRUE,
                   main = title,
                   cex.main = 2)
