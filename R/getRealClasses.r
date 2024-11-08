@@ -12,8 +12,9 @@ getRealClasses <- function(matrices) {
 setMethod("getRealClasses",
           signature = c(matrices = "peakOccuranceMatrix"),
           definition = function(matrices) {
-    #get real classes
-    return(matrices$Class)
+    #get real classes (class = realClasses)
+    realClasses <- realClasses(matrices[,'Class'])
+    return(realClasses)
 })
 
 #method for multiple datasets
@@ -21,6 +22,13 @@ setMethod("getRealClasses",
           signature = c(matrices = "peakOccuranceMatrixList"),
           definition = function(matrices) {
     #for all datasets
+    realClassesAll <- lapply(matrices@matrices, function(x) {
+        realClasses <- realClasses(x[,'Class'])
+    })
+    #format as class realClassesList
+    realClassesAll <- realClassesList(data = realClassesAll,
+                                      names = matrices@names)
+    return(realClassesAll)
 })
 
 
