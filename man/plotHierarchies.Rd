@@ -44,7 +44,7 @@ NULL (plots are not returned as objects).
 }
 \description{
 This function maps final clustering solutions onto hierarchies as a colour axis
-(oen colour per cluster).
+(one colour per cluster).
 }
 \details{
 Final clusters are mapped onto underlying hierarchies as a colour variable.
