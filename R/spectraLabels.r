@@ -1,7 +1,6 @@
-#' S4 Class for the pre-determined Identities of Mass Spectra in a Single Dataset
-#' 
-#' Contains a character vector describing the manually assigned taxonomic
-#' identities of all spectra in a dataset.
+#' S4 Class for the Plot Labels of a Single Dataset
+#' Contains a character vector describing labels for plots. Can contain samples
+#'  names or manually determined taxonomic identities
 
 #class definition
 spectraLabels <- setClass("spectraLabels",

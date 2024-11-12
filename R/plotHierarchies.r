@@ -1,6 +1,7 @@
-#' Plot Hierarchies with Final Clustering Solutions as a Colour Axis
+#' Display Final Clustering Solutions on top of Hierarchies
 #' 
-#' This function 
+#' This function maps final clustering solutions onto hierarchies as a colour axis
+#'  (oen colour per cluster).
 #' 
 #' @param hierarchies An object of class 'hierarchy' or 'hierarchyList' (outputs
 #'  of [hierarchicalClustering()]).
@@ -11,9 +12,35 @@
 #' 'Final Solution' for a single dataset and 'names' slot of the inputted
 #'  hierarchiesList object (names of .csv files read by [readPeakMatrices()])
 #'  for multiple datasets.
-#' @param nodeLabels An object of class [clusteringSolutions()]
+#' @param nodeLabels (OPTIONAL) An object of class [clusteringSolutions()]
 #'  or [clusteringSolutionsList()] (only 'nodeLabels' slot for dataset(s) is used).
 #'  Defaults to NULL (no labels plotted).
+#' @param spectraLabels (OPTIONAL) An object of class [spectraLabels() or
+#'  [spectraLabelsList()]. Contains either sample names or manual identifications
+#'  (see [getSpectraLabels()]). Defaults to NULL (labels desctibe spectra
+#'  no. in dataset).
+#' @param outputDir (OPTIONAL) A path. specifies where to save PDF versions of plots.
+#'  Defaults to NULL (plots are not saved automatically, and must be saved via
+#'  your plot window instead).
+#' 
+#' @return NULL (plots are not returned as objects).
+#' 
+#' @details Final clusters are mapped onto underlying hierarchies as a colour variable.
+#'  Extra splits are highlighted with red boxes (multiple line types in multiple
+#'  extra splits need to be displayed).
+#' 
+#' @examples plotHierarchies(hierarchies = hierarchy, 
+#'                           finalSolutions = finalSolution)
+#' 
+#' plotHierarchies(hierarchies = hierarchies,
+#'                 finalSolutions = finalSolutions,
+#'                 title = c("dataset1", "dataset2"),
+#'                 nodeLabels = clusteringSolutions@nodeLabels)
+#'                 spectraLabels = spectraLabels)
+#' 
+#' plotHierarchies(hierarchies = hierarchy, 
+#'                 finalSolutions = finalSolution,
+#'                 outputDir = outputDir)
 
 #' @export
 #generic function#

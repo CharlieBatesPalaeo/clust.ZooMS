@@ -2,5 +2,7 @@
 
 export(getFinalSolution)
 export(getOptimalTreeCuts)
+export(getSpectraLabels)
 export(hierarchicalClustering)
+export(plotHierarchies)
 export(readPeakMatrices)

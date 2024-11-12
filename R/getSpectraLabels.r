@@ -7,8 +7,7 @@
 #' @param matrices An object of class 'peakOccuranceMatrix' or 'peakOccuranceMatrixList' (outputs of
 #'  [readPeakMatrices()]).
 #' 
-#' @return object of class 'realClasses' (see [realClasses()]) or 'realClassesList' 
-#'  (see [realClassesList()]).
+#' @return object of class [spectraLabels()] or [spectraLabelsList()].
 #' 
 #' @examples getRealClasses(matrices = matrices)
 

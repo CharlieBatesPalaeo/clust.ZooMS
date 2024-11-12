@@ -1,6 +1,6 @@
-#' S4 Class for the pre-determined Identities of Mass Spectra from Multiple Datasets
+#' S4 Classfor the Plot Labels of a Multiple Datasets
 #'
-#' @slot data A list of 'realClasses' objects (see [realClasses()])
+#' @slot data A list of [spectraLabels()] objects.
 #' @slot names A character vector of names for corresponding solution lists
 #'  (inherited from 'peakOccuranceMatrixList' object)
 
