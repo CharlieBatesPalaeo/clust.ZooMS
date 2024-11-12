@@ -1,7 +1,7 @@
 #' Display Final Clustering Solutions on top of Hierarchies
 #' 
 #' This function maps final clustering solutions onto hierarchies as a colour axis
-#'  (oen colour per cluster).
+#'  (one colour per cluster).
 #' 
 #' @param hierarchies An object of class 'hierarchy' or 'hierarchyList' (outputs
 #'  of [hierarchicalClustering()]).
