@@ -22,15 +22,59 @@ setMethod("plotNMDS",
           signature = c(matrices = "peakOccuranceMatrix",
                         finalSolutions = "finalClusteringSolution"),
           definition = function(matrices,
-                                finalSolution,
+                                finalSolutions,
                                 distanceMetric,
                                 realClasses,
                                 title,
                                 outputDir) {
-    #
+    #compute and format
+    nmds <- .formatNMDS(matrix = matrices,
+                        solution = finalSolutions,
+                        distanceMetric = distanceMetric,
+                        realClasses = realClasses)
+    #plot
+    .plotNMDS(nmdsData = nmds,
+              title = title,
+              outputDir = outputDir)
 })
 
 #method for multiple datasets
+setMethod("plotNMDS",
+          signature = c(matrices = "peakOccuranceMatrixList",
+                        finalSolutions = "finalClusteringSolutionList"),
+          definition = function(matrices,
+                                finalSolutions,
+                                distanceMetric,
+                                realClasses,
+                                title,
+                                outputDir) {
+    #format titles
+    if (all(title == "Final Solution")) {
+        title = hierarchies@names
+    }
+    #error if invalid title input
+    if (length(title) != length(matrices@matrices)) {
+        stop(paste("ERROR: incorrect number of",
+                      "names specified"))
+    }
+    #for all datasets
+    for (i in seq_along(matrices@matrices)) {
+        #if real classes specified
+        if (class(realClasses) != "character") {
+            plotNMDS(matrices = matrices@matrices[[i]],
+                 finalSolutions = finalSolutions@solutions[[i]],
+                 realClasses = realClasses@data[[i]],
+                 outputDir = outputDir,
+                 title = title[[i]])
+        #if not
+        } else {
+            plotNMDS(matrices = matrices@matrices[[i]],
+                    finalSolutions = finalSolutions@solutions[[i]],
+                    outputDir = outputDir,
+                    title = title[[i]]) 
+        }     
+    }
+})
 
 #subfunction for computing and formatting ndms data
 .formatNMDS <- function(matrix,
@@ -89,7 +133,9 @@ setMethod("plotNMDS",
     #add cluster elipses
     p <- p + stat_ellipse(geom = 'polygon', alpha = 0.4)
     #add elipses for extra splits
-    shapePairs <- list(c(0,5),c(2,6),c(1,10))
+    shapePairs <- list(c(0,5),
+                       c(2,6),
+                       c(1,10))
     for (i in seq_along(nmdsData)[seq_along(nmdsData) > 5]) {
         p <- p + geom_point(data = nmdsData[nmdsData[,i] == 1,],
                             colour = "black",
@@ -114,30 +160,4 @@ setMethod("plotNMDS",
     if (is.null(outputDir) == FALSE) {
         dev.off()
     }
-}
-
-
-
-
-
-
-
-
-
-
-
-test <- .formatNMDS(matrix = matrices@matrices[[3]],
-            solution = finalSol@solutions[[3]],
-            distanceMetric = "euclidean",
-            realClasses = labels@data[[3]])
-View(test[,6])
-
-
-hgd()
-hgd_browse()
-.plotNMDS(nmdsData = test, title = "a", outputDir = "C:/Users/nerc-user/Documents/Manchester")
-
-    
-for (i in seq_along(test)[seq_along(test) > 5]) {
-    print(i)
 }
