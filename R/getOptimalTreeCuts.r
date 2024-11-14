@@ -131,7 +131,7 @@ setMethod("getOptimalTreeCuts",
                     nextNodes <- append(nextNodes,
                                         node)
                 } else { #if on right of branch
-                    nLeft <- branchesToSplit[[i]][[1]] %>% get_nodes_attr("members")
+                    nLeft <- branchesToSplit[[i]][[1]] %>% dendextend::get_nodes_attr("members")
                     node <- nodesToSplit[i] + (2 * nLeft[1])
                     nextNodes <- append(nextNodes,
                                         node)
