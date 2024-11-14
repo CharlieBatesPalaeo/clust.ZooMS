@@ -15,9 +15,9 @@
 #' @param nodeLabels (OPTIONAL) An object of class [clusteringSolutions()]
 #'  or [clusteringSolutionsList()] (only 'nodeLabels' slot for dataset(s) is used).
 #'  Defaults to NULL (no labels plotted).
-#' @param spectraLabels (OPTIONAL) An object of class [spectraLabels() or
+#' @param spectraLabels (OPTIONAL) An object of class [spectraLabels()] or
 #'  [spectraLabelsList()]. Contains either sample names or manual identifications
-#'  (see [getSpectraLabels()]). Defaults to NULL (labels desctibe spectra
+#'  (see [getSpectraLabels()]). Defaults to NULL (labels describe spectra
 #'  no. in dataset).
 #' @param outputDir (OPTIONAL) A path. specifies where to save PDF versions of plots.
 #'  Defaults to NULL (plots are not saved automatically, and must be saved via
@@ -35,7 +35,7 @@
 #' plotHierarchies(hierarchies = hierarchies,
 #'                 finalSolutions = finalSolutions,
 #'                 title = c("dataset1", "dataset2"),
-#'                 nodeLabels = clusteringSolutions@nodeLabels)
+#'                 nodeLabels = clusteringSolutions)
 #'                 spectraLabels = spectraLabels)
 #' 
 #' plotHierarchies(hierarchies = hierarchy, 

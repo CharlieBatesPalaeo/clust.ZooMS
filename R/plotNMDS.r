@@ -1,6 +1,46 @@
-#' Function
+#' Display Final Clustering Solutions on of NMDS plots
 #' 
+#' This function generates a 'non-metric dimensional scaling' (NMDS) plot
+#'  showing, non-metrically, the degree of dissimilarity between spectra.
+#'  Final Clustering Solutions are shown as a colour axis.
 #' 
+#' @param matrices An object of class [peakOccuranceMatrix()] or
+#'  [peakOccuranceMatrixList()].
+#' @param finalSolution An object of class [finalClusteringSolution()] or
+#'  [finalClusteringSolutionList()].
+#' @param distanceMetric (OPTIONAL) Character. A distance metric compatible
+#'  with [vegan::vegdist()]. Default is "euclidean".
+#' @param realClasses (OPTIONAL) An object of class [spectraLabels()] or
+#'  [spectraLabelsList()]. Should describe manually determined identifications
+#'  (set 'realClass' parameter in [getSpectraLabels()] to TRUE). Defaults to
+#'  "unknown".
+#' @param title A character string or vector listing the titles for hierarchies
+#'  being plotted. Must be of equal length to the number of datasets. Defaults to
+#' 'Final Solution' for a single dataset and 'names' slot of the inputted
+#'  hierarchiesList object (names of .csv files read by [readPeakMatrices()])
+#'  for multiple datasets.
+#' @param outputDir (OPTIONAL) A path. specifies where to save PDF versions of plots.
+#'  Defaults to NULL (plots are not saved automatically, and must be saved via
+#'  your plot window instead).
+#' 
+#' @return NULL (plots are not returned as objects).
+#' 
+#' @details Final clusters are mapped onto NMDS plots as a colour axis
+#'  Extra splits are highlighted in black (one shape-pair (i.e., square / rotated square
+#'  or triangle / inverted triangle) per extra split).
+#' 
+#' @examples plotNMDS(matrices = matrices,
+#'                    finalSolutions = finalSolutions)
+#' 
+#' plotNMDS(matrices = matrices,
+#'          finalSolutions = finalSolutions,
+#'          distanceMetric = "manhattan",
+#'          title = c("dataset1", "dataset2")
+#'          realClasses = spectraLabels)
+#' 
+#' plotNMDS(matrices = matrices,
+#'          finalSolutions = finalSolutions,
+#'          outputDir = outputDir)
 
 #' @export
 # generic function
