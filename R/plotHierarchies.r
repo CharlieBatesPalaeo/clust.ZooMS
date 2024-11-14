@@ -95,13 +95,17 @@ setMethod("plotHierarchies",
         stop(paste("ERROR: incorrect number of",
                       "names specified"))
     }
+    #format spectra labels
+    if (is.null(spectraLabels) == FALSE) {
+        spectraLabels <- lapply(spectraLabels@data, function(x) {return(x)})
+    }
     #for all datasets
     for (i in seq_along(hierarchies@hierarchies)) {
         #plot
         plotHierarchies(hierarchies = hierarchies@hierarchies[[i]],
                         finalSolutions = finalSol@solutions[[i]],
                         nodeLabels = nodeLabels@solutionsList[[i]],
-                        spectraLabels = spectraLabels@data[[i]],
+                        spectraLabels = spectraLabels[[i]],
                         title = title[[i]],
                         outputDir = outputDir)
     }
