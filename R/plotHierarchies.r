@@ -1,0 +1,225 @@
+#' Display Final Clustering Solutions on top of Hierarchies
+#' 
+#' This function maps final clustering solutions onto hierarchies as a colour axis
+#'  (one colour per cluster).
+#' 
+#' @param hierarchies An object of class 'hierarchy' or 'hierarchyList' (outputs
+#'  of [hierarchicalClustering()]).
+#' @param finalSolutions An object of class [finalClusteringSolution()] or
+#'  [finalClusteringSolutionList()] (outputs of [getFinalSolution()]).
+#' @param title A character string or vector listing the titles for hierarchies
+#'  being plotted. Must be of equal length to the number of datasets. Defaults to
+#' 'Final Solution' for a single dataset and 'names' slot of the inputted
+#'  hierarchiesList object (names of .csv files read by [readPeakMatrices()])
+#'  for multiple datasets.
+#' @param nodeLabels (OPTIONAL) An object of class [clusteringSolutions()]
+#'  or [clusteringSolutionsList()] (only 'nodeLabels' slot for dataset(s) is used).
+#'  Defaults to NULL (no labels plotted).
+#' @param spectraLabels (OPTIONAL) An object of class [spectraLabels() or
+#'  [spectraLabelsList()]. Contains either sample names or manual identifications
+#'  (see [getSpectraLabels()]). Defaults to NULL (labels desctibe spectra
+#'  no. in dataset).
+#' @param outputDir (OPTIONAL) A path. specifies where to save PDF versions of plots.
+#'  Defaults to NULL (plots are not saved automatically, and must be saved via
+#'  your plot window instead).
+#' 
+#' @return NULL (plots are not returned as objects).
+#' 
+#' @details Final clusters are mapped onto underlying hierarchies as a colour variable.
+#'  Extra splits are highlighted with red boxes (multiple line types in multiple
+#'  extra splits need to be displayed).
+#' 
+#' @examples plotHierarchies(hierarchies = hierarchy, 
+#'                           finalSolutions = finalSolution)
+#' 
+#' plotHierarchies(hierarchies = hierarchies,
+#'                 finalSolutions = finalSolutions,
+#'                 title = c("dataset1", "dataset2"),
+#'                 nodeLabels = clusteringSolutions@nodeLabels)
+#'                 spectraLabels = spectraLabels)
+#' 
+#' plotHierarchies(hierarchies = hierarchy, 
+#'                 finalSolutions = finalSolution,
+#'                 outputDir = outputDir)
+
+#' @export
+#generic function#
+plotHierarchies <- function(hierarchies,
+                            finalSolutions,
+                            title = "Final Solution",
+                            nodeLabels = NULL,
+                            spectraLabels = NULL,
+                            outputDir = NULL) {
+  message(paste("ERROR: 'hierarchies' and 'finalSolutions' must be of class 'hierarchy'/",
+                "\n",
+                "      'hierarchyList' and 'finalClusteringSolution'/'finalClusteringSolutionList'", 
+                "respectively"))
+}
+
+#single dataset method
+setMethod("plotHierarchies",
+          signature = c(hierarchies = "hierarchy",
+                        finalSolutions = "finalClusteringSolution"),
+          definition = function(hierarchies,
+                                finalSolutions,
+                                title,
+                                nodeLabels,
+                                spectraLabels,
+                                outputDir) {
+    #plot#
+    .plotHierarchy(hierarchy = hierarchies,
+                 solution = finalSolutions@solution,
+                 extraSplits = finalSolutions@extraSplits,
+                 title = title,
+                 nodeLabels = nodeLabels@nodeLabels,
+                 spectraLabels = spectraLabels,
+                 outputDir = outputDir)
+})
+
+#multiple dataset method
+setMethod("plotHierarchies",
+          signature = c(hierarchies = "hierarchyList",
+                        finalSolutions = "finalClusteringSolutionList"),
+          definition = function(hierarchies,
+                                finalSolutions,
+                                title,
+                                nodeLabels,
+                                spectraLabels,
+                                outputDir) {
+    #format titles
+    if (all(title == "Final Solution")) {
+        title = hierarchies@names
+    }
+    #error if invalid title input
+    if (length(title) != length(hierarchies@hierarchies)) {
+        stop(paste("ERROR: incorrect number of",
+                      "names specified"))
+    }
+    #for all datasets
+    for (i in seq_along(hierarchies@hierarchies)) {
+        #plot
+        plotHierarchies(hierarchies = hierarchies@hierarchies[[i]],
+                        finalSolutions = finalSol@solutions[[i]],
+                        nodeLabels = nodeLabels@solutionsList[[i]],
+                        spectraLabels = spectraLabels@data[[i]],
+                        title = title[[i]],
+                        outputDir = outputDir)
+    }
+})
+
+#subfunction for formatting rectangles around extraSplits
+#adapted from dendextend's rect.dendrogram function
+.highlightExtraSplit <- function(dendrogram,
+                                 extraSplit,
+                                 lty) {
+    #get dendrogram order#
+    orderedLabels <- extraSplit[order.dendrogram(dendrogram)]
+    #change labels after split to 3#
+    endOfSplit1 <- max(which(orderedLabels %in% 1))
+    endOfSplit2 <- max(which(orderedLabels %in% 2))
+    orderedLabels[(max(c(endOfSplit1, endOfSplit2))+1):length(orderedLabels)] <- 3
+    #get boundaries between clusters#
+    clusterHeights <- table(orderedLabels)[unique(orderedLabels)+1]
+    ClusterBoundaries <- c(0, cumsum(clusterHeights))
+    ##get boundaries for rectangles##
+    #get right boundary (same for both)#
+    rectLimitR <- 0
+    #get left boundary (same for both)#
+    mergeHeights <- as.matrix(cophenetic(dendrogram))
+    mergeHeights <- mergeHeights[order.dendrogram(dendrogram),
+                                 order.dendrogram(dendrogram)]
+    rectLimitL <- mergeHeights[endOfSplit1,
+                               endOfSplit2]
+    #for both sides of split#
+    for (i in c(1,2)) {
+        #get upper boundary#
+        rectLimitT <- ClusterBoundaries[i + 2] + 0.5
+        #get lower boundary#
+        rectLimitB <- ClusterBoundaries[i+1] + 0.5
+        #plot rectangle#
+        rect(rectLimitL,
+             rectLimitB,
+             rectLimitR,
+             rectLimitT,
+             border = 2, 
+             angle = 45,
+             lwd = 2,
+             lty = lty)
+    }
+}
+
+#subfunction for formatting node labels
+.addNodeLabels <- function(nodeLables,
+                           dend) {
+    #get location of nodes
+    nodesXY <- get_nodes_xy(dend)
+    #flip
+    colnames(nodesXY) <- c("Y",
+                           "X")
+    #add labels
+    nodesXY <- cbind(nodesXY,
+                     Label = nodeLables)
+    #background shapes
+    points(nodesXY[,'X'][is.na(nodesXY[,'Label']) == FALSE],
+           nodesXY[,'Y'][is.na(nodesXY[,'Label']) == FALSE],
+           pch = 21,
+           cex = 5 * ((100/length(order.dendrogram(dend)))),
+           col = "black",
+           bg = "grey")
+    #labels
+    text(nodesXY[,'X'],
+         nodesXY[,'Y'],
+         nodesXY[,'Label'],
+         cex = 1 * (100/length(order.dendrogram(dend))))
+}
+
+#subfunction for plotting single hierarchy
+.plotHierarchy <- function(hierarchy,
+                           solution,
+                           extraSplits,
+                           title,
+                           nodeLabels,
+                           spectraLabels,
+                           outputDir) {
+    #convert to dendrogram
+    dend <- as.dendrogram(hierarchy@tree)
+    #colour mapping (by cluster)
+    suppressWarnings(dend <- color_branches(dend,
+                             clusters = unlist(solution)[order.dendrogram(dend)],
+                             col = carto_pal(max(unlist(solution)),
+                                             "Safe")))
+  #add real class labels
+    if (is.null(spectraLabels) == FALSE) {
+        labels(dend) <- spectraLabels[order.dendrogram(dend)]
+    }
+    labels_cex(dend) <- 3 * 100/length(order.dendrogram(dend))
+    #initialize pdf if required
+    if (is.null(outputDir) == FALSE) {
+        pdf(file = paste0(outputDir,
+                          "/",
+                          title,
+                          ".pdf"),
+                   height = 50,
+                   width = 25)
+    }
+    #plot
+    par(mar = c(5,5,5,(40/((length(order.dendrogram(dend))/100)))))
+    dend %>% plot(horiz = TRUE,
+                  main = title,
+                  cex.main = 2)
+    #add rectangles for extra splits
+    for (i in seq_along(extraSplits)) {
+        .highlightExtraSplit(dendrogram = dend,
+                             extraSplit = extraSplits[[i]],
+                             lty = i+1)
+    }
+    #add node labels if required
+    if (is.null(nodeLabels) == FALSE) {
+        .addNodeLabels(nodeLabels,
+                       dend)
+    }
+    #save pdf if required
+    if (is.null(outputDir) == FALSE) {
+        dev.off()
+    }
+}

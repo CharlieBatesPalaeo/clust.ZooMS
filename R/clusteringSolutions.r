@@ -9,5 +9,6 @@
 #class definition
 clusteringSolutions <- setClass("clusteringSolutions",
                                 slots = c(solutions = "list",
-                                meanSilWidths = "numeric")
+                                meanSilWidths = "numeric",
+                                nodeLabels = "numeric")
 )
