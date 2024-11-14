@@ -30,9 +30,9 @@ for multiple datasets.}
 or \code{\link[=clusteringSolutionsList]{clusteringSolutionsList()}} (only 'nodeLabels' slot for dataset(s) is used).
 Defaults to NULL (no labels plotted).}
 
-\item{spectraLabels}{(OPTIONAL) An object of class [spectraLabels() or
+\item{spectraLabels}{(OPTIONAL) An object of class \code{\link[=spectraLabels]{spectraLabels()}} or
 \code{\link[=spectraLabelsList]{spectraLabelsList()}}. Contains either sample names or manual identifications
-(see \code{\link[=getSpectraLabels]{getSpectraLabels()}}). Defaults to NULL (labels desctibe spectra
+(see \code{\link[=getSpectraLabels]{getSpectraLabels()}}). Defaults to NULL (labels describe spectra
 no. in dataset).}
 
 \item{outputDir}{(OPTIONAL) A path. specifies where to save PDF versions of plots.
@@ -58,7 +58,7 @@ plotHierarchies(hierarchies = hierarchy,
 plotHierarchies(hierarchies = hierarchies,
                 finalSolutions = finalSolutions,
                 title = c("dataset1", "dataset2"),
-                nodeLabels = clusteringSolutions@nodeLabels)
+                nodeLabels = clusteringSolutions)
                 spectraLabels = spectraLabels)
 
 plotHierarchies(hierarchies = hierarchy, 
