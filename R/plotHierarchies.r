@@ -71,7 +71,7 @@ setMethod("plotHierarchies",
                  solution = finalSolutions@solution,
                  extraSplits = finalSolutions@extraSplits,
                  title = title,
-                 nodeLabels = nodeLabels@nodeLabels,
+                 nodeLabels = nodeLabels,
                  spectraLabels = spectraLabels,
                  outputDir = outputDir)
 })
@@ -101,13 +101,23 @@ setMethod("plotHierarchies",
     }
     #for all datasets
     for (i in seq_along(hierarchies@hierarchies)) {
-        #plot
-        plotHierarchies(hierarchies = hierarchies@hierarchies[[i]],
-                        finalSolutions = finalSolutions@solutions[[i]],
-                        nodeLabels = nodeLabels@solutionsList[[i]],
-                        spectraLabels = spectraLabels[[i]],
-                        title = title[[i]],
-                        outputDir = outputDir)
+        #if node labels
+        if (is.null(nodeLabels) == FALSE) {
+            plotHierarchies(hierarchies = hierarchies@hierarchies[[i]],
+                            finalSolutions = finalSolutions@solutions[[i]],
+                            nodeLabels = nodeLabels@solutionsList[[i]]@nodeLabels,
+                            spectraLabels = spectraLabels[[i]],
+                            title = title[[i]],
+                            outputDir = outputDir)
+        #if not
+        } else {
+            plotHierarchies(hierarchies = hierarchies@hierarchies[[i]],
+                            finalSolutions = finalSolutions@solutions[[i]],
+                            nodeLabels = nodeLabels,
+                            spectraLabels = spectraLabels[[i]],
+                            title = title[[i]],
+                            outputDir = outputDir)      
+        }
     }
 })
 
