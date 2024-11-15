@@ -7,5 +7,5 @@
 
 #class definition
 higherLevelTaxaList <- setClass("higherLevelTaxaList",
-                                slots = c(data = "list"),
-                                          names = "character")
+                                slots = c(data = "list",
+                                          names = "character"))
