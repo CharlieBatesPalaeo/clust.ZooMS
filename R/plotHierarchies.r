@@ -103,7 +103,7 @@ setMethod("plotHierarchies",
     for (i in seq_along(hierarchies@hierarchies)) {
         #plot
         plotHierarchies(hierarchies = hierarchies@hierarchies[[i]],
-                        finalSolutions = finalSol@solutions[[i]],
+                        finalSolutions = finalSolutions@solutions[[i]],
                         nodeLabels = nodeLabels@solutionsList[[i]],
                         spectraLabels = spectraLabels[[i]],
                         title = title[[i]],
