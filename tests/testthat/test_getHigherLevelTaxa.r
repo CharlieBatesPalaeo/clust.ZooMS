@@ -21,3 +21,15 @@ test_that("testing reading of one peak-occurance matrix", {
     expect_equal(taxa@subTaxa[[1]], c("subtaxa1", "subtaxa2"))
 })
 
+
+##two files in supplied directory
+#run function
+taxa <- getHigherLevelTaxa(taxaDir = "filesForTesting/getHigherLevelTaxa2")
+#test data slot
+test_that("testing reading of one peak-occurance matrix", {
+    expect_equal(length(taxa@data), 2)
+})
+#test names slot
+test_that("testing reading of one peak-occurance matrix", {
+    expect_equal(taxa@names, c("dataset1","dataset2"))
+})
