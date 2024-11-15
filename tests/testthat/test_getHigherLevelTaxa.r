@@ -31,5 +31,5 @@ test_that("testing reading of one peak-occurance matrix", {
 })
 #test names slot
 test_that("testing reading of one peak-occurance matrix", {
-    expect_equal(taxa@names, c("dataset1","dataset2"))
+    expect_equal(taxa@names, c("dataset1.csv","dataset2.csv"))
 })
