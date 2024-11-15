@@ -1,6 +1,24 @@
-#' Function
+#' Load Data Describing Higher-Level taxa Present in Datasets
 #' 
+#' This function reads all '.csv' files in the provided directory,
+#'  saving them as [higherLevelTaxa()] objects (within a [higherLevelTaxaList()]
+#'  object if there are multiple).
 #' 
+#' @param taxaDir A path. Should direct to a folder containing ONLY '.csv' files
+#'  with higher-level taxa data, all of which will be loaded.  
+#' @param names A vector of names for the loaded peak-occurance matrices.
+#'  Defaults to NULL (names of original '.csv' files will be used).
+#' 
+#' @return Object of class [higherLevelTaxa()] or [higherLevelTaxaList()].
+#' 
+#' @details Loaded '.csv' files should be formatted as follows: \cr
+#'  - One column per higher-level taxa. \cr
+#'  - For each column, header should be the name of the higher-level taxa. \cr
+#'    Subsequent rows should list subtaxa (one per row).
+#' 
+#' @examples getHigherLevelTaxa(taxaDir = taxaDir)
+#' 
+#' getHigherLevelTaxa(taxaDir = taxaDir, names = c("dataset1", "dataset2"))
 
 #' @export
 getHigherLevelTaxa <- function(taxaDir,
