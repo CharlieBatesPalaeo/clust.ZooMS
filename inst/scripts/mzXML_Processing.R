@@ -589,9 +589,9 @@ lapply(list.files(paste0(include_dir,
 #Directories and Names for reading and Writing Data#
 #Accessing and Saving Data#
 spectraLocation <- "data\\rawData"
-datasetName <- "Mammals"
-matrixDestination <- "data\\matrices"
-fileName <- "binaryMatrixMammals"
+datasetName <- "Fish"
+matrixDestination <- "data\\matrices\\FishSubsets"
+fileName <- "binaryMatrixFish"
 fileType <- ".csv"
 
 #List of Matrix Peaks#
@@ -648,7 +648,7 @@ saveMatrix(matrix = binaryMatrix,
 ###########################
 ###Additional Parameters###
 ###########################
-subsetNo <- 2
+subsetNo <- 10
 coreNo <- 4 #make sure you leave at least one core free for the rest of your PC. Use 'detectCores()' to see how many cores your CPU has if you're not sure#
 
 ###############
