@@ -1,12 +1,17 @@
-#Clustering Package
-#latest version
-devtools::install_local(path = "")
+library("stringr")
+library("rstudioapi")
+##directories
+baseDir <- str_remove(dirname(getSourceEditorContext()$path),
+                      "/scripts")
+setwd(baseDir)
+matrixDir <- "data/matrices/FishSubsets"
+
+#latest local version
+devtools::install_local(path = "..")
 library(clust.ZooMS)
 
-##Clustering
 #Perform Clustering
-matrices <- readPeakMatrices(matrixDir = "",
-                             names = c("Amphibians", "Amphibians Subset", "Caribbean Fish", "Mammals"))
+matrices <- readPeakMatrices(matrixDir = paste0(baseDir,"/",matrixDir))
 hierarchies <- hierarchicalClustering(matrices)
 cuts <- getOptimalTreeCuts(hierarchies = hierarchies)
 finalSols <- getFinalSolution(clusteringSolutions = cuts)
