@@ -5,6 +5,19 @@
 
 #' @export
 #generic function
+externalValidation <- function(clusteringSolutions,
+                               realClasses,
+                               addTaxa,
+                               customMapping = NULL) {
+    #Error message
+    message("error")
+}
+
+#method for single dataset
+
+#method for multiple datasets
+
+#subfunction for mapping higher-level classes to datasets
 
 
 #subfunction for extracting indices of clusters
@@ -20,8 +33,12 @@
     #for all given taxa
     givenTaxaIndices <- lapply(unique(realClasses), function(x) {
         #get indices of spectra in taxa
-        indices
+        indices <- which(realClasses %in% x)
     })
+    #add names
+    names(givenTaxaIndices) <- unique(realClasses)
+    #return
+    return(givenTaxaIndices)
 }
 
 #subfunction for extracting indices of higher-level taxa
