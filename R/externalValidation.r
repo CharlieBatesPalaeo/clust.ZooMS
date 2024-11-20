@@ -79,32 +79,61 @@ setMethod("externalValidation",
 setMethod("externalValidation",
           signature = c(clusteringSolutions = "clusteringSolutionsList",
                         realClasses = "spectraLabelsList",
-                        addTaxa = "higherLevelTaxa"),
+                        addTaxa = "higherLevelTaxaList"),
           definition = function(clusteringSolutions,
                                 realClasses,
                                 addTaxa,
                                 customMapping) {
-    ##map addTaxa data
     #if customMapping = NULL
     if (is.null(customMapping) == TRUE) {
         #stop if incorrect number of addTaxa files
         if (length(addTaxa@names) != length(clusteringSolutions@names)) {
             stop(paste0("ERROR: If mapping of higher-level taxa files is not ",
             "specified, you must supply either one file (same for all datasets) ",
-            "OR one file for each dataset"))
+            "\n",
+            "  OR one file for each dataset."))
         }
-        #otherwise, for all datasets
-        matchesAll <- lapply(seq_along(clusteringSolutions@solutionsList),
-                             function(x) {
-            #get present taxa
-            matches <- externalValidation(clusteringSolutions = clusteringSolutions@solutionsList[[x]],
-                                          realClasses = realClasses@data[[x]],
-                                          addTaxa = addTaxa@data[[x]])
-        }) 
+        #reformat
+        customMapping <- rep(1:length(addTaxa@names))
+        #record names
+        names <- addTaxa@names
+    #if customMapping != NULL
+    } else {
+        #error if incorrect length
+        if (length(customMapping) != length(clusteringSolutions@names)) {
+            stop(paste0("ERROR: customMapping must specify the higher-level ",
+                        "taxa file to use for every dataset"))
+        }
+        #record addTaxa names
+        names <- addTaxa@names
+        #map addTaxa to datasets
+        addTaxa <- lapply(customMapping,
+                        function(x) {
+            #return specified higherLevelTaxa object
+            return(addTaxa@data[[x]])
+        })
+        addTaxa <- higherLevelTaxaList(data = addTaxa,
+                                    names = clusteringSolutions@names)
     }
-    #
+    ##match clusters to taxa
+    #for all datasets
+    matchesAll <- lapply(seq_along(clusteringSolutions@solutionsList),
+                         function(x) {
+        #get present taxa
+         matches <- externalValidation(clusteringSolutions = clusteringSolutions@solutionsList[[x]],
+                                       realClasses = realClasses@data[[x]],
+                                       addTaxa = addTaxa@data[[x]])
+    })
+    #combine results according to mapping
+    matchesAllDFs <- lapply(unique(customMapping), function(x) {
+        matchesAllDF <- .combineValidationResults(validationResults = matchesAll[customMapping == x],
+                                                  datasetNames = clusteringSolutions@names[customMapping == x])
+    })
+    #names
+    names(matchesAllDFs) <- names
+    #return
+    return(matchesAllDFs)
 })
-
 
 #subfunction for extracting indices of clusters
 .extractClusters <- function(solution) {
@@ -196,30 +225,3 @@ setMethod("externalValidation",
     #return
     return(mergedResults)
 }
-
-
-
-
-
-
-test1 <- .extractClusters(cuts@solutionsList[[6]]@solutions[[6]])
-
-test2 <- .extractRealClasses(realClasses = realClasses@data[[6]])
-test3 <- .extractHigherLevelTaxa(realClasses = realClasses@data[[6]],
-                                 addTaxa = addTaxa@data[[1]])
-test4 <- c(test2, test3)
-
-test5 <- .taxaInSolution(clusterIndices = test1, taxaIndices = test4)
-test5
-
-testSingle <- externalValidation(clusteringSolutions = cuts,
-                                 realClasses = realClasses,
-                                 addTaxa = addTaxa)
-View(testSingle)
-
-testSingle2 <- .combineValidationResults(validationResults = testSingle, datasetNames = cuts@names)
-View(testSingle2)
-
-testSingle2[2,is.na(testSingle2[2,]) == FALSE & is.numeric(testSingle2[2,]) == TRUE]
-
-View(testSingle2 %>% select_if(is.numeric))
