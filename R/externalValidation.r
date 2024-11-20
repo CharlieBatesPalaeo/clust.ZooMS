@@ -69,7 +69,10 @@ setMethod("externalValidation",
                                       addTaxa = addTaxa)
     })
     #combine into one df
-    matchesAllDF <- .combineValidationResults 
+    matchesAllDF <- .combineValidationResults(validationResults = matchesAll,
+                                              datasetNames = clusteringSolutions@names) 
+    #return
+    return(matchesAllDF)
 })
 
 #method for multiple datasets (multiple higher-level taxa files)
@@ -172,14 +175,29 @@ setMethod("externalValidation",
 }
 
 #subfunction for combining validation results that share higher-level taxa data
-.combineValidationResults <- function(validationResults, datasetNames) {
+.combineValidationResults <- function(validationResults,
+                                      datasetNames) {
     #merge
     mergedResults <- validationResults %>% reduce(left_join, by = "taxa")
+    #summarise results
+    summary <- sapply(1:nrow(mergedResults),
+                      function(x) {
+        noNames <- mergedResults %>% select_if(is.numeric)
+        matches <- sum(noNames[x,is.na(noNames[x,]) == FALSE])
+        outOf <- length(noNames[x,is.na(noNames[x,]) == FALSE])
+        return(paste0(matches,
+                      "/",
+                      outOf))
+    })
     #column names
     colnames(mergedResults) <- c("taxa", datasetNames)
+    #add summary
+    mergedResults <- cbind(mergedResults, All = summary)
     #return
     return(mergedResults)
 }
+
+
 
 
 
@@ -197,6 +215,11 @@ test5
 testSingle <- externalValidation(clusteringSolutions = cuts,
                                  realClasses = realClasses,
                                  addTaxa = addTaxa)
+View(testSingle)
 
 testSingle2 <- .combineValidationResults(validationResults = testSingle, datasetNames = cuts@names)
 View(testSingle2)
+
+testSingle2[2,is.na(testSingle2[2,]) == FALSE & is.numeric(testSingle2[2,]) == TRUE]
+
+View(testSingle2 %>% select_if(is.numeric))
