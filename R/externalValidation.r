@@ -42,7 +42,8 @@ setMethod("externalValidation",
     addTaxaIndices <- .extractHigherLevelTaxa(realClasses = realClasses,
                                        addTaxa = addTaxa)
     #combine taxa lists
-    taxaIndicesAll <- c(taxaIndices, addTaxaIndices)
+    taxaIndicesAll <- c(taxaIndices,
+                        addTaxaIndices)
     ##comparison
     matchesDF <- .taxaInSolutions(clusterIndices = clusterIndicesAll,
                                   taxaIndices = taxaIndicesAll)
@@ -50,7 +51,24 @@ setMethod("externalValidation",
     return(matchesDF)
 })
 
-#method for multiple datasets
+#method for multiple datasets (one higher-level taxa file)
+setMethod("externalValidation",
+          signature = c(clusteringSolutions = "clusteringSolutionsList",
+                        realClasses = "spectraLabelsList",
+                        addTaxa = "higherLevelTaxa"),
+          definition = function(clusteringSolutions,
+                                realClasses,
+                                addTaxa,
+                                customMapping) {
+    #for all datasets
+    matchesAll <- lapply(seq_along(clusteringSolutions@solutionsList),
+                         function(x) {
+        #get present taxa
+        matches <- externalValidation(clusteringSolutions = clusteringSolutions@solutionsList[[x]],
+                                      realClasses = realClasses@data[[x]],
+                                      addTaxa = addTaxa)
+    }) 
+})
 
 #subfunction for extracting indices of clusters
 .extractClusters <- function(solution) {
@@ -139,7 +157,8 @@ test4 <- c(test2, test3)
 test5 <- .taxaInSolution(clusterIndices = test1, taxaIndices = test4)
 test5
 
-testSingle <- externalValidation(clusteringSolutions = cuts@solutionsList[[1]],
-                                 realClasses = realClasses@data[[1]],
-                                 addTaxa = addTaxa@data[[1]])
-testSingle
+testSingle <- externalValidation(clusteringSolutions = cuts,
+                                 realClasses = realClasses,
+                                 addTaxa = addTaxa)
+
+View(testSingle[[1]])

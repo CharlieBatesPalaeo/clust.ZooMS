@@ -49,7 +49,7 @@ getHigherLevelTaxa <- function(taxaDir,
         }
         #convert to class higherLevelTaxaList#
         higherLevelTaxaAll <- higherLevelTaxaList(data = higherLevelTaxaAll,
-                                        names = names)
+                                                  names = names)
         #return#
         return(higherLevelTaxaAll)
     }
