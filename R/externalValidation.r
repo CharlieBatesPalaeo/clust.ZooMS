@@ -10,7 +10,13 @@ externalValidation <- function(clusteringSolutions,
                                addTaxa,
                                customMapping = NULL) {
     #Error message
-    message("error")
+    message(paste0("ERROR: 'clusteringSolutions', 'realClasses', and ",
+                  "'addTaxa' must be of classes ",
+                  "\n",
+                  "       'clusteringSolutions'/'clusteringSolutionList', ",
+                  "'spectraLabels'/'spectraLabelsList' ",
+                  "\n",
+                  "        and 'higherLevelTaxa'/'higherLevelTaxaList' respectively."))
 }
 
 #method for single dataset
