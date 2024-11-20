@@ -14,11 +14,43 @@ externalValidation <- function(clusteringSolutions,
 }
 
 #method for single dataset
+setMethod("externalValidation",
+          signature = c(clusteringSolutions = "clusteringSolutions",
+                        realClasses = "spectraLabels",
+                        addTaxa = "higherLevelTaxa"),
+          definition = function(clusteringSolutions,
+                                realClasses,
+                                addTaxa,
+                                customMapping) {
+    ##cluster indices
+    #list to fill
+    clusterIndicesAll <- list()
+    #for all clustering solution
+    for (i in seq_along(clusteringSolutions@solutions)) {
+        #extract clusters
+        clusterIndices <- .extractClusters(solution = clusteringSolutions@solutions[[i]])
+        #add to list
+        clusterIndicesAll <- c(clusterIndicesAll,
+                               clusterIndices)
+    }
+    #filter out duplicates
+    clusterIndicesAll <- clusterIndicesAll[!duplicated(clusterIndicesAll)]
+    ##taxa indices
+    #get indices of given taxa
+    taxaIndices  <- .extractRealClasses(realClasses = realClasses)
+    #get indices of higher-level taxa
+    addTaxaIndices <- .extractHigherLevelTaxa(realClasses = realClasses,
+                                       addTaxa = addTaxa)
+    #combine taxa lists
+    taxaIndicesAll <- c(taxaIndices, addTaxaIndices)
+    ##comparison
+    matchesDF <- .taxaInSolutions(clusterIndices = clusterIndicesAll,
+                                  taxaIndices = taxaIndicesAll)
+    #return
+    return(matchesDF)
+})
 
 #method for multiple datasets
-
-#subfunction for mapping higher-level classes to datasets
-.mapAddTaxa <- function(addTaxa, customMapping) {}
 
 #subfunction for extracting indices of clusters
 .extractClusters <- function(solution) {
@@ -67,8 +99,8 @@ externalValidation <- function(clusteringSolutions,
 }
 
 #subfunction for identifying matches
-.taxaInSolution <- function(clusterIndices,
-                           taxaIndices) {
+.taxaInSolutions <- function(clusterIndices,
+                             taxaIndices) {
     #df to fill
     matches <- data.frame(taxa = names(taxaIndices),
                           isIsolated = rep(0,
@@ -88,11 +120,26 @@ externalValidation <- function(clusteringSolutions,
     return(matches)
 }
 
-test1 <- .extractClusters(cuts@solutionsList[[1]]@solutions[[6]])
 
-test2 <- .extractRealClasses(realClasses = realClasses@data[[1]])
-test3 <- .extractHigherLevelTaxa(realClasses = realClasses@data[[1]],
+
+
+
+
+
+
+
+
+test1 <- .extractClusters(cuts@solutionsList[[6]]@solutions[[6]])
+
+test2 <- .extractRealClasses(realClasses = realClasses@data[[6]])
+test3 <- .extractHigherLevelTaxa(realClasses = realClasses@data[[6]],
                                  addTaxa = addTaxa@data[[1]])
 test4 <- c(test2, test3)
 
 test5 <- .taxaInSolution(clusterIndices = test1, taxaIndices = test4)
+test5
+
+testSingle <- externalValidation(clusteringSolutions = cuts@solutionsList[[1]],
+                                 realClasses = realClasses@data[[1]],
+                                 addTaxa = addTaxa@data[[1]])
+testSingle
