@@ -23,7 +23,8 @@ externalValidation <- function(clusteringSolutions,
 #subfunction for extracting indices of clusters
 .extractClusters <- function(solution) {
     #for all clusters
-    clustersAll <- lapply(unique(solution), function(x) {
+    clustersAll <- lapply(unique(solution),
+                          function(x) {
         cluster <- which(solution %in% x)
     })
 }
@@ -31,7 +32,8 @@ externalValidation <- function(clusteringSolutions,
 #subfunction for extracting indices for given taxa
 .extractRealClasses <- function(realClasses) {
     #for all given taxa
-    givenTaxaIndices <- lapply(unique(realClasses), function(x) {
+    givenTaxaIndices <- lapply(unique(realClasses),
+                               function(x) {
         #get indices of spectra in taxa
         indices <- which(realClasses %in% x)
     })
@@ -42,7 +44,8 @@ externalValidation <- function(clusteringSolutions,
 }
 
 #subfunction for extracting indices of higher-level taxa
-.extractHigherLevelTaxa <- function(realClasses, addTaxa) {
+.extractHigherLevelTaxa <- function(realClasses,
+                                    addTaxa) {
     #for all higher-level taxa
     addTaxaIndices <- lapply(seq_along(addTaxa@taxa), function(x) {
         #get indices of spectra in taxa
@@ -64,24 +67,32 @@ externalValidation <- function(clusteringSolutions,
 }
 
 #subfunction for identifying matches
-taxaInSolution <- function(solutionIndices, taxaIndices) {
-    #match vector to fill
-    matches <- c()
+.taxaInSolution <- function(clusterIndices,
+                           taxaIndices) {
+    #df to fill
+    matches <- data.frame(taxa = names(taxaIndices),
+                          isIsolated = rep(0,
+                                           length(taxaIndices)))
     #for all clusters
-    
-
+    for (i in seq_along(clusterIndices)) {
+        #compare to real taxa
+        isMatch <- match(list(clusterIndices[[i]]),
+                         taxaIndices)
+        #record if there is a match
+        if (is.na(isMatch) == FALSE) {
+            matches[isMatch,
+                    2] <- 1
+        }
+    }
+    #return
+    return(matches)
 }
 
-test1 <- .extractClusters(cuts@solutionsList[[1]]@solutions[[8]])
+test1 <- .extractClusters(cuts@solutionsList[[1]]@solutions[[6]])
 
 test2 <- .extractRealClasses(realClasses = realClasses@data[[1]])
 test3 <- .extractHigherLevelTaxa(realClasses = realClasses@data[[1]],
                                  addTaxa = addTaxa@data[[1]])
 test4 <- c(test2, test3)
 
-
-testtesttest2 <- .extractRealClasses(realClasses = realClasses@data[[6]])
-testtesttest3 <- .extractHigherLevelTaxa(realClasses = realClasses@data[[6]], addTaxa@data[[1]])
-
-testtesttest2
-testtesttest3
+test5 <- .taxaInSolution(clusterIndices = test1, taxaIndices = test4)
