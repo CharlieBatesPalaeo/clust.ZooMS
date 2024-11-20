@@ -67,8 +67,41 @@ setMethod("externalValidation",
         matches <- externalValidation(clusteringSolutions = clusteringSolutions@solutionsList[[x]],
                                       realClasses = realClasses@data[[x]],
                                       addTaxa = addTaxa)
-    }) 
+    })
+    #combine into one df
+    matchesAllDF <- .combineValidationResults 
 })
+
+#method for multiple datasets (multiple higher-level taxa files)
+setMethod("externalValidation",
+          signature = c(clusteringSolutions = "clusteringSolutionsList",
+                        realClasses = "spectraLabelsList",
+                        addTaxa = "higherLevelTaxa"),
+          definition = function(clusteringSolutions,
+                                realClasses,
+                                addTaxa,
+                                customMapping) {
+    ##map addTaxa data
+    #if customMapping = NULL
+    if (is.null(customMapping) == TRUE) {
+        #stop if incorrect number of addTaxa files
+        if (length(addTaxa@names) != length(clusteringSolutions@names)) {
+            stop(paste0("ERROR: If mapping of higher-level taxa files is not ",
+            "specified, you must supply either one file (same for all datasets) ",
+            "OR one file for each dataset"))
+        }
+        #otherwise, for all datasets
+        matchesAll <- lapply(seq_along(clusteringSolutions@solutionsList),
+                             function(x) {
+            #get present taxa
+            matches <- externalValidation(clusteringSolutions = clusteringSolutions@solutionsList[[x]],
+                                          realClasses = realClasses@data[[x]],
+                                          addTaxa = addTaxa@data[[x]])
+        }) 
+    }
+    #
+})
+
 
 #subfunction for extracting indices of clusters
 .extractClusters <- function(solution) {
@@ -138,11 +171,15 @@ setMethod("externalValidation",
     return(matches)
 }
 
-
-
-
-
-
+#subfunction for combining validation results that share higher-level taxa data
+.combineValidationResults <- function(validationResults, datasetNames) {
+    #merge
+    mergedResults <- validationResults %>% reduce(left_join, by = "taxa")
+    #column names
+    colnames(mergedResults) <- c("taxa", datasetNames)
+    #return
+    return(mergedResults)
+}
 
 
 
@@ -161,4 +198,5 @@ testSingle <- externalValidation(clusteringSolutions = cuts,
                                  realClasses = realClasses,
                                  addTaxa = addTaxa)
 
-View(testSingle[[1]])
+testSingle2 <- .combineValidationResults(validationResults = testSingle, datasetNames = cuts@names)
+View(testSingle2)
