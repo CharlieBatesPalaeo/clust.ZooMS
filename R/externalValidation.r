@@ -245,7 +245,7 @@ setMethod("externalValidation",
 .combineValidationResults <- function(validationResults,
                                       datasetNames) {
     #merge
-    mergedResults <- validationResults %>% purrr::reduce(mutate-joins::left_join, by = "taxa")
+    mergedResults <- validationResults %>% purrr::reduce(dplyr::left_join, by = "taxa")
     #summarise results
     summary <- sapply(1:nrow(mergedResults),
                       function(x) {
