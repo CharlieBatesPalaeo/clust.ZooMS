@@ -7,7 +7,7 @@ setwd(baseDir)
 matrixDir <- "data/matrices/FishSubsets"
 
 #latest local version
-devtools::install_local(path = "..")
+devtools::install_local(path = "..", force = TRUE)
 library(clust.ZooMS)
 
 #Perform Clustering
@@ -43,3 +43,21 @@ plotNMDS(matrices = matrices,
          realClasses = realClasses,
          outputDir = paste0(outputDir,
                             "/nmdsPlots"))
+
+
+##External Validation
+addTaxaDir <- "data/higherLevelTaxa"
+
+addTaxa <- getHigherLevelTaxa(taxaDir = addTaxaDir)
+
+externalValidation <- externalValidation(clusteringSolutions = cuts,
+                                         realClasses = realClasses,
+                                         addTaxa = addTaxa)
+View(externalValidation)
+
+
+
+a <- realClasses@data[[1]]
+b <- finalSols@solutions[[1]]@solution
+
+fossil::adj.rand.index(a, b)

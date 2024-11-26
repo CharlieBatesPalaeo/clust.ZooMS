@@ -224,7 +224,7 @@ setMethod("externalValidation",
                              taxaIndices) {
     #df to fill
     validationDF <- data.frame(taxa = names(taxaIndices),
-                        jaccardsDist = rep(0,
+                        jaccardsDist = rep(1,
                                            length(taxaIndices)))
     #for all clusters
     for (i in seq_along(clusterIndices)) {
@@ -234,7 +234,7 @@ setMethod("externalValidation",
             dist <- .JaccardsDist(cluster = clusterIndices[[i]],
                                   taxa = taxaIndices[[x]])
             #record if best match yet
-            if (dist > validationDF$jaccardsDist[x]) {
+            if (dist < validationDF$jaccardsDist[x]) {
                 validationDF$jaccardsDist[x] <- dist
             }
         }
