@@ -267,7 +267,7 @@ setMethod("externalValidation",
     summary <- sapply(1:nrow(mergedResults),
                       function(x) {
         noNames <- mergedResults %>% dplyr::select_if(is.numeric)
-        average <- mean(noNames)
+        average <- mean(noNames[x,is.na(noNames[x,]) == FALSE])
         return(average)
     })
     #column names
