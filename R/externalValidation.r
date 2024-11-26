@@ -249,7 +249,7 @@ setMethod("externalValidation",
     #summarise results
     summary <- sapply(1:nrow(mergedResults),
                       function(x) {
-        noNames <- mergedResults %>% select_if(is.numeric)
+        noNames <- mergedResults %>% dplyr::select_if(is.numeric)
         matches <- sum(noNames[x,is.na(noNames[x,]) == FALSE])
         outOf <- length(noNames[x,is.na(noNames[x,]) == FALSE])
         return(paste0(matches,
