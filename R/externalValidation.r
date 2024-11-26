@@ -267,11 +267,8 @@ setMethod("externalValidation",
     summary <- sapply(1:nrow(mergedResults),
                       function(x) {
         noNames <- mergedResults %>% dplyr::select_if(is.numeric)
-        matches <- sum(noNames[x,is.na(noNames[x,]) == FALSE])
-        outOf <- length(noNames[x,is.na(noNames[x,]) == FALSE])
-        return(paste0(matches,
-                      "/",
-                      outOf))
+        average <- mean(noNames)
+        return(average)
     })
     #column names
     colnames(mergedResults) <- c("taxa", datasetNames)
