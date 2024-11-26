@@ -223,22 +223,39 @@ setMethod("externalValidation",
 .taxaInSolutions <- function(clusterIndices,
                              taxaIndices) {
     #df to fill
-    matches <- data.frame(taxa = names(taxaIndices),
-                          isIsolated = rep(0,
+    validationDF <- data.frame(taxa = names(taxaIndices),
+                        jaccardsDist = rep(0,
                                            length(taxaIndices)))
     #for all clusters
     for (i in seq_along(clusterIndices)) {
-        #compare to real taxa
-        isMatch <- match(list(clusterIndices[[i]]),
-                         taxaIndices)
-        #record if there is a match
-        if (is.na(isMatch) == FALSE) {
-            matches[isMatch,
-                    2] <- 1
+        #for all taxa
+        for (x in seq_along(taxaIndices)) {
+            #calculate Jaccards dist
+            dist <- .JaccardsDist(cluster = clusterIndices[[i]],
+                                  taxa = taxaIndices[[x]])
+            #record if best match yet
+            if (dist > validationDF$jaccardsDist[x]) {
+                validationDF$jaccardsDist[x] <- dist
+            }
         }
     }
     #return
-    return(matches)
+    return(validationDF)
+}
+
+#subfunction for calculating Jaccard's distance
+.JaccardsDist <- function(cluster,
+                          taxa) {
+  #get components#
+  intersect <- intersect(cluster,
+                         taxa)
+  union <- union(cluster,
+                 taxa)
+  #calculation#
+  dissimilarity <- length(intersect) / length(union)
+  distance <- 1 - dissimilarity
+  #return Jaccard's distance#
+  return(distance)
 }
 
 #subfunction for combining validation results that share higher-level taxa data
