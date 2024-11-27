@@ -264,10 +264,10 @@ setMethod("externalValidation",
     #merge
     mergedResults <- validationResults %>% purrr::reduce(dplyr::left_join, by = "taxa")
     #summarise results
-    summary <- sapply(1:nrow(mergedResults),
+    noNames <- mergedResults %>% dplyr::select_if(is.numeric)
+    summary <- sapply(1:nrow(noNames),
                       function(x) {
-        noNames <- mergedResults %>% dplyr::select_if(is.numeric)
-        average <- mean(noNames[x,is.na(noNames[x,]) == FALSE])
+        average <- rowMean(noNames[x,is.na(noNames[x,]) == FALSE])
         return(average)
     })
     #column names
