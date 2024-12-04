@@ -267,7 +267,12 @@ setMethod("externalValidation",
     noNames <- mergedResults %>% dplyr::select_if(is.numeric)
     summary <- sapply(1:nrow(noNames),
                       function(x) {
-        average <- rowMeans(noNames[x,is.na(noNames[x,]) == FALSE])
+        dists <- noNames[x,is.na(noNames[x,]) == FALSE]
+        if (length(dists) == 1) {
+            average <- dists
+        } else {
+            average <- rowMeans(dists)
+        }
         return(average)
     })
     #column names
