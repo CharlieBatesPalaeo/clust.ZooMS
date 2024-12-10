@@ -32,6 +32,10 @@ setMethod("saveClusteredMZXML",
     ##clusters in extra splits
     #for all extra splits
     for (i in 1:length(solution@extraSplits)) {
+        #do nothing if length = 0
+        if (length(solution@extraSplits) == 0) {
+            next
+        }
         #for both sides of split
         for (x in 1:2) {
             #isolate spectra dirs
@@ -41,7 +45,7 @@ setMethod("saveClusteredMZXML",
             #save
             .saveCluster(cluster = paste0("extraSplit",
                                           LETTERS[i],
-                                          i),
+                                          x),
                          spectraDirs = spectraDirs,
                          solutionDir = solutionDir)
         }
