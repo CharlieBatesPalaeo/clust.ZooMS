@@ -52,6 +52,27 @@ setMethod("saveClusteredMZXML",
     }
 })
 
+#method for multiple datasets
+setMethod("saveClusteredMZXML",
+          signature = c(matrices = "peakOccuranceMatrixList",
+                        solution = "finalClusteringSolutionList"),
+          definition = function(matrices,
+                                solution,
+                                solutionDir) {
+    #for all datasets
+    for (i in seq_along(matrices@names)) {
+        #create folder for dataset
+        datasetDir <- file.path(solutionDir,
+                                matrices@names[i])
+        dir.create(datasetDir,
+                   showWarnings = FALSE)
+        #save clusters
+        saveClusteredMZXML(matrices = matrices@matrices[[i]],
+                           solution = solution@solutions[[i]],
+                           solutionDir = datasetDir)
+    }
+})
+
 #sub-function for isolating cluster
 .isolateCluster <- function(cluster,
                             solution,
