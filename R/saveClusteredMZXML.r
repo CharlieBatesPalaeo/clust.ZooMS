@@ -11,7 +11,42 @@ saveClusteredMZXML <- function(matrices,
 }
 
 #method for single dataset
-setMethod("saveClusteredMZXML")
+setMethod("saveClusteredMZXML",
+          signature = c(matrices = "peakOccuranceMatrix",
+                        solution = "finalClusteringSolution"),
+          definition = function(matrices,
+                                solution,
+                                solutionDir) {
+    ##clusters in final solution
+    #for all clusters
+    for (i in unique(solution@solution)) {
+        #isolate spectra dirs
+        spectraDirs <- .isolateCluster(cluster = i,
+                                       solution = solution@solution,
+                                       matrix = matrices)
+        #save cluster
+        .saveCluster(cluster = i,
+                     spectraDirs = spectraDirs,
+                     solutionDir = solutionDir)
+    }
+    ##clusters in extra splits
+    #for all extra splits
+    for (i in 1:length(solution@extraSplits)) {
+        #for both sides of split
+        for (x in 1:2) {
+            #isolate spectra dirs
+            spectraDirs <- .isolateCluster(cluster = x,
+                                           solution = solution@extraSplits[[i]],
+                                           matrix = matrices)
+            #save
+            .saveCluster(cluster = paste0("extraSplit",
+                                          LETTERS[i],
+                                          i),
+                         spectraDirs = spectraDirs,
+                         solutionDir = solutionDir)
+        }
+    }
+})
 
 #sub-function for isolating cluster
 .isolateCluster <- function(cluster,
