@@ -195,13 +195,18 @@ setMethod("plotHierarchies",
                            nodeLabels,
                            spectraLabels,
                            outputDir) {
+    #palette
+    pal <- c("#f3c300", "#875692", "#f38400", "#a1caf1",
+             "#be0032", "#c2b280", "#848482", "#008856",
+             "#e68fac", "#0067a5", "#f99379", "#604e97",
+             "#f6a600", "#b3446c", "#dcd300", "#882d17",
+             "#8db600", "#654522", "#e25822", "#2b3d26")
     #convert to dendrogram
     dend <- as.dendrogram(hierarchy@tree)
     #colour mapping (by cluster)
     suppressWarnings(dend <- color_branches(dend,
                              clusters = unlist(solution)[order.dendrogram(dend)],
-                             col = carto_pal(max(unlist(solution)),
-                                             "Safe")))
+                             col = pal))
   #add real class labels
     if (is.null(spectraLabels) == FALSE) {
         labels(dend) <- spectraLabels[order.dendrogram(dend)]

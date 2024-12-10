@@ -151,6 +151,11 @@ setMethod("plotNMDS",
                       title,
                       outputDir) {
     #colour mapping
+    pal <- c("#f3c300", "#875692", "#f38400", "#a1caf1",
+             "#be0032", "#c2b280", "#848482", "#008856",
+             "#e68fac", "#0067a5", "#f99379", "#604e97",
+             "#f6a600", "#b3446c", "#dcd300", "#882d17",
+             "#8db600", "#654522", "#e25822", "#2b3d26")
     colNum <- max(as.numeric(nmdsData$Cluster))
     #initialize pdf if required
     if (is.null(outputDir) == FALSE) {
@@ -193,8 +198,8 @@ setMethod("plotNMDS",
              ggtitle(title) +
              theme(plot.title = element_text(hjust = 0.5,
                                              size = 14)) +
-             scale_colour_manual(values = carto_pal(colNum,"Safe")) +
-             scale_fill_manual(values = carto_pal(colNum,"Safe"))
+             scale_colour_manual(values = pal[1:colNum]) +
+             scale_fill_manual(values = pal[1:colNum])
     plot(p)
     #save pdf if required
     if (is.null(outputDir) == FALSE) {
