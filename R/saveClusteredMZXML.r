@@ -1,6 +1,23 @@
 #' Save Clustering Results as Folders containing Contsituent Spectra
 #' 
+#' This function copies spectra into newly created folders for each of a
+#'  given final clustering solution's clusters and extra splits.
 #' 
+#' @param matrices An object of class [peakOccuranceMatrix()] or
+#'  [peakOccuranceMatrixList()].
+#' @param solution An object of class [finalClusteringSolution()] or
+#'  [finalClusteringSolutionList()].
+#' @param solutionDir A Path. Should direct to the folder you wish
+#'  to save results into.
+#' 
+#' @return NULL
+#' 
+#' @details For solutions with 2 or more extra splits, folders are named
+#'  alphabetically starting with the root-most split.
+#' 
+#' @examples saveClusteredMZXML(matrices = matrices,
+#'                              solution = finalClusteringSolution,
+#'                              solutionDir = pathToResultsFolder) 
 
 #' @export
 #generic function
