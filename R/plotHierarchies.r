@@ -202,10 +202,10 @@ setMethod("plotHierarchies",
              "#f6a600", "#b3446c", "#dcd300", "#882d17",
              "#8db600", "#654522", "#e25822", "#2b3d26")
     #convert to dendrogram
-    if (class(hierarchies@tree)[1] == "hdbscan") {
-        h <- as.dendrogram(hierarchies@tree$hc)  
+    if (class(hierarchy@tree)[1] == "hdbscan") {
+        h <- as.dendrogram(hierarchy@tree$hc)  
     } else {
-       h <- as.dendrogram(hierarchies@tree)        
+       h <- as.dendrogram(hierarchy@tree)        
 
     }
     #colour mapping (by cluster)
