@@ -46,7 +46,7 @@ plotNMDS(matrices = matrices,
 
 
 ##External Validation
-addTaxaDir <- "data/higherLevelTaxa"
+addTaxaDir <- "inst/data/higherLevelTaxa"
 
 addTaxa <- getHigherLevelTaxa(taxaDir = addTaxaDir)
 
@@ -56,6 +56,11 @@ externalValidation <- externalValidation(clusteringSolutions = cuts,
 View(externalValidation)
 
 
+noNames <- externalValidation %>% dplyr::select_if(is.numeric)
+noNames <- noNames[,1:(ncol(noNames)-1)]
+View(noNames)
+
+rowMeans(noNames[,is.na(noNames[,]) == FALSE])
 
 a <- realClasses@data[[1]]
 b <- finalSols@solutions[[1]]@solution
