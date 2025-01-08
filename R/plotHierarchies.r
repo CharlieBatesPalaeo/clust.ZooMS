@@ -71,7 +71,7 @@ setMethod("plotHierarchies",
                  solution = finalSolutions@solution,
                  extraSplits = finalSolutions@extraSplits,
                  title = title,
-                 nodeLabels = nodeLabels,
+                 nodeLabels = nodeLabels@nodeLabels,
                  spectraLabels = spectraLabels,
                  outputDir = outputDir)
 })
@@ -105,7 +105,7 @@ setMethod("plotHierarchies",
         if (is.null(nodeLabels) == FALSE) {
             plotHierarchies(hierarchies = hierarchies@hierarchies[[i]],
                             finalSolutions = finalSolutions@solutions[[i]],
-                            nodeLabels = nodeLabels@solutionsList[[i]]@nodeLabels,
+                            nodeLabels = nodeLabels@solutionsList[[i]],
                             spectraLabels = spectraLabels[[i]],
                             title = title[[i]],
                             outputDir = outputDir)
@@ -139,11 +139,8 @@ setMethod("plotHierarchies",
     #get right boundary (same for both)#
     rectLimitR <- 0
     #get left boundary (same for both)#
-    mergeHeights <- as.matrix(cophenetic(dendrogram))
-    mergeHeights <- mergeHeights[order.dendrogram(dendrogram),
-                                 order.dendrogram(dendrogram)]
-    rectLimitL <- mergeHeights[endOfSplit1,
-                               endOfSplit2]
+    subdend <- find_dendrogram(dendrogram, which(extraSplit %in% c(1,2)))
+    rectLimitL <- get_nodes_xy(subdend)[1,2]
     #for both sides of split#
     for (i in c(1,2)) {
         #get upper boundary#
@@ -208,6 +205,8 @@ setMethod("plotHierarchies",
        dend <- as.dendrogram(hierarchy@tree)        
 
     }
+    #dendrogram with original labels preserved (for plotting of extraSplits)
+    dend_old <- dend
     #colour mapping (by cluster)
     suppressWarnings(dend <- color_branches(dend,
                              clusters = unlist(solution)[order.dendrogram(dend)],
@@ -233,7 +232,7 @@ setMethod("plotHierarchies",
                   cex.main = 2)
     #add rectangles for extra splits
     for (i in seq_along(extraSplits)) {
-        .highlightExtraSplit(dendrogram = dend,
+        .highlightExtraSplit(dendrogram = dend_old,
                              extraSplit = extraSplits[[i]],
                              lty = i+1)
     }
