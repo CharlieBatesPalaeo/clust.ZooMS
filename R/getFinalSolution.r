@@ -68,10 +68,6 @@ setMethod("getFinalSolution",
     selectedSolutions <- .filterSolutions(clusteringSolutions = clusteringSolutions,
                                           cutOff = cutOff,
                                           forceInclude = forceInclude)
-    for (i in selectedSolutions) {
-        print(i)
-        print(length(unique(i)))
-    }
     #compute final solution
     finalSolution <- .collateSolutions(selectedSolutions = selectedSolutions)
     #return
