@@ -66,14 +66,25 @@ setMethod("plotHierarchies",
                                 nodeLabels,
                                 spectraLabels,
                                 outputDir) {
-    #plot#
-    .plotHierarchy(hierarchy = hierarchies,
-                 solution = finalSolutions@solution,
-                 extraSplits = finalSolutions@extraSplits,
-                 title = title,
-                 nodeLabels = nodeLabels@nodeLabels,
-                 spectraLabels = spectraLabels,
-                 outputDir = outputDir)
+    #plot with node labels
+    if (is.null(nodeLabels) == FALSE) {
+        .plotHierarchy(hierarchy = hierarchies,
+                       solution = finalSolutions@solution,
+                       extraSplits = finalSolutions@extraSplits,
+                       title = title,
+                       nodeLabels = nodeLabels@nodeLabels,
+                       spectraLabels = spectraLabels,
+                       outputDir = outputDir)    
+    #plot without node labels
+    } else {
+        .plotHierarchy(hierarchy = hierarchies,
+                       solution = finalSolutions@solution,
+                       extraSplits = finalSolutions@extraSplits,
+                       title = title,
+                       nodeLabels = nodeLabels,
+                       spectraLabels = spectraLabels,
+                       outputDir = outputDir)    
+    }
 })
 
 #multiple dataset method
@@ -134,12 +145,9 @@ setMethod("plotHierarchies",
     if (max(c(endOfSplit1, endOfSplit2)) < length(orderedLabels)) {
         orderedLabels[(max(c(endOfSplit1, endOfSplit2))+1):length(orderedLabels)] <- 3
     }
-    print(orderedLabels)
     #get boundaries between clusters#
     clusterHeights <- table(orderedLabels)[unique(orderedLabels) + 1]
-    print(clusterHeights)
     ClusterBoundaries <- c(0, cumsum(clusterHeights)) 
-    print(ClusterBoundaries)
     ##get boundaries for rectangles##
     #get right boundary (same for both)#
     rectLimitR <- 0
