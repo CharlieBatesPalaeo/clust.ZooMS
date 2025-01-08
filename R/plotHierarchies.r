@@ -131,10 +131,15 @@ setMethod("plotHierarchies",
     #change labels after split to 3#
     endOfSplit1 <- max(which(orderedLabels %in% 1))
     endOfSplit2 <- max(which(orderedLabels %in% 2))
-    orderedLabels[(max(c(endOfSplit1, endOfSplit2))+1):length(orderedLabels)] <- 3
+    if (max(c(endOfSplit1, endOfSplit2)) < length(orderedLabels)) {
+        orderedLabels[(max(c(endOfSplit1, endOfSplit2))+1):length(orderedLabels)] <- 3
+    }
+    print(orderedLabels)
     #get boundaries between clusters#
-    clusterHeights <- table(orderedLabels)[unique(orderedLabels)+1]
-    ClusterBoundaries <- c(0, cumsum(clusterHeights))
+    clusterHeights <- table(orderedLabels)[unique(orderedLabels) + 1]
+    print(clusterHeights)
+    ClusterBoundaries <- c(0, cumsum(clusterHeights)) 
+    print(ClusterBoundaries)
     ##get boundaries for rectangles##
     #get right boundary (same for both)#
     rectLimitR <- 0
