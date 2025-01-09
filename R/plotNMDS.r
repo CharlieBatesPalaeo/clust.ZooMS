@@ -25,9 +25,9 @@
 #' 
 #' @return NULL (plots are not returned as objects).
 #' 
-#' @details Final clusters are mapped onto NMDS plots as a colour axis
-#'  Extra splits are highlighted in black (one shape-pair (i.e., square / rotated square
-#'  or triangle / inverted triangle) per extra split).
+#' @details Final clusters are mapped onto NMDS plots as a colour axis, and
+#'  Extra splits are highlighted with 'hollow shapes (one side of the split blue, 
+#'  one side of the split red)
 #' 
 #' @examples plotNMDS(matrices = matrices,
 #'                    finalSolutions = finalSolutions)
@@ -178,18 +178,16 @@ setMethod("plotNMDS",
     #add cluster elipses
     p <- p + stat_ellipse(geom = 'polygon', alpha = 0.4)
     #add elipses for extra splits
-    shapePairs <- list(c(0,5),
-                       c(2,6),
-                       c(1,10))
+    shapes <- c(0,1,2,5,6,11)
     for (i in seq_along(nmdsData)[seq_along(nmdsData) > 5]) {
         p <- p + geom_point(data = nmdsData[nmdsData[,i] == 1,],
-                            colour = "black",
-                            shape = shapePairs[[i-5]][1],
+                            colour = "red",
+                            shape = shapes[[i-5]],
                             size = 5,
                             show_guide = FALSE) +
                 geom_point(data = nmdsData[nmdsData[,i] == 2,],
-                            colour = "black",
-                            shape = shapePairs[[i-5]][2],
+                            colour = "blue",
+                            shape = shapes[[i-5]],
                             size = 5,
                             show_guide = FALSE)
     }

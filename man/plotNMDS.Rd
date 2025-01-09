@@ -47,9 +47,9 @@ showing, non-metrically, the degree of dissimilarity between spectra.
 Final Clustering Solutions are shown as a colour axis.
 }
 \details{
-Final clusters are mapped onto NMDS plots as a colour axis
-Extra splits are highlighted in black (one shape-pair (i.e., square / rotated square
-or triangle / inverted triangle) per extra split).
+Final clusters are mapped onto NMDS plots as a colour axis, and
+Extra splits are highlighted with 'hollow shapes (one side of the split blue,
+one side of the split red)
 }
 \examples{
 plotNMDS(matrices = matrices,
