@@ -247,15 +247,15 @@ setMethod("externalValidation",
         }
     }
     #calculate weighted average
-    weightsAll <- sapply(taxaIndices),
-                         function(x) return(x$weight)
+    weightsAll <- sapply(taxaIndices,
+                         function(x)  return(x$weight))
     weightedScores <- sapply(seq_along(validationDF$jaccardsDist),
                                        function(x) {
         return(validationDF$jaccardsDist[x] * weightsAll[x])
     })
     weightedAverage <- sum(weightedScores) / sum(weightsAll)
     #append to validationDF
-    validationDF <- rbind(validationDF, wAverage = weightedAverage)
+    validationDF <- rbind(validationDF, c("Weighted Average", weightedAverage))
     #return
     return(validationDF)
 }
