@@ -189,6 +189,10 @@ setMethod("externalValidation",
                                function(x) {
         #get indices of spectra in taxa
         indices <- which(realClasses %in% x)
+        #weight = 1/no. of constituent classes (always one here)
+        weight = 1
+        return(list(spectra = indices,
+                    weight = weight))
     })
     #add names
     names(givenTaxaIndices) <- unique(realClasses)
@@ -207,8 +211,11 @@ setMethod("externalValidation",
         if (length(unique(realClasses[indices])) == 1) {
             return()
         }
+        #weight = 1/no. of constituent classes
+        weight <- 1/length(unique(realClasses[indices]))
         #return indices otherwise
-        return(indices)
+        return(list(spectra = indices,
+                    weight = weight))
     })
     #add names
     names(addTaxaIndices) <- addTaxa@taxa
@@ -232,13 +239,23 @@ setMethod("externalValidation",
         for (x in seq_along(taxaIndices)) {
             #calculate Jaccards dist
             dist <- .JaccardsDist(cluster = clusterIndices[[i]],
-                                  taxa = taxaIndices[[x]])
+                                  taxa = taxaIndices[[x]]$spectra)
             #record if best match yet
             if (dist < validationDF$jaccardsDist[x]) {
                 validationDF$jaccardsDist[x] <- dist
             }
         }
     }
+    #calculate weighted average
+    weightsAll <- sapply(taxaIndices),
+                         function(x) return(x$weight)
+    weightedScores <- sapply(seq_along(validationDF$jaccardsDist),
+                                       function(x) {
+        return(validationDF$jaccardsDist[x] * weightsAll[x])
+    })
+    weightedAverage <- sum(weightedScores) / sum(weightsAll)
+    #append to validationDF
+    validationDF <- rbind(validationDF, wAverage = weightedAverage)
     #return
     return(validationDF)
 }
