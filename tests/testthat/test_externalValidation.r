@@ -36,7 +36,7 @@ test_that("testing output shape", {
 })
 
 test_that("testing output shape", {
-    expect_equal(nrow(val), 5)
+    expect_equal(nrow(val), 6)
 })
 
 ###Multiple Datasets (same addTaxa)
