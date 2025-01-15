@@ -280,8 +280,9 @@ setMethod("externalValidation",
                                       datasetNames) {
     #merge
     mergedResults <- validationResults %>% purrr::reduce(dplyr::left_join, by = "taxa")
+    mergedResults[,2:ncol(mergedResults)] <- mergedResults[,2:ncol(mergedResults)] %>% dplyr::mutate_all(as.numeric)
     #summarise results
-    noNames <- mergedResults %>% dplyr::select_if(is.numeric)
+    noNames <- mergedResults[,2:ncol(mergedResults)]# %>% dplyr::mutate_all(as.numeric)
     summary <- sapply(1:nrow(noNames),
                       function(x) {
         dists <- noNames[x,is.na(noNames[x,]) == FALSE]
