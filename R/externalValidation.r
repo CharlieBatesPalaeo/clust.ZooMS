@@ -208,7 +208,7 @@ setMethod("externalValidation",
         #get indices of spectra in taxa
         indices <- which(realClasses %in% addTaxa@subTaxa[[x]])
         #discount if one subtaxa
-        if (length(unique(realClasses[indices])) == 1) {
+        if (length(unique(realClasses[indices])) <= 1) {
             return()
         }
         #weight = 1/no. of constituent classes
@@ -251,9 +251,11 @@ setMethod("externalValidation",
                          function(x)  return(x$weight))
     weightedScores <- sapply(seq_along(validationDF$jaccardsDist),
                                        function(x) {
+        print(weightsAll)
         return(validationDF$jaccardsDist[x] * weightsAll[x])
     })
     weightedAverage <- sum(weightedScores) / sum(weightsAll)
+    #print(c(weightsAll, weightedScores, weightedAverage))
     #append to validationDF
     validationDF <- rbind(validationDF, c("Weighted Average", weightedAverage))
     #return
@@ -280,9 +282,9 @@ setMethod("externalValidation",
                                       datasetNames) {
     #merge
     mergedResults <- validationResults %>% purrr::reduce(dplyr::left_join, by = "taxa")
-    mergedResults[,2:ncol(mergedResults)] <- mergedResults[,2:ncol(mergedResults)] %>% dplyr::mutate_all(as.numeric)
+    mergedResults[,2:ncol(mergedResults)] <- as.data.frame(mergedResults[,2:ncol(mergedResults)]) %>% dplyr::mutate_all(as.numeric)
     #summarise results
-    noNames <- mergedResults[,2:ncol(mergedResults)]# %>% dplyr::mutate_all(as.numeric)
+    noNames <- mergedResults %>% dplyr::select_if(is.numeric)
     summary <- sapply(1:nrow(noNames),
                       function(x) {
         dists <- noNames[x,is.na(noNames[x,]) == FALSE]
