@@ -251,11 +251,9 @@ setMethod("externalValidation",
                          function(x)  return(x$weight))
     weightedScores <- sapply(seq_along(validationDF$jaccardsDist),
                                        function(x) {
-        print(weightsAll)
         return(validationDF$jaccardsDist[x] * weightsAll[x])
     })
     weightedAverage <- sum(weightedScores) / sum(weightsAll)
-    #print(c(weightsAll, weightedScores, weightedAverage))
     #append to validationDF
     validationDF <- rbind(validationDF, c("Weighted Average", weightedAverage))
     #return
