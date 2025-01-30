@@ -67,6 +67,7 @@ setMethod("plotNMDS",
                                 realClasses,
                                 title,
                                 outputDir) {
+    print(distanceMetric)
     #compute and format
     nmds <- .formatNMDS(matrix = matrices,
                         solution = finalSolutions,
@@ -103,6 +104,7 @@ setMethod("plotNMDS",
         if (class(realClasses) != "character") {
             plotNMDS(matrices = matrices@matrices[[i]],
                  finalSolutions = finalSolutions@solutions[[i]],
+                 distanceMetric = distanceMetric,
                  realClasses = realClasses@data[[i]],
                  outputDir = outputDir,
                  title = title[[i]])
@@ -110,6 +112,7 @@ setMethod("plotNMDS",
         } else {
             plotNMDS(matrices = matrices@matrices[[i]],
                     finalSolutions = finalSolutions@solutions[[i]],
+                    distanceMetric = distanceMetric,
                     outputDir = outputDir,
                     title = title[[i]]) 
         }     
@@ -130,9 +133,13 @@ setMethod("plotNMDS",
     nmds <- metaMDS(m,
                     distance = distanceMetric,
                     trymax = 200)
+    #nmds <- cmdscale(dist(m, method = distanceMetric),
+    #                  k = 2)
     #format for plotting
     nmds <- data.frame(Sample = matrix[,1],
                        scores(nmds)$sites,
+                       #NMDS1 = nmds[,1],
+                       #NMDS2 = nmds[,2],
                        Cluster = as.character(solution@solution),
                        Class = realClasses)
     #add columns for extra splits
