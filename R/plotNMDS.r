@@ -67,7 +67,6 @@ setMethod("plotNMDS",
                                 realClasses,
                                 title,
                                 outputDir) {
-    print(distanceMetric)
     #compute and format
     nmds <- .formatNMDS(matrix = matrices,
                         solution = finalSolutions,
