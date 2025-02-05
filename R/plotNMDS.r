@@ -129,16 +129,23 @@ setMethod("plotNMDS",
     #set seed for reproducibility
     set.seed(123)
     #perform nmds
-    nmds <- metaMDS(m,
-                    distance = distanceMetric,
-                    trymax = 200)
+    #nmds <- metaMDS(m,
+    #                distance = distanceMetric,
+    #                trymax = 200)
     #nmds <- cmdscale(dist(m, method = distanceMetric),
     #                  k = 2)
+    dist <- dist(m,
+                 method = distanceMetric)
+    nmds <- mds(dist,
+                type = "ordinal",
+                ndim = 2,
+                verbose = FALSE)
+    nmds <- nmds$conf
     #format for plotting
     nmds <- data.frame(Sample = matrix[,1],
-                       scores(nmds)$sites,
-                       #NMDS1 = nmds[,1],
-                       #NMDS2 = nmds[,2],
+                       #scores(nmds)$sites,
+                       NMDS1 = nmds[,1],
+                       NMDS2 = nmds[,2],
                        Cluster = as.character(solution@solution),
                        Class = realClasses)
     #add columns for extra splits
@@ -190,12 +197,12 @@ setMethod("plotNMDS",
                             colour = "red",
                             shape = shapes[[i-5]],
                             size = 5,
-                            show_guide = FALSE) +
+                            show.legend = FALSE) +
                 geom_point(data = nmdsData[nmdsData[,i] == 2,],
                             colour = "blue",
                             shape = shapes[[i-5]],
                             size = 5,
-                            show_guide = FALSE)
+                            show.legend = FALSE)
     }
     #add formatting arguments
     p <- p + theme_classic() +
