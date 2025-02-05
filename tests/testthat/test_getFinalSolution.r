@@ -27,7 +27,7 @@ test_that("testing output is correct", {
 finalSol2 <- getFinalSolution(clusteringSolutions = cuts,
                               forceInclude = 6)
 test_that("forceInclude changes solution", {
-    expect_equal(finalSol2@solution, c(7, 10, 2, 4, 11, 7,))
+    expect_equal(finalSol2@solution, c(7, 10, 2, 4, 11, 7))
 })
 #checking changing the cur-off works
 finalSol3 <- getFinalSolution(clusteringSolutions = cuts, cutOff = 0.5)
