@@ -35,7 +35,7 @@ test_that("cutOff changes solution", {
     expect_equal(finalSol3@solution, c(3, 3, 2, 3, 3, 3))
 })
 test_that("cutOff introduces extraSplit", {
-    expect_equal(finalSol3@extraSplits, list(c(1, 2, 0, 0, 2, 1,)))
+    expect_equal(finalSol3@extraSplits, list(c(1, 2, 0, 0, 2, 1)))
 })
 
 ###multiple datasets
