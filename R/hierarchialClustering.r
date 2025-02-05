@@ -47,14 +47,9 @@ setMethod("hierarchicalClustering",
           definition = function(matrices,
                                 distanceMetric,
                                 clusteringMethod) {
-    #convert matrix to numerix
-    matricesNumeric <- matrices[,2:(ncol(matrices)-1)]
-    matricesNumeric <- matrix(as.numeric(matricesNumeric), ncol = ncol(matricesNumeric))  
     #compute distance matrix#
-    #distances <- dist(matrices[,2:(ncol(matrices)-1)],
-    #                method = distanceMetric)
-    distances <- dist(matricesNumeric,
-                         method = distanceMetric)
+    distances <- dist(matrices[,2:(ncol(matrices)-1)],
+                    method = distanceMetric)
     #instructions for different clustering methods#
     if ("agnes" %in% clusteringMethod) {
         #stop if more/less than two arguments in clusteringMethod#
