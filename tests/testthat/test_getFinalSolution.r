@@ -21,18 +21,19 @@ cuts <- getOptimalTreeCuts(hierarchies = h)
 finalSol <- getFinalSolution(clusteringSolutions = cuts)
 #check class of output
 test_that("testing output is correct", {
-    expect_equal(finalSol@solution, c(6,7,3,5,7,6))
+    expect_equal(finalSol@solution, c(7, 6, 2, 4, 6, 7))
 })
 #checking forceInclude works
 finalSol2 <- getFinalSolution(clusteringSolutions = cuts,
                               forceInclude = 6)
 test_that("forceInclude changes solution", {
-    expect_equal(finalSol2@solution, c(6,10,3,5,11,6))
+    expect_equal(finalSol2@solution, c(7, 10, 2, 4, 11, 7,))
 })
 #checking changing the cur-off works
 finalSol3 <- getFinalSolution(clusteringSolutions = cuts, cutOff = 0.5)
 test_that("cutOff changes solution", {
-    expect_equal(finalSol3@solution, c(2, 2, 3, 2, 2, 2))
+    expect_equal(finalSol3@solution, c(3, 3, 2, 3, 3, 3,)
+))
 })
 test_that("cutOff introduces extraSplit", {
     expect_equal(finalSol3@extraSplits, list(c(1, 2, 0, 0, 2, 1,)))
