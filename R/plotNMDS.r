@@ -191,7 +191,7 @@ setMethod("plotNMDS",
     #add cluster elipses
     p <- p + stat_ellipse(geom = 'polygon', alpha = 0.4)
     #add elipses for extra splits
-    shapes <- c(0,1,2,5,6,11,12,13)
+    shapes <- c(0,1,2,5,6,7,9,10,11,12,13,14)
     for (i in seq_along(nmdsData)[seq_along(nmdsData) > 5]) {
         p <- p + geom_point(data = nmdsData[nmdsData[,i] == 1,],
                             colour = "red",
