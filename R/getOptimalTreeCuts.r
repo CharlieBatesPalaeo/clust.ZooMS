@@ -110,9 +110,12 @@ setMethod("getOptimalTreeCuts",
     #for all branches
     for (i in seq_along(branchesToSplit)) {
         #progress clustering solution
-        cut <- dendextend::cutree(branchesToSplit[[i]], k = 2)
+        names <- labels(branchesToSplit[[i]])[order(labels(branchesToSplit[[i]]))]
+        cut <- rep(1, length(labels(branchesToSplit[[i]])))
+        cut[match(labels(branchesToSplit[[i]][[2]]), names)] <- 2
         nextSolution <- currentSolution
-        nextSolution[as.numeric(names(cut))] <- cut + max(nextSolution)
+        nextSolution[names] <- cut + max(nextSolution)
+        
         #calculate mean silhouette width
         silWidths <- cluster::silhouette(nextSolution, dist = distances)
         #replace split branch with sub-branches (that can be split be further)
