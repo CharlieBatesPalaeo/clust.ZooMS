@@ -32,8 +32,7 @@ test_that("forceInclude changes solution", {
 #checking changing the cur-off works
 finalSol3 <- getFinalSolution(clusteringSolutions = cuts, cutOff = 0.5)
 test_that("cutOff changes solution", {
-    expect_equal(finalSol3@solution, c(3, 3, 2, 3, 3, 3,)
-))
+    expect_equal(finalSol3@solution, c(3, 3, 2, 3, 3, 3))
 })
 test_that("cutOff introduces extraSplit", {
     expect_equal(finalSol3@extraSplits, list(c(1, 2, 0, 0, 2, 1,)))
