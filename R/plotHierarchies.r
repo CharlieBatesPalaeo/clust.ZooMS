@@ -261,7 +261,8 @@ setMethod("plotHierarchies",
     #plot
     #circle if requested
     if (circlize == TRUE) {
-        circlize_dendrogram(dend)
+        circlize_dendrogram(dend,
+                            labels = FALSE)
     #verticle hierarchy otherwise
     } else {
         par(mar = c(5,5,5,(40/((length(order.dendrogram(dend))/100)))))
