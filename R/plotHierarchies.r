@@ -261,6 +261,8 @@ setMethod("plotHierarchies",
     #plot
     #circle if requested
     if (circlize == TRUE) {
+        dend %>% dendextend::set("branches_lwd",
+                                 3)
         circlize_dendrogram(dend,
                             labels = FALSE)
     #verticle hierarchy otherwise
