@@ -54,7 +54,8 @@ plotHierarchies <- function(hierarchies,
                                     "#be0032", "#c2b280", "#848482", "#008856",
                                     "#e68fac", "#0067a5", "#f99379", "#604e97",
                                     "#f6a600", "#b3446c", "#dcd300", "#882d17",
-                                    "#8db600", "#654522", "#e25822", "#2b3d26")) {
+                                    "#8db600", "#654522", "#e25822", "#2b3d26"),
+                            circlize = FALSE) {
   message(paste("ERROR: 'hierarchies' and 'finalSolutions' must be of class 'hierarchy'/",
                 "\n",
                 "      'hierarchyList' and 'finalClusteringSolution'/'finalClusteringSolutionList'", 
@@ -71,7 +72,8 @@ setMethod("plotHierarchies",
                                 nodeLabels,
                                 spectraLabels,
                                 outputDir,
-                                pal) {
+                                pal,
+                                circlize) {
     #plot with node labels
     if (is.null(nodeLabels) == FALSE) {
         .plotHierarchy(hierarchy = hierarchies,
@@ -81,7 +83,8 @@ setMethod("plotHierarchies",
                        nodeLabels = nodeLabels@nodeLabels,
                        spectraLabels = spectraLabels,
                        outputDir = outputDir,
-                       pal)    
+                       pal,
+                       circlize)    
     #plot without node labels
     } else {
         .plotHierarchy(hierarchy = hierarchies,
@@ -91,7 +94,8 @@ setMethod("plotHierarchies",
                        nodeLabels = nodeLabels,
                        spectraLabels = spectraLabels,
                        outputDir = outputDir,
-                       pal)    
+                       pal,
+                       circlize)    
     }
 })
 
@@ -105,7 +109,8 @@ setMethod("plotHierarchies",
                                 nodeLabels,
                                 spectraLabels,
                                 outputDir,
-                                pal) {
+                                pal,
+                                circlize) {
     #format titles
     if (all(title == "Final Solution")) {
         title = hierarchies@names
@@ -129,7 +134,8 @@ setMethod("plotHierarchies",
                             spectraLabels = spectraLabels[[i]],
                             title = title[[i]],
                             outputDir = outputDir,
-                            pal)
+                            pal,
+                            circlize)
         #if not
         } else {
             plotHierarchies(hierarchies = hierarchies@hierarchies[[i]],
@@ -138,7 +144,8 @@ setMethod("plotHierarchies",
                             spectraLabels = spectraLabels[[i]],
                             title = title[[i]],
                             outputDir = outputDir,
-                            pal)      
+                            pal,
+                            circlize)      
         }
     }
 })
@@ -216,7 +223,8 @@ setMethod("plotHierarchies",
                            nodeLabels,
                            spectraLabels,
                            outputDir,
-                           pal) {
+                           pal,
+                           circlize) {
     #palette
     #pal <- c("#f3c300", "#875692", "#f38400", "#a1caf1",
     #         "#be0032", "#c2b280", "#848482", "#008856",
@@ -252,9 +260,17 @@ setMethod("plotHierarchies",
     }
     #plot
     par(mar = c(5,5,5,(40/((length(order.dendrogram(dend))/100)))))
-    dend %>% plot(horiz = TRUE,
+    #circle if requested
+    if (circlize == TRUE) {
+        circlize_dendrogram(dend,
+                    labels_track_height = NA,
+                    dend_track_height = 0.5)
+    #verticle hierarchy otherwise
+    } else {
+        dend %>% plot(horiz = TRUE,
                   main = title,
                   cex.main = 2)
+    }
     #add rectangles for extra splits
     for (i in seq_along(extraSplits)) {
         .highlightExtraSplit(dendrogram = dend_old,
