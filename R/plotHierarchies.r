@@ -259,7 +259,6 @@ setMethod("plotHierarchies",
                    width = 25)
     }
     #plot
-    par(mar = c(5,5,5,(40/((length(order.dendrogram(dend))/100)))))
     #circle if requested
     if (circlize == TRUE) {
         circlize_dendrogram(dend,
@@ -267,6 +266,7 @@ setMethod("plotHierarchies",
                     dend_track_height = 0.5)
     #verticle hierarchy otherwise
     } else {
+        par(mar = c(5,5,5,(40/((length(order.dendrogram(dend))/100)))))
         dend %>% plot(horiz = TRUE,
                   main = title,
                   cex.main = 2)
