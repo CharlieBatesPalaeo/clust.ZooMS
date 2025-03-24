@@ -49,7 +49,12 @@ plotHierarchies <- function(hierarchies,
                             title = "Final Solution",
                             nodeLabels = NULL,
                             spectraLabels = NULL,
-                            outputDir = NULL) {
+                            outputDir = NULL,
+                            pal = c("#f3c300", "#875692", "#f38400", "#a1caf1",
+                                    "#be0032", "#c2b280", "#848482", "#008856",
+                                    "#e68fac", "#0067a5", "#f99379", "#604e97",
+                                    "#f6a600", "#b3446c", "#dcd300", "#882d17",
+                                    "#8db600", "#654522", "#e25822", "#2b3d26")) {
   message(paste("ERROR: 'hierarchies' and 'finalSolutions' must be of class 'hierarchy'/",
                 "\n",
                 "      'hierarchyList' and 'finalClusteringSolution'/'finalClusteringSolutionList'", 
@@ -65,7 +70,8 @@ setMethod("plotHierarchies",
                                 title,
                                 nodeLabels,
                                 spectraLabels,
-                                outputDir) {
+                                outputDir,
+                                pal) {
     #plot with node labels
     if (is.null(nodeLabels) == FALSE) {
         .plotHierarchy(hierarchy = hierarchies,
@@ -74,7 +80,8 @@ setMethod("plotHierarchies",
                        title = title,
                        nodeLabels = nodeLabels@nodeLabels,
                        spectraLabels = spectraLabels,
-                       outputDir = outputDir)    
+                       outputDir = outputDir,
+                       pal)    
     #plot without node labels
     } else {
         .plotHierarchy(hierarchy = hierarchies,
@@ -83,7 +90,8 @@ setMethod("plotHierarchies",
                        title = title,
                        nodeLabels = nodeLabels,
                        spectraLabels = spectraLabels,
-                       outputDir = outputDir)    
+                       outputDir = outputDir,
+                       pal)    
     }
 })
 
@@ -96,7 +104,8 @@ setMethod("plotHierarchies",
                                 title,
                                 nodeLabels,
                                 spectraLabels,
-                                outputDir) {
+                                outputDir,
+                                pal) {
     #format titles
     if (all(title == "Final Solution")) {
         title = hierarchies@names
@@ -119,7 +128,8 @@ setMethod("plotHierarchies",
                             nodeLabels = nodeLabels@solutionsList[[i]],
                             spectraLabels = spectraLabels[[i]],
                             title = title[[i]],
-                            outputDir = outputDir)
+                            outputDir = outputDir,
+                            pal)
         #if not
         } else {
             plotHierarchies(hierarchies = hierarchies@hierarchies[[i]],
@@ -127,7 +137,8 @@ setMethod("plotHierarchies",
                             nodeLabels = nodeLabels,
                             spectraLabels = spectraLabels[[i]],
                             title = title[[i]],
-                            outputDir = outputDir)      
+                            outputDir = outputDir,
+                            pal)      
         }
     }
 })
@@ -204,13 +215,14 @@ setMethod("plotHierarchies",
                            title,
                            nodeLabels,
                            spectraLabels,
-                           outputDir) {
+                           outputDir,
+                           pal) {
     #palette
-    pal <- c("#f3c300", "#875692", "#f38400", "#a1caf1",
-             "#be0032", "#c2b280", "#848482", "#008856",
-             "#e68fac", "#0067a5", "#f99379", "#604e97",
-             "#f6a600", "#b3446c", "#dcd300", "#882d17",
-             "#8db600", "#654522", "#e25822", "#2b3d26")
+    #pal <- c("#f3c300", "#875692", "#f38400", "#a1caf1",
+    #         "#be0032", "#c2b280", "#848482", "#008856",
+    #         "#e68fac", "#0067a5", "#f99379", "#604e97",
+    #         "#f6a600", "#b3446c", "#dcd300", "#882d17",
+    #         "#8db600", "#654522", "#e25822", "#2b3d26")
     #convert to dendrogram
     if (class(hierarchy@tree)[1] == "hdbscan") {
         dend <- as.dendrogram(hierarchy@tree$hc)  
