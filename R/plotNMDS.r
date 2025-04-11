@@ -220,8 +220,8 @@ setMethod("plotNMDS",
     if (plotMeans == TRUE) {
         p <- p + stat_summary(fun = "mean",
                               geom = "point",
-                              aes(group = cluster,
-                                  colour = cluster))
+                              aes(group = Cluster,
+                                  colour = Cluster))
     }
     #add formatting arguments
     p <- p + theme_classic() +
