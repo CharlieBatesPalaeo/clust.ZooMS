@@ -227,7 +227,7 @@ setMethod("plotNMDS",
                             data = means,
                             aes(x = NMDS1,
                                 y = NMDS2),
-                            colour = "red")
+                            colour = "#ff7300")
     }
     #add formatting arguments
     p <- p + theme_classic() +
