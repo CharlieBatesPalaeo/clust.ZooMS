@@ -215,7 +215,7 @@ setMethod("plotNMDS",
                             shape = shapes[[i-5]],
                             size = 5,
                             show.legend = FALSE)
-    }S
+    }
     #add means if requested
     if (plotMeans == TRUE) {
         print(nmdsData)
