@@ -173,7 +173,8 @@ setMethod("plotNMDS",
 .plotNMDS <- function(nmdsData,
                       title,
                       pal,
-                      outputDir) {
+                      outputDir,
+                      plotMeans = TRUE) {
     #colour mapping
     #pal <- c("#f3c300", "#875692", "#f38400", "#a1caf1",
     #         "#be0032", "#c2b280", "#848482", "#008856",
@@ -195,8 +196,7 @@ setMethod("plotNMDS",
                 aes(x = NMDS1,
                     y = NMDS2,
                     colour = Cluster,
-                    fill = Cluster,
-                    plotMeans = TRUE))
+                    fill = Cluster))
     #add points
     p <- p + geom_point(aes(shape = Class)) +
              scale_shape_manual(values = seq_along(unique(nmdsData$Class)))
