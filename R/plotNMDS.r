@@ -223,7 +223,8 @@ setMethod("plotNMDS",
                           mean)
         print(means)
 
-        p <- p + geom_point(data = means,
+        p <- p + geom_point(inherit.aes = FALSE,
+                            data = means,
                             aes(x = NMDS1,
                                 y = NMDS2),
                             colour = "red")
