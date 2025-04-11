@@ -218,7 +218,7 @@ setMethod("plotNMDS",
     }
     #add means if requested
     if (plotMeans == TRUE) {
-        means = aggregate(nmdsData[,1:2],
+        means = aggregate(nmdsData[,2:3],
                           list(nmdsData$Cluster),
                           mean)
         print(means)
