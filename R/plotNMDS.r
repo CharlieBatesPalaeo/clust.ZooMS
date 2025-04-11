@@ -218,7 +218,15 @@ setMethod("plotNMDS",
     }
     #add means if requested
     if (plotMeans == TRUE) {
-        print(nmdsData)
+        means = aggregate(nmdsData[,1:2],
+                          list(nmdsData$Cluster),
+                          mean)
+        print(means)
+
+        p <- p + geom_point(data = means,
+                            aes(x = NMDS1,
+                                y = NMDS2),
+                            colour = "red")
     }
     #add formatting arguments
     p <- p + theme_classic() +
