@@ -218,7 +218,8 @@ setMethod("plotNMDS",
     }
     #add means if requested
     if (plotMeans == TRUE) {
-        p <- p + stat_summary(fun.data = "mean",
+        p <- p + stat_summary(fun.y = "mean",
+                              fun.x = "mean",
                               geom = "point",
                               aes(group = Cluster))
     }
