@@ -215,13 +215,10 @@ setMethod("plotNMDS",
                             shape = shapes[[i-5]],
                             size = 5,
                             show.legend = FALSE)
-    }
+    }S
     #add means if requested
     if (plotMeans == TRUE) {
-        p <- p + stat_summary(fun.y = "mean",
-                              fun.x = "mean",
-                              geom = "point",
-                              aes(group = Cluster))
+        print(nmdsData)
     }
     #add formatting arguments
     p <- p + theme_classic() +
