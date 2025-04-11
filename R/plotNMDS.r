@@ -195,7 +195,8 @@ setMethod("plotNMDS",
                 aes(x = NMDS1,
                     y = NMDS2,
                     colour = Cluster,
-                    fill = Cluster))
+                    fill = Cluster,
+                    plotMeans = TRUE))
     #add points
     p <- p + geom_point(aes(shape = Class)) +
              scale_shape_manual(values = seq_along(unique(nmdsData$Class)))
@@ -214,6 +215,11 @@ setMethod("plotNMDS",
                             shape = shapes[[i-5]],
                             size = 5,
                             show.legend = FALSE)
+    }
+    #add means if requested
+    if (plotMeans == TRUE) {
+        p <- p + stat_summary(fun = "mean",
+                              geom = "point")
     }
     #add formatting arguments
     p <- p + theme_classic() +
