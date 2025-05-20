@@ -49,6 +49,11 @@ plotNMDS <- function(matrices,
                      distanceMetric = "euclidean",
                      realClasses = "unknown",
                      title = "Final Solution",
+                     pal = c("#f3c300", "#875692", "#f38400", "#a1caf1",
+                             "#be0032", "#c2b280", "#848482", "#008856",
+                             "#e68fac", "#0067a5", "#f99379", "#604e97",
+                             "#f6a600", "#b3446c", "#dcd300", "#882d17",
+                             "#8db600", "#654522", "#e25822", "#2b3d26"),
                      outputDir = NULL) {
   message(paste("ERROR: 'matrices' and 'finalSolutions'", 
                 "must be of class 'peakOccuranceMatrix'/'peakOccuranceMatrixList'",
@@ -66,6 +71,7 @@ setMethod("plotNMDS",
                                 distanceMetric,
                                 realClasses,
                                 title,
+                                pal,
                                 outputDir) {
     #compute and format
     nmds <- .formatNMDS(matrix = matrices,
@@ -75,6 +81,7 @@ setMethod("plotNMDS",
     #plot
     .plotNMDS(nmdsData = nmds,
               title = title,
+              pal = pal,
               outputDir = outputDir)
 })
 
@@ -87,6 +94,7 @@ setMethod("plotNMDS",
                                 distanceMetric,
                                 realClasses,
                                 title,
+                                pal,
                                 outputDir) {
     #format titles
     if (all(title == "Final Solution")) {
@@ -105,6 +113,7 @@ setMethod("plotNMDS",
                  finalSolutions = finalSolutions@solutions[[i]],
                  distanceMetric = distanceMetric,
                  realClasses = realClasses@data[[i]],
+                 pal = pal,
                  outputDir = outputDir,
                  title = title[[i]])
         #if not
@@ -112,6 +121,7 @@ setMethod("plotNMDS",
             plotNMDS(matrices = matrices@matrices[[i]],
                     finalSolutions = finalSolutions@solutions[[i]],
                     distanceMetric = distanceMetric,
+                    pal = pal,
                     outputDir = outputDir,
                     title = title[[i]]) 
         }     
@@ -162,13 +172,14 @@ setMethod("plotNMDS",
 #subfunction for plotting
 .plotNMDS <- function(nmdsData,
                       title,
+                      pal,
                       outputDir) {
     #colour mapping
-    pal <- c("#f3c300", "#875692", "#f38400", "#a1caf1",
-             "#be0032", "#c2b280", "#848482", "#008856",
-             "#e68fac", "#0067a5", "#f99379", "#604e97",
-             "#f6a600", "#b3446c", "#dcd300", "#882d17",
-             "#8db600", "#654522", "#e25822", "#2b3d26")
+    #pal <- c("#f3c300", "#875692", "#f38400", "#a1caf1",
+    #         "#be0032", "#c2b280", "#848482", "#008856",
+    #         "#e68fac", "#0067a5", "#f99379", "#604e97",
+    #         "#f6a600", "#b3446c", "#dcd300", "#882d17",
+    #         "#8db600", "#654522", "#e25822", "#2b3d26")
     colNum <- max(as.numeric(nmdsData$Cluster))
     #initialize pdf if required
     if (is.null(outputDir) == FALSE) {
