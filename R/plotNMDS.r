@@ -136,7 +136,7 @@ setMethod("plotNMDS",
     #                  k = 2)
     dist <- dist(m,
                  method = distanceMetric)
-    nmds <- mds(dist,
+    nmds <- smacof::mds(dist,
                 type = "ordinal",
                 ndim = 2,
                 verbose = FALSE)
