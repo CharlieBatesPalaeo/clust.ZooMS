@@ -146,7 +146,7 @@ setMethod("plotNMDS",
     #                  k = 2)
     dist <- dist(m,
                  method = distanceMetric)
-    nmds <- smacof::scacofSym(dist,
+    nmds <- smacof::smacofSym(dist,
                               type = "ordinal",
                               ndim = 2,
                               verbose = FALSE)
