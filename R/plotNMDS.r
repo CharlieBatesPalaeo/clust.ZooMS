@@ -146,10 +146,10 @@ setMethod("plotNMDS",
     #                  k = 2)
     dist <- dist(m,
                  method = distanceMetric)
-    nmds <- smacof::mds(dist,
-                type = "ordinal",
-                ndim = 2,
-                verbose = FALSE)
+    nmds <- smacof::scacofSym(dist,
+                              type = "ordinal",
+                              ndim = 2,
+                              verbose = FALSE)
     nmds <- nmds$conf
     #format for plotting
     nmds <- data.frame(Sample = matrix[,1],
