@@ -21,6 +21,8 @@ Imports:
     dbscan,
     cluster,
     MoLE
+Remotes:
+    url::https://cran.r-project.org/src/contrib/Archive/MoLE/MoLE_1.0.1.tar.gz
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
