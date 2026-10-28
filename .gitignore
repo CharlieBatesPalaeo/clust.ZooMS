@@ -2,19 +2,4 @@
 inst/data/rawData/*
 inst/data/matrices/*
 inst/data/higherLevelTaxa/*
-
-inst/clusteringResults/*
-
-inst/clusteringValidation/*
-
-#keep above folders via .gitkeep files#
-!inst/data/rawData/.gitkeep
-!inst/data/matrices/.gitkeep
-!inst/data/higherLevelTaxa/.gitkeep
-
-!inst/clusteringResults/.gitkeep
-
-!inst/clusteringValidation/.gitkeep
 .Rproj.user
-
-.Rhistory
