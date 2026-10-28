@@ -58,11 +58,6 @@ setMethod("getSpectraLabels",
   #isolate first column
   paths <- matrices[,1]
   #for all samples
-  names <- lapply(paths, function(x) {
-    #split path
-    parts <- unlist(str_split(x, pattern = "\\\\"))
-    #isolate name
-    name <- parts[length(parts)]
-  })
+  names <- lapply(paths, basename)    
   return(unlist(names))
 }
