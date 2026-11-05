@@ -40,6 +40,8 @@ jobs:
             r-version: 'release'
     
     runs-on: ${{ matrix.os }}
+    env:
+      R_PROFILE_USER: ""
 
     steps:
       - uses: actions/checkout@v4
