@@ -27,7 +27,7 @@
 saveClusteredMZXML <- function(matrices,
                                solution,
                                solutionDir) {
-    message("ERROR MESSAGE")
+    stop("'matrices' and 'solution' must be compatible supported classes")
 }
 
 #method for single dataset

@@ -62,11 +62,10 @@ plotNMDS <- function(matrices,
                              "#f6a600", "#b3446c", "#dcd300", "#882d17",
                              "#8db600", "#654522", "#e25822", "#2b3d26"),
                      outputDir = NULL) {
-  message(paste("ERROR: 'matrices' and 'finalSolutions'", 
-                "must be of class 'peakOccuranceMatrix'/'peakOccuranceMatrixList'",
-                "\n",
-                "      and 'finalClusteringSolution'/'FinalClusteringSolutionlist'",
-                "respectively"))
+  stop(paste("'matrices' and 'finalSolutions' must be of class",
+             "'peakOccuranceMatrix'/'peakOccuranceMatrixList' and",
+             "'finalClusteringSolution'/'finalClusteringSolutionList',",
+             "respectively"))
 }
 
 #method for single dataset
@@ -117,7 +116,7 @@ setMethod("plotNMDS",
     #for all datasets
     for (i in seq_along(matrices@matrices)) {
         #if real classes specified
-        if (class(realClasses) != "character") {
+        if (!is.character(realClasses)) {
             plotNMDS(matrices = matrices@matrices[[i]],
                  finalSolutions = finalSolutions@solutions[[i]],
                  distanceMetric = distanceMetric,

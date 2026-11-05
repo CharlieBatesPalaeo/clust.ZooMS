@@ -56,8 +56,8 @@
 getFinalSolution <- function(clusteringSolutions,
                              cutOff = 0.85,
                              forceInclude = NA) {
-    message(paste("'clusteringSolutions' must be of class 'clusteringSolutions' or ",
-                  "'clusteringSolutionList"))
+    stop("'clusteringSolutions' must be of class 'clusteringSolutions' or ",
+         "'clusteringSolutionsList'")
 }
 
 #method for single dataset

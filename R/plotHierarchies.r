@@ -65,10 +65,7 @@ plotHierarchies <- function(hierarchies,
                                     "#f6a600", "#b3446c", "#dcd300", "#882d17",
                                     "#8db600", "#654522", "#e25822", "#2b3d26"),
                             circlize = FALSE) {
-  message(paste("ERROR: 'hierarchies' and 'finalSolutions' must be of class 'hierarchy'/",
-                "\n",
-                "      'hierarchyList' and 'finalClusteringSolution'/'finalClusteringSolutionList'", 
-                "respectively"))
+  stop(paste("'hierarchies' and 'finalSolutions' must be compatible supported classes"))
 }
 
 #single dataset method

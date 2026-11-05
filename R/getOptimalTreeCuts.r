@@ -34,8 +34,7 @@
 #' @export
 #generic function
 getOptimalTreeCuts <- function(hierarchies) {
-    message(paste("ERROR: 'hierarchies' must be of class 'hierarchy' or",
-    "'hierarchyList'"))
+    stop("'hierarchies' must be of class 'hierarchy' or 'hierarchyList'")
 }
 
 #method for single dataset

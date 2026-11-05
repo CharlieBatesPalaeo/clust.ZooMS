@@ -8,10 +8,8 @@ test_that("testing ERROR in case of empty directory", {
 })
 
 ##one file in supplied directory
-#set directory
-setwd("..")
 #run function properly
-taxa <- getHigherLevelTaxa(taxaDir = "filesForTesting/getHigherLevelTaxa1")
+taxa <- getHigherLevelTaxa(taxaDir = test_path("../filesForTesting/getHigherLevelTaxa1"))
 #test taxa slot
 test_that("testing reading of one peak-occurance matrix", {
     expect_equal(taxa@taxa, c("Taxa1", "Taxa2", "Taxa3"))
@@ -24,7 +22,7 @@ test_that("testing reading of one peak-occurance matrix", {
 
 ##two files in supplied directory
 #run function
-taxa <- getHigherLevelTaxa(taxaDir = "filesForTesting/getHigherLevelTaxa2")
+taxa <- getHigherLevelTaxa(taxaDir = test_path("../filesForTesting/getHigherLevelTaxa2"))
 #test data slot
 test_that("testing reading of one peak-occurance matrix", {
     expect_equal(length(taxa@data), 2)

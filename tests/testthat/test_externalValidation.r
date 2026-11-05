@@ -5,7 +5,6 @@
 ###Single Dataset
 ##testing with defaults
 #set-up
-setwd("..")
 cuts <- list(c(1,1,1,1,1),
              c(1,1,1,2,2),
              c(1,1,1,2,3),
@@ -20,7 +19,7 @@ realClasses <- c("subtaxa1",
                  "subtaxa4")
 realClasses <- spectraLabels(realClasses)   
 
-addTaxa <- getHigherLevelTaxa(taxaDir = "filesForTesting/getHigherLevelTaxa1") 
+addTaxa <- getHigherLevelTaxa(taxaDir = test_path("../filesForTesting/getHigherLevelTaxa1"))
 
 #perform validation
 val <- externalValidation(clusteringSolutions = cuts,
@@ -85,7 +84,7 @@ test_that("testing colnames", {
 
 ###Multiple Datasets (same addTaxa)
 #set-up
-addTaxa <- getHigherLevelTaxa(taxaDir = "filesForTesting/getHigherLevelTaxa2") 
+addTaxa <- getHigherLevelTaxa(taxaDir = test_path("../filesForTesting/getHigherLevelTaxa2"))
 
 val <- externalValidation(clusteringSolutions = cutsAll,
                           realClasses = realClassesAll,

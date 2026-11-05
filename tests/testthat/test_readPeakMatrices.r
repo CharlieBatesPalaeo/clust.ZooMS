@@ -20,11 +20,9 @@ expectedDat1 <- data.frame(X = c("spectra1","spectra2","spectra3","spectra4","sp
                       Class = rep("Unknown", 6))
 expectedDat1 <- peakOccuranceMatrix(as.matrix(expectedDat1))
 
-#set directory
-setwd("..")
 #test
 test_that("testing reading of one peak-occurance matrix", {
-    expect_equal(readPeakMatrices(matrixDir = "filesForTesting/readPeakMatrices1"), expectedDat1)
+    expect_equal(readPeakMatrices(matrixDir = test_path("../filesForTesting/readPeakMatrices1")), expectedDat1)
 })
 
 ##two files in supplied directory
@@ -46,7 +44,7 @@ expectedDatBoth <- peakOccuranceMatrixList(matrices = list(expectedDat1, expecte
                                         names = c("dataset1.csv", "dataset2.csv"))
 #test
 test_that("testing reading of one peak-occurance matrix", {
-    expect_equal(readPeakMatrices(matrixDir = "filesForTesting/readPeakMatrices2"), expectedDatBoth)
+    expect_equal(readPeakMatrices(matrixDir = test_path("../filesForTesting/readPeakMatrices2")), expectedDatBoth)
 })
 
 #with specified names
@@ -54,5 +52,5 @@ expectedDatBoth <- peakOccuranceMatrixList(matrices = list(expectedDat1, expecte
                                         names = c("one", "two"))
 #test
 test_that("testing reading of one peak-occurance matrix", {
-    expect_equal(readPeakMatrices(matrixDir = "filesForTesting/readPeakMatrices2", names = c("one", "two")), expectedDatBoth)
+    expect_equal(readPeakMatrices(matrixDir = test_path("../filesForTesting/readPeakMatrices2"), names = c("one", "two")), expectedDatBoth)
 })

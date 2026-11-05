@@ -42,8 +42,7 @@
 hierarchicalClustering <- function(matrices,
                                   distanceMetric = "euclidean",
                                   clusteringMethod = c("agnes", "average")) {
-  message(paste("ERROR: 'matrix' must be of class 'peakOccuranceMatrix'",
-                "or 'peakOccuranceMatrixList'"))
+  stop("'matrices' must be of class 'peakOccuranceMatrix' or 'peakOccuranceMatrixList'")
 }
 
 #method for single dataset#

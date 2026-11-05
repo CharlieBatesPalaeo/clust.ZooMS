@@ -20,8 +20,7 @@
 #generic function
 getSpectraLabels <- function(matrices,
                              realClasses = FALSE) {
-  message(paste("ERROR: 'matrices' must be of class 'peakOccuranceMatrix'",
-                "or 'peakOccuranceMatrixList'"))
+  stop("'matrices' must be of class 'peakOccuranceMatrix' or 'peakOccuranceMatrixList'")
 }
 
 #method for single dataset
