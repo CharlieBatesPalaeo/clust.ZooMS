@@ -5,25 +5,46 @@ Authors@R:
     person("Charles", "Bates", email = "charles.bates@stx.ox.ac.uk", role = c("aut", "cre"),
            comment = c(ORCID = "0009-0000-8444-6322"))
 Description: An R Package for the clustering of mass spectra (mzXML files) in 'Zoology by Mass Spectroscopy' (ZooMS). 
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+License: GPL-3 + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports:
-    tidyverse,
-    dplyr,
-    clusterSim,
-    ggpmisc,
-    dendextend,
-    vegan,
-    BBmisc,
-    rcartocolor,
-    dbscan,
     cluster,
-    MoLE
+    dbscan,
+    dendextend,
+    dplyr,
+    ggplot2,
+    methods,
+    MoLE,
+    purrr,
+    rlang,
+    smacof
 Remotes:
     url::https://cran.r-project.org/src/contrib/Archive/MoLE/MoLE_1.0.1.tar.gz
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
+Collate:
+    'clusteringSolutions.r'
+    'clusteringSolutionsList.r'
+    'spectraLabels.r'
+    'spectraLabelsList.r'
+    'higherLevelTaxa.r'
+    'higherLevelTaxaList.r'
+    'externalValidation.r'
+    'finalClusteringSolution.r'
+    'finalClusteringSolutionList.r'
+    'getFinalSolution.r'
+    'getHigherLevelTaxa.r'
+    'getOptimalTreeCuts.r'
+    'getSpectraLabels.r'
+    'hierarchialClustering.r'
+    'hierarchy.r'
+    'hierarchyList.r'
+    'peakOccuranceMatrix.r'
+    'peakOccuranceMatrixList.r'
+    'plotHierarchies.r'
+    'plotNMDS.r'
+    'readPeakMatrices.r'
+    'saveClusteredMZXML.r'

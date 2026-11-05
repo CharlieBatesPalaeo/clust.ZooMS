@@ -6,7 +6,7 @@
 #' 
 #' @param matrices An object of class [peakOccuranceMatrix()] or
 #'  [peakOccuranceMatrixList()].
-#' @param finalSolution An object of class [finalClusteringSolution()] or
+#' @param finalSolutions An object of class [finalClusteringSolution()] or
 #'  [finalClusteringSolutionList()].
 #' @param distanceMetric (OPTIONAL) Character. A distance metric compatible
 #'  with [vegan::vegdist()]. Default is "euclidean".
@@ -22,6 +22,7 @@
 #' @param outputDir (OPTIONAL) A path. specifies where to save PDF versions of plots.
 #'  Defaults to NULL (plots are not saved automatically, and must be saved via
 #'  your plot window instead).
+#' @param pal Character vector of colours used for clusters.
 #' 
 #' @return NULL (plots are not returned as objects).
 #' 
@@ -29,19 +30,25 @@
 #'  Extra splits are highlighted with 'hollow shapes (one side of the split blue, 
 #'  one side of the split red)
 #' 
-#' @examples plotNMDS(matrices = matrices,
+#' @examples
+#' \dontrun{
+#' plotNMDS(matrices = matrices,
 #'                    finalSolutions = finalSolutions)
 #' 
 #' plotNMDS(matrices = matrices,
 #'          finalSolutions = finalSolutions,
 #'          distanceMetric = "manhattan",
-#'          title = c("dataset1", "dataset2")
+#'          title = c("dataset1", "dataset2"),
 #'          realClasses = spectraLabels)
 #' 
 #' plotNMDS(matrices = matrices,
 #'          finalSolutions = finalSolutions,
 #'          outputDir = outputDir)
+#' }
 
+#' @importFrom rlang .data
+#' @importFrom stats dist
+#' @importFrom grDevices dev.off pdf
 #' @export
 # generic function
 plotNMDS <- function(matrices,
@@ -63,6 +70,7 @@ plotNMDS <- function(matrices,
 }
 
 #method for single dataset
+#' @rdname plotNMDS
 setMethod("plotNMDS",
           signature = c(matrices = "peakOccuranceMatrix",
                         finalSolutions = "finalClusteringSolution"),
@@ -86,6 +94,7 @@ setMethod("plotNMDS",
 })
 
 #method for multiple datasets
+#' @rdname plotNMDS
 setMethod("plotNMDS",
           signature = c(matrices = "peakOccuranceMatrixList",
                         finalSolutions = "finalClusteringSolutionList"),
@@ -98,7 +107,7 @@ setMethod("plotNMDS",
                                 outputDir) {
     #format titles
     if (all(title == "Final Solution")) {
-        title = hierarchies@names
+        title = matrices@names
     }
     #error if invalid title input
     if (length(title) != length(matrices@matrices)) {
@@ -191,37 +200,37 @@ setMethod("plotNMDS",
                    width = 10)
     }
     #initialise plot
-    p <- ggplot(data = nmdsData,
-                aes(x = NMDS1,
-                    y = NMDS2,
-                    colour = Cluster,
-                    fill = Cluster))
+    p <- ggplot2::ggplot(data = nmdsData,
+                         ggplot2::aes(x = .data$NMDS1,
+                                      y = .data$NMDS2,
+                                      colour = .data$Cluster,
+                                      fill = .data$Cluster))
     #add points
-    p <- p + geom_point(aes(shape = Class)) +
-             scale_shape_manual(values = seq_along(unique(nmdsData$Class)))
+    p <- p + ggplot2::geom_point(ggplot2::aes(shape = .data$Class)) +
+             ggplot2::scale_shape_manual(values = seq_along(unique(nmdsData$Class)))
     #add cluster elipses
-    p <- p + stat_ellipse(geom = 'polygon', alpha = 0.4)
+    p <- p + ggplot2::stat_ellipse(geom = "polygon", alpha = 0.4)
     #add elipses for extra splits
     shapes <- c(0,1,2,5,6,7,9,10,11,12,13,14)
     for (i in seq_along(nmdsData)[seq_along(nmdsData) > 5]) {
-        p <- p + geom_point(data = nmdsData[nmdsData[,i] == 1,],
+        p <- p + ggplot2::geom_point(data = nmdsData[nmdsData[,i] == 1,],
                             colour = "red",
                             shape = shapes[[i-5]],
                             size = 5,
                             show.legend = FALSE) +
-                geom_point(data = nmdsData[nmdsData[,i] == 2,],
+                ggplot2::geom_point(data = nmdsData[nmdsData[,i] == 2,],
                             colour = "blue",
                             shape = shapes[[i-5]],
                             size = 5,
                             show.legend = FALSE)
     }
     #add formatting arguments
-    p <- p + theme_classic() +
-             ggtitle(title) +
-             theme(plot.title = element_text(hjust = 0.5,
-                                             size = 14)) +
-             scale_colour_manual(values = pal[1:colNum]) +
-             scale_fill_manual(values = pal[1:colNum])
+    p <- p + ggplot2::theme_classic() +
+             ggplot2::ggtitle(title) +
+             ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5,
+                                                               size = 14)) +
+             ggplot2::scale_colour_manual(values = pal[1:colNum]) +
+             ggplot2::scale_fill_manual(values = pal[1:colNum])
     plot(p)
     #save pdf if required
     if (is.null(outputDir) == FALSE) {

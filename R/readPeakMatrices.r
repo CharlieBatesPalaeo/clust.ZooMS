@@ -11,10 +11,14 @@
 #' @return 'peakOccuranceMatrix'(see [peakOccuranceMatrix()]) or 'peakOccuranceMatrixList'
 #'  (see [peakOccuranceMatrixList()]).
 #' 
-#' @examples readPeakMatrices(matrixDir = pathToMatrices)
+#' @examples
+#' \dontrun{
+#' readPeakMatrices(matrixDir = pathToMatrices)
 #' 
 #' readPeakMatrices(matrixDir = pathToMatrices, names = c("dataset1", "dataset2", "dataset3"))
+#' }
 
+#' @importFrom utils read.csv
 #' @export
 readPeakMatrices <- function(matrixDir,
                              names = NULL) {

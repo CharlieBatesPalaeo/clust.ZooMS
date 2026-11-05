@@ -30,7 +30,9 @@ Subsequent rows should list subtaxa (one per row).
 }
 }
 \examples{
+\dontrun{
 getHigherLevelTaxa(taxaDir = taxaDir)
 
 getHigherLevelTaxa(taxaDir = taxaDir, names = c("dataset1", "dataset2"))
+}
 }

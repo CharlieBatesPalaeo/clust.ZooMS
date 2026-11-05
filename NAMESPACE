@@ -10,3 +10,22 @@ export(plotHierarchies)
 export(plotNMDS)
 export(readPeakMatrices)
 export(saveClusteredMZXML)
+importFrom(grDevices,
+  dev.off,
+  pdf
+)
+importFrom(graphics,
+  par,
+  points,
+  rect,
+  text
+)
+importFrom(methods,new)
+importFrom(rlang,.data)
+importFrom(stats,
+  as.dendrogram,
+  dist,
+  hclust,
+  order.dendrogram
+)
+importFrom(utils,read.csv)

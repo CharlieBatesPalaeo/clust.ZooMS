@@ -16,10 +16,14 @@
 #'  - For each column, header should be the name of the higher-level taxa. \cr
 #'    Subsequent rows should list subtaxa (one per row).
 #' 
-#' @examples getHigherLevelTaxa(taxaDir = taxaDir)
+#' @examples
+#' \dontrun{
+#' getHigherLevelTaxa(taxaDir = taxaDir)
 #' 
 #' getHigherLevelTaxa(taxaDir = taxaDir, names = c("dataset1", "dataset2"))
+#' }
 
+#' @importFrom utils read.csv
 #' @export
 getHigherLevelTaxa <- function(taxaDir,
                                names = NULL) {

@@ -23,7 +23,9 @@ saving them as 'peakOccuranceMatrix' objects (within a
 'peakOccuranceMatrixList' object if there are multiple).
 }
 \examples{
+\dontrun{
 readPeakMatrices(matrixDir = pathToMatrices)
 
 readPeakMatrices(matrixDir = pathToMatrices, names = c("dataset1", "dataset2", "dataset3"))
+}
 }

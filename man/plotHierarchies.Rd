@@ -2,9 +2,37 @@
 % Please edit documentation in R/plotHierarchies.r
 \name{plotHierarchies}
 \alias{plotHierarchies}
+\alias{plotHierarchies,hierarchy,finalClusteringSolution-method}
+\alias{plotHierarchies,hierarchyList,finalClusteringSolutionList-method}
 \title{Display Final Clustering Solutions on top of Hierarchies}
 \usage{
 plotHierarchies(
+  hierarchies,
+  finalSolutions,
+  title = "Final Solution",
+  nodeLabels = NULL,
+  spectraLabels = NULL,
+  outputDir = NULL,
+  pal = c("#f3c300", "#875692", "#f38400", "#a1caf1", "#be0032", "#c2b280", "#848482",
+    "#008856", "#e68fac", "#0067a5", "#f99379", "#604e97", "#f6a600", "#b3446c",
+    "#dcd300", "#882d17", "#8db600", "#654522", "#e25822", "#2b3d26"),
+  circlize = FALSE
+)
+
+\S4method{plotHierarchies}{hierarchy,finalClusteringSolution}(
+  hierarchies,
+  finalSolutions,
+  title = "Final Solution",
+  nodeLabels = NULL,
+  spectraLabels = NULL,
+  outputDir = NULL,
+  pal = c("#f3c300", "#875692", "#f38400", "#a1caf1", "#be0032", "#c2b280", "#848482",
+    "#008856", "#e68fac", "#0067a5", "#f99379", "#604e97", "#f6a600", "#b3446c",
+    "#dcd300", "#882d17", "#8db600", "#654522", "#e25822", "#2b3d26"),
+  circlize = FALSE
+)
+
+\S4method{plotHierarchies}{hierarchyList,finalClusteringSolutionList}(
   hierarchies,
   finalSolutions,
   title = "Final Solution",
@@ -42,6 +70,10 @@ no. in dataset).}
 \item{outputDir}{(OPTIONAL) A path. specifies where to save PDF versions of plots.
 Defaults to NULL (plots are not saved automatically, and must be saved via
 your plot window instead).}
+
+\item{pal}{Character vector of colours used for clusters.}
+
+\item{circlize}{Logical. If TRUE, draw circular dendrograms.}
 }
 \value{
 NULL (plots are not returned as objects).
@@ -56,16 +88,18 @@ Extra splits are highlighted with red boxes (multiple line types in multiple
 extra splits need to be displayed).
 }
 \examples{
+\dontrun{
 plotHierarchies(hierarchies = hierarchy, 
                           finalSolutions = finalSolution)
 
 plotHierarchies(hierarchies = hierarchies,
                 finalSolutions = finalSolutions,
                 title = c("dataset1", "dataset2"),
-                nodeLabels = clusteringSolutions)
+                nodeLabels = clusteringSolutions,
                 spectraLabels = spectraLabels)
 
 plotHierarchies(hierarchies = hierarchy, 
                 finalSolutions = finalSolution,
                 outputDir = outputDir)
+}
 }

@@ -2,9 +2,15 @@
 % Please edit documentation in R/getOptimalTreeCuts.r
 \name{getOptimalTreeCuts}
 \alias{getOptimalTreeCuts}
+\alias{getOptimalTreeCuts,hierarchy-method}
+\alias{getOptimalTreeCuts,hierarchyList-method}
 \title{Cut Hierarchies to Optimise Silhouette Width}
 \usage{
 getOptimalTreeCuts(hierarchies)
+
+\S4method{getOptimalTreeCuts}{hierarchy}(hierarchies)
+
+\S4method{getOptimalTreeCuts}{hierarchyList}(hierarchies)
 }
 \arguments{
 \item{hierarchies}{An object of class 'hierarchy' or 'hierarchyList' (outputs
@@ -31,9 +37,11 @@ highest mean silhouette width is recorded and passed forwards onto the
 next step. See Bates... for more details.
 }
 \examples{
+\dontrun{
 getOptimalTreeCuts(hierarchies = hierarchy)
 
 getOptimalTreeCuts(hierarchies = hierarchyList) 
+}
 }
 \references{
 Bates, C. & Buckley, M. (...)...

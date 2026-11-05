@@ -2,9 +2,23 @@
 % Please edit documentation in R/hierarchialClustering.r
 \name{hierarchicalClustering}
 \alias{hierarchicalClustering}
+\alias{hierarchicalClustering,peakOccuranceMatrix-method}
+\alias{hierarchicalClustering,peakOccuranceMatrixList-method}
 \title{Perform Hierarchical Clustering on Peak-Occurance Matrices}
 \usage{
 hierarchicalClustering(
+  matrices,
+  distanceMetric = "euclidean",
+  clusteringMethod = c("agnes", "average")
+)
+
+\S4method{hierarchicalClustering}{peakOccuranceMatrix}(
+  matrices,
+  distanceMetric = "euclidean",
+  clusteringMethod = c("agnes", "average")
+)
+
+\S4method{hierarchicalClustering}{peakOccuranceMatrixList}(
   matrices,
   distanceMetric = "euclidean",
   clusteringMethod = c("agnes", "average")
@@ -18,7 +32,7 @@ hierarchicalClustering(
 the distances between spectra. As per the function used (\code{\link[stats:dist]{stats::dist()}}), must be one of
 "euclidean", "maximum", "manhattan", "canberra", "binary" or "minkowski". default is "euclidean".}
 
-\item{clusterMethod}{A character string or vector of character strings. Specifies the
+\item{clusteringMethod}{A character string or vector of character strings. Specifies the
 clustering method to be performed. Must be one of "agnes" (see \code{\link[stats:hclust]{stats::hclust()}}), "diana"
 (see \code{\link[cluster:diana]{cluster::diana()}}), or "hdbscan" (see \code{\link[dbscan:hdbscan]{dbscan::hdbscan()}}). In the case of "agnes",
 the method for inter-cluster distance calculation must also be specified (format as c("agnes", "x")).
@@ -38,6 +52,7 @@ objects.
 Default settings are those recommended for best results (see Bates...).
 }
 \examples{
+\dontrun{
 hierarchicalClustering(matrices = peakOccuranceMatrix)
 
 hierarchicalClustering(matrices = peakOccuranceMatrix,
@@ -46,6 +61,7 @@ hierarchicalClustering(matrices = peakOccuranceMatrix,
 
 hierarchicalClustering(matrices = peakOccuranceMatrix,
                        clusteringMethod = "diana")
+}
 }
 \references{
 Bates, C. & Buckley, M. (...)...

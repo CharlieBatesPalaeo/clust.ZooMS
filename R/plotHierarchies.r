@@ -22,6 +22,8 @@
 #' @param outputDir (OPTIONAL) A path. specifies where to save PDF versions of plots.
 #'  Defaults to NULL (plots are not saved automatically, and must be saved via
 #'  your plot window instead).
+#' @param pal Character vector of colours used for clusters.
+#' @param circlize Logical. If TRUE, draw circular dendrograms.
 #' 
 #' @return NULL (plots are not returned as objects).
 #' 
@@ -29,19 +31,26 @@
 #'  Extra splits are highlighted with red boxes (multiple line types in multiple
 #'  extra splits need to be displayed).
 #' 
-#' @examples plotHierarchies(hierarchies = hierarchy, 
+#' @examples
+#' \dontrun{
+#' plotHierarchies(hierarchies = hierarchy,
 #'                           finalSolutions = finalSolution)
 #' 
 #' plotHierarchies(hierarchies = hierarchies,
 #'                 finalSolutions = finalSolutions,
 #'                 title = c("dataset1", "dataset2"),
-#'                 nodeLabels = clusteringSolutions)
+#'                 nodeLabels = clusteringSolutions,
 #'                 spectraLabels = spectraLabels)
 #' 
 #' plotHierarchies(hierarchies = hierarchy, 
 #'                 finalSolutions = finalSolution,
 #'                 outputDir = outputDir)
+#' }
 
+#' @importFrom graphics par points rect text
+#' @importFrom grDevices dev.off pdf
+#' @importFrom stats as.dendrogram
+#' @importFrom stats order.dendrogram
 #' @export
 #generic function#
 plotHierarchies <- function(hierarchies,
@@ -63,6 +72,7 @@ plotHierarchies <- function(hierarchies,
 }
 
 #single dataset method
+#' @rdname plotHierarchies
 setMethod("plotHierarchies",
           signature = c(hierarchies = "hierarchy",
                         finalSolutions = "finalClusteringSolution"),
@@ -100,6 +110,7 @@ setMethod("plotHierarchies",
 })
 
 #multiple dataset method
+#' @rdname plotHierarchies
 setMethod("plotHierarchies",
           signature = c(hierarchies = "hierarchyList",
                         finalSolutions = "finalClusteringSolutionList"),
@@ -170,8 +181,8 @@ setMethod("plotHierarchies",
     #get right boundary (same for both)#
     rectLimitR <- 0
     #get left boundary (same for both)#
-    subdend <- find_dendrogram(dendrogram, which(extraSplit %in% c(1,2)))
-    rectLimitL <- get_nodes_xy(subdend)[1,2]
+    subdend <- dendextend::find_dendrogram(dendrogram, which(extraSplit %in% c(1,2)))
+    rectLimitL <- dendextend::get_nodes_xy(subdend)[1,2]
     #for both sides of split#
     for (i in c(1,2)) {
         #get upper boundary#
@@ -194,7 +205,7 @@ setMethod("plotHierarchies",
 .addNodeLabels <- function(nodeLables,
                            dend) {
     #get location of nodes
-    nodesXY <- get_nodes_xy(dend)
+    nodesXY <- dendextend::get_nodes_xy(dend)
     #flip
     colnames(nodesXY) <- c("Y",
                            "X")
@@ -241,14 +252,16 @@ setMethod("plotHierarchies",
     #dendrogram with original labels preserved (for plotting of extraSplits)
     dend_old <- dend
     #colour mapping (by cluster)
-    suppressWarnings(dend <- color_branches(dend,
+    suppressWarnings(dend <- dendextend::color_branches(dend,
                              clusters = unlist(solution)[order.dendrogram(dend)],
                              col = pal))
   #add real class labels
     if (is.null(spectraLabels) == FALSE) {
-        labels(dend) <- spectraLabels[order.dendrogram(dend)]
+        dend <- dendextend::set(dend,
+                                "labels",
+                                spectraLabels[order.dendrogram(dend)])
     }
-    labels_cex(dend) <- 3 * 100/length(order.dendrogram(dend))
+    dendextend::labels_cex(dend) <- 3 * 100/length(order.dendrogram(dend))
     #initialize pdf if required
     if (is.null(outputDir) == FALSE) {
         pdf(file = paste0(outputDir,
@@ -262,14 +275,15 @@ setMethod("plotHierarchies",
     par(mar = c(5,5,5,(40/((length(order.dendrogram(dend))/100)))))
     #circle if requested
     if (circlize == TRUE) {
-        circlize_dendrogram(dend,
+        dendextend::circlize_dendrogram(dend,
                     labels_track_height = NA,
                     dend_track_height = 0.5)
     #verticle hierarchy otherwise
     } else {
-        dend %>% plot(horiz = TRUE,
-                  main = title,
-                  cex.main = 2)
+        plot(dend,
+             horiz = TRUE,
+             main = title,
+             cex.main = 2)
     }
     #add rectangles for extra splits
     for (i in seq_along(extraSplits)) {

@@ -15,9 +15,12 @@
 #' @details For solutions with 2 or more extra splits, folders are named
 #'  alphabetically starting with the root-most split.
 #' 
-#' @examples saveClusteredMZXML(matrices = matrices,
+#' @examples
+#' \dontrun{
+#' saveClusteredMZXML(matrices = matrices,
 #'                              solution = finalClusteringSolution,
 #'                              solutionDir = pathToResultsFolder) 
+#' }
 
 #' @export
 #generic function
@@ -28,6 +31,7 @@ saveClusteredMZXML <- function(matrices,
 }
 
 #method for single dataset
+#' @rdname saveClusteredMZXML
 setMethod("saveClusteredMZXML",
           signature = c(matrices = "peakOccuranceMatrix",
                         solution = "finalClusteringSolution"),
@@ -70,6 +74,7 @@ setMethod("saveClusteredMZXML",
 })
 
 #method for multiple datasets
+#' @rdname saveClusteredMZXML
 setMethod("saveClusteredMZXML",
           signature = c(matrices = "peakOccuranceMatrixList",
                         solution = "finalClusteringSolutionList"),

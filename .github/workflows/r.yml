@@ -69,8 +69,8 @@ jobs:
           GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
         run: |
           options(repos = c(CRAN = "https://cloud.r-project.org"))
-          install.packages(c("remotes", "rcmdcheck"))
-          remotes::install_deps(dependencies = TRUE)
+          install.packages(c("renv", "rcmdcheck"))
+          renv::restore(prompt = FALSE)
         shell: Rscript {0}
         
       - name: Check

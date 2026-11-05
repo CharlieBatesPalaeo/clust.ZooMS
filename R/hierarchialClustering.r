@@ -9,7 +9,7 @@
 #' @param distanceMetric OPTIONAL: A character string. Specifies the distance metric used to calculate
 #'  the distances between spectra. As per the function used ([stats::dist()]), must be one of 
 #'  "euclidean", "maximum", "manhattan", "canberra", "binary" or "minkowski". default is "euclidean".
-#' @param clusterMethod A character string or vector of character strings. Specifies the
+#' @param clusteringMethod A character string or vector of character strings. Specifies the
 #'  clustering method to be performed. Must be one of "agnes" (see [stats::hclust()]), "diana"
 #'  (see [cluster::diana()]), or "hdbscan" (see [dbscan::hdbscan()]). In the case of "agnes",
 #'  the method for inter-cluster distance calculation must also be specified (format as c("agnes", "x")).
@@ -23,7 +23,9 @@
 #' 
 #' @references Bates, C. & Buckley, M. (...)...
 #' 
-#' @examples hierarchicalClustering(matrices = peakOccuranceMatrix)
+#' @examples
+#' \dontrun{
+#' hierarchicalClustering(matrices = peakOccuranceMatrix)
 #' 
 #' hierarchicalClustering(matrices = peakOccuranceMatrix,
 #'                        distanceMetric = "binary",
@@ -31,7 +33,10 @@
 #' 
 #' hierarchicalClustering(matrices = peakOccuranceMatrix,
 #'                        clusteringMethod = "diana")
+#' }
 
+#' @importFrom stats dist
+#' @importFrom stats hclust
 #' @export
 #generic function
 hierarchicalClustering <- function(matrices,
@@ -42,6 +47,7 @@ hierarchicalClustering <- function(matrices,
 }
 
 #method for single dataset#
+#' @rdname hierarchicalClustering
 setMethod("hierarchicalClustering",
           signature = c(matrices = "peakOccuranceMatrix"),
           definition = function(matrices,
@@ -80,6 +86,7 @@ setMethod("hierarchicalClustering",
 })
 
 #method for multiple datasets
+#' @rdname hierarchicalClustering
 setMethod("hierarchicalClustering",
           signature = c(matrices = "peakOccuranceMatrixList"),
           definition = function(matrices,

@@ -2,9 +2,15 @@
 % Please edit documentation in R/saveClusteredMZXML.r
 \name{saveClusteredMZXML}
 \alias{saveClusteredMZXML}
+\alias{saveClusteredMZXML,peakOccuranceMatrix,finalClusteringSolution-method}
+\alias{saveClusteredMZXML,peakOccuranceMatrixList,finalClusteringSolutionList-method}
 \title{Save Clustering Results as Folders containing Contsituent Spectra}
 \usage{
 saveClusteredMZXML(matrices, solution, solutionDir)
+
+\S4method{saveClusteredMZXML}{peakOccuranceMatrix,finalClusteringSolution}(matrices, solution, solutionDir)
+
+\S4method{saveClusteredMZXML}{peakOccuranceMatrixList,finalClusteringSolutionList}(matrices, solution, solutionDir)
 }
 \arguments{
 \item{matrices}{An object of class \code{\link[=peakOccuranceMatrix]{peakOccuranceMatrix()}} or
@@ -25,7 +31,9 @@ For solutions with 2 or more extra splits, folders are named
 alphabetically starting with the root-most split.
 }
 \examples{
+\dontrun{
 saveClusteredMZXML(matrices = matrices,
                              solution = finalClusteringSolution,
                              solutionDir = pathToResultsFolder) 
+}
 }

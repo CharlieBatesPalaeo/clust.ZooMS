@@ -34,8 +34,9 @@
 #'   the previous solution, the split is not added to the final clustering solution, but
 #'   is recorded in the 'extraSplits' slot of the dataset's [finalClusteringSolution()] object.
 #' 
-#' @examples finalSolution <- getFinalSolution(clusteringSolutions = clusteringSolutions)
-#' 
+#' @examples
+#' \dontrun{
+#' finalSolution <- getFinalSolution(clusteringSolutions = clusteringSolutions)
 #' finalSolution <- getFinalSolution(clusteringSolutions = clusteringSolutions,
 #'                                   cutOff = 0.9)
 #' 
@@ -44,6 +45,7 @@
 #'
 #' finalSolution <- getFinalSolution(clusteringSolutions = clusteringSolutions,
 #'                                   forceInclude = c("dataset1" = 2, "dataset2" = 3))
+#' }
 #'  
 #' @references Bates, C. & Buckley, M. (...)...
 #' 
@@ -59,6 +61,7 @@ getFinalSolution <- function(clusteringSolutions,
 }
 
 #method for single dataset
+#' @rdname getFinalSolution
 setMethod("getFinalSolution",
           signature = c(clusteringSolutions = "clusteringSolutions"),
           definition = function(clusteringSolutions,
@@ -75,6 +78,7 @@ setMethod("getFinalSolution",
 })
 
 #method for multiple datasets
+#' @rdname getFinalSolution
 setMethod("getFinalSolution",
           signature = c(clusteringSolutions = "clusteringSolutionsList"),
           definition = function(clusteringSolutions,
@@ -106,7 +110,6 @@ setMethod("getFinalSolution",
         #always keep 1st
         if (x == 1){
             return(x)
-            next
         }
         #keep if better than previous
         if (clusteringSolutions@meanSilWidths[[x]] > clusteringSolutions@meanSilWidths[[x-1]]) {

@@ -6,10 +6,15 @@
 #' 
 #' @param matrices An object of class 'peakOccuranceMatrix' or 'peakOccuranceMatrixList' (outputs of
 #'  [readPeakMatrices()]).
+#' @param realClasses Logical. If TRUE, extract manually assigned classes;
+#'  otherwise extract sample names. Defaults to FALSE.
 #' 
 #' @return object of class [spectraLabels()] or [spectraLabelsList()].
 #' 
-#' @examples getRealClasses(matrices = matrices)
+#' @examples
+#' \dontrun{
+#' getSpectraLabels(matrices = matrices)
+#' }
 
 #' @export
 #generic function
@@ -20,6 +25,7 @@ getSpectraLabels <- function(matrices,
 }
 
 #method for single dataset
+#' @rdname getSpectraLabels
 setMethod("getSpectraLabels",
           signature = c(matrices = "peakOccuranceMatrix"),
           definition = function(matrices,
@@ -38,6 +44,7 @@ setMethod("getSpectraLabels",
 })
 
 #method for multiple datasets
+#' @rdname getSpectraLabels
 setMethod("getSpectraLabels",
           signature = c(matrices = "peakOccuranceMatrixList"),
           definition = function(matrices,

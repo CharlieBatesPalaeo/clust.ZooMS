@@ -2,13 +2,22 @@
 % Please edit documentation in R/getSpectraLabels.r
 \name{getSpectraLabels}
 \alias{getSpectraLabels}
+\alias{getSpectraLabels,peakOccuranceMatrix-method}
+\alias{getSpectraLabels,peakOccuranceMatrixList-method}
 \title{Extract Real Classes From PeakOccuranceMatrix}
 \usage{
 getSpectraLabels(matrices, realClasses = FALSE)
+
+\S4method{getSpectraLabels}{peakOccuranceMatrix}(matrices, realClasses = FALSE)
+
+\S4method{getSpectraLabels}{peakOccuranceMatrixList}(matrices, realClasses = FALSE)
 }
 \arguments{
 \item{matrices}{An object of class 'peakOccuranceMatrix' or 'peakOccuranceMatrixList' (outputs of
 \code{\link[=readPeakMatrices]{readPeakMatrices()}}).}
+
+\item{realClasses}{Logical. If TRUE, extract manually assigned classes;
+otherwise extract sample names. Defaults to FALSE.}
 }
 \value{
 object of class \code{\link[=spectraLabels]{spectraLabels()}} or \code{\link[=spectraLabelsList]{spectraLabelsList()}}.
@@ -19,5 +28,7 @@ Peak-Occurance Matrix. Should only be used if manually-determined
 identities have been recorded added (will return 'Unknown' otherwise).
 }
 \examples{
-getRealClasses(matrices = matrices)
+\dontrun{
+getSpectraLabels(matrices = matrices)
+}
 }

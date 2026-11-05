@@ -2,9 +2,15 @@
 % Please edit documentation in R/getFinalSolution.r
 \name{getFinalSolution}
 \alias{getFinalSolution}
+\alias{getFinalSolution,clusteringSolutions-method}
+\alias{getFinalSolution,clusteringSolutionsList-method}
 \title{Function for Generating a Final Clustering Solution}
 \usage{
 getFinalSolution(clusteringSolutions, cutOff = 0.85, forceInclude = NA)
+
+\S4method{getFinalSolution}{clusteringSolutions}(clusteringSolutions, cutOff = 0.85, forceInclude = NA)
+
+\S4method{getFinalSolution}{clusteringSolutionsList}(clusteringSolutions, cutOff = 0.85, forceInclude = NA)
 }
 \arguments{
 \item{clusteringSolutions}{An object of class \code{\link[=clusteringSolutions]{clusteringSolutions()}} or \code{\link[=clusteringSolutionsList]{clusteringSolutionsList()}}
@@ -49,8 +55,8 @@ is recorded in the 'extraSplits' slot of the dataset's \code{\link[=finalCluster
 }
 }
 \examples{
+\dontrun{
 finalSolution <- getFinalSolution(clusteringSolutions = clusteringSolutions)
-
 finalSolution <- getFinalSolution(clusteringSolutions = clusteringSolutions,
                                   cutOff = 0.9)
 
@@ -59,6 +65,7 @@ finalSolution <- getFinalSolution(clusteringSolutions = clusteringSolutions,
 
 finalSolution <- getFinalSolution(clusteringSolutions = clusteringSolutions,
                                   forceInclude = c("dataset1" = 2, "dataset2" = 3))
+}
  
 }
 \references{
