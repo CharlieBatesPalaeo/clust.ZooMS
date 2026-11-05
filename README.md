@@ -27,7 +27,7 @@ saveClusteredMZXML(
 
 if all spectra are unidentified, store them in a single folder. if some/all are identified, store in sub-folders (one for each known taxon and a final sub-folder for any unidentified spectra).
 
-See the package documentation for supported clustering methods functions for plotting, validating, and exporting results. This is available [HERE](), or through [help()](https://www.rdocumentation.org/packages/utils/versions/3.6.2/topics/help) or [?](https://www.rdocumentation.org/packages/utils/versions/3.6.2/topics/Question) within R.
+See the package documentation for supported clustering methods functions for plotting, validating, and exporting results. This is available [HERE](https://github.com/CharlieBatesPalaeo/clust.ZooMS/wiki), or through [help()](https://www.rdocumentation.org/packages/utils/versions/3.6.2/topics/help) or [?](https://www.rdocumentation.org/packages/utils/versions/3.6.2/topics/Question) within R.
 
 ## Development status
 
