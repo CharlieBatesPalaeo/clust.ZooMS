@@ -2,5 +2,6 @@
 ^renv\.lock$
 ^clust.ZooMS\.Rproj$
 ^\.Rproj\.user$
+^LICENSE\.md$
 ^\.github$
 ^tests/testthat/\.gitkeep$

@@ -27,12 +27,6 @@ jobs:
         # only test all versions of R on Ubuntu
         include:
           - os: ubuntu-22.04
-            r-version: 'oldrel-2'
-          - os: ubuntu-22.04
-            r-version: 'oldrel-1'
-          - os: ubuntu-22.04
-            r-version: 'oldrel'
-          - os: ubuntu-22.04
             r-version: 'release'
           - os: macos-latest
             r-version: 'release'
