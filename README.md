@@ -36,5 +36,5 @@ change before the first stable release.
 
 ## License
 
-Copyright (C) Charles Bates. This project is licensed under the GNU General
+This project is licensed under the GNU General
 Public License, version 3. See [LICENSE](LICENSE) for details.
